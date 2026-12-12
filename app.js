@@ -59,6 +59,7 @@
   function coreHtml(item) { return typeof item === "string" ? item : (item.text || ""); }
   function placement(q) {
     var all = groupQs(q.g);
+    if (q.cat) all = all.filter(function (x) { return x.cat === q.cat; });
     var list = all.filter(inFilter);
     if (list.indexOf(q) < 0) list = all;
     return { list: list, idx: list.indexOf(q) + 1, total: list.length };
@@ -296,14 +297,37 @@
       cards.appendChild(el("div", { class: "card forget" }, "<h3>Safe to forget</h3><p>" + g.forget + "</p>"));
       sec.appendChild(cards);
       var list = groupQs(g.id).filter(inFilter);
-      var grid = el("div", { class: "grid", role: "list" });
+      function addSquares(parent, items) {
+        var grid = el("div", { class: "grid", role: "list" });
+        items.forEach(function (q) {
+          var a = el("a", { href: "#/q/" + q.id, role: "listitem", class: "sq s-" + status(q.id),
+            "aria-label": exerciseLabel(q) });
+          bindTip(a, q.prompt);
+          grid.appendChild(a);
+        });
+        parent.appendChild(grid);
+      }
+      var cats = [], byCat = {};
       list.forEach(function (q) {
-        var a = el("a", { href: "#/q/" + q.id, role: "listitem", class: "sq s-" + status(q.id),
-          "aria-label": exerciseLabel(q) });
-        bindTip(a, q.prompt);
-        grid.appendChild(a);
+        if (!q.cat) return;
+        if (!byCat[q.cat]) { byCat[q.cat] = []; cats.push(q.cat); }
+        byCat[q.cat].push(q);
       });
-      sec.appendChild(grid);
+      if (cats.length) {
+        cats.forEach(function (name) {
+          var items = byCat[name];
+          var solvedN = items.filter(function (q) { return status(q.id) === "solved"; }).length;
+          var row = el("div", { class: "catrow" });
+          var head = el("div", { class: "cath" });
+          head.appendChild(el("h3", null, name));
+          head.appendChild(el("span", { class: "catcount" }, solvedN + " of " + items.length + " solved"));
+          row.appendChild(head);
+          addSquares(row, items);
+          sec.appendChild(row);
+        });
+      } else {
+        addSquares(sec, list);
+      }
       app.appendChild(sec);
     });
     typeset(app);
