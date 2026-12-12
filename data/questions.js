@@ -1914,7 +1914,8 @@ window.STILLMATH = {
    "answer": 0.7166666666666667,
    "tol": 1e-06,
    "show": "\\frac{43}{60}",
-   "sol": "Powers and products come first: $\\left(\\frac12\\right)^2=\\frac14$ and $\\frac34\\cdot\\frac25=\\frac{3}{10}$. Then $\\frac23+\\frac{3}{10}-\\frac14=\\frac{43}{60}$."
+   "sol": "Powers and products come first: $\\left(\\frac12\\right)^2=\\frac14$ and $\\frac34\\cdot\\frac25=\\frac{3}{10}$. Then $\\frac23+\\frac{3}{10}-\\frac14=\\frac{43}{60}$.",
+   "cat": "Fractions and order of operations"
   },
   {
    "id": "g0-2",
@@ -1932,7 +1933,8 @@ window.STILLMATH = {
    "answer": -1.0,
    "tol": 1e-06,
    "show": "-1",
-   "sol": "After the rise the salary is $4000\\times 1.1=4400$. After the fall it is $4400\\times 0.9=3960$. The percent change is $100(3960-4000)/4000=-1$. Equal percent moves up and down do not cancel."
+   "sol": "After the rise the salary is $4000\\times 1.1=4400$. After the fall it is $4400\\times 0.9=3960$. The percent change is $100(3960-4000)/4000=-1$. Equal percent moves up and down do not cancel.",
+   "cat": "Percent change"
   },
   {
    "id": "g0-3",
@@ -1956,7 +1958,8 @@ window.STILLMATH = {
     2.4
    ],
    "show": "4 x^{3}",
-   "sol": "$\\sqrt{48}/\\sqrt{3}=\\sqrt{16}=4$ and $x^{5}/x^{2}=x^{3}$, so the product is $4x^{3}$."
+   "sol": "$\\sqrt{48}/\\sqrt{3}=\\sqrt{16}=4$ and $x^{5}/x^{2}=x^{3}$, so the product is $4x^{3}$.",
+   "cat": "Exponents and roots"
   },
   {
    "id": "g0-4",
@@ -1974,7 +1977,8 @@ window.STILLMATH = {
    "answer": 7.5,
    "tol": 7.499999999999999e-06,
    "show": "\\frac{15}{2}",
-   "sol": "The difference rule gives $\\ln(2x/5)=\\ln 3$, so $2x/5=3$ and $x=15/2$. Exponentiating both sides is the same step. The solution is positive, so both logarithms are defined."
+   "sol": "The difference rule gives $\\ln(2x/5)=\\ln 3$, so $2x/5=3$ and $x=15/2$. Exponentiating both sides is the same step. The solution is positive, so both logarithms are defined.",
+   "cat": "Logarithms and exponential equations"
   },
   {
    "id": "g0-5",
@@ -2000,7 +2004,8 @@ window.STILLMATH = {
    "tol": 1e-06,
    "labels": null,
    "show": "\\begin{bmatrix}- \\frac{1}{2}&3\\end{bmatrix}",
-   "sol": "The discriminant is $25+24=49$, so $x=(5\\pm 7)/4$. The roots are $-\\frac12$ and $3$. It also factors as $(2x+1)(x-3)$."
+   "sol": "The discriminant is $25+24=49$, so $x=(5\\pm 7)/4$. The roots are $-\\frac12$ and $3$. It also factors as $(2x+1)(x-3)$.",
+   "cat": "Quadratic equations"
   },
   {
    "id": "g0-6",
@@ -2028,7 +2033,8 @@ window.STILLMATH = {
    "tol": 1e-06,
    "labels": null,
    "show": "\\begin{bmatrix}\\frac{7}{5}\\\\- \\frac{3}{5}\\end{bmatrix}",
-   "sol": "From the second equation, $x=y+2$. Substitute: $2(y+2)+3y=1$, so $5y=-3$. Thus $y=-\\frac35$ and $x=\\frac75$."
+   "sol": "From the second equation, $x=y+2$. Substitute: $2(y+2)+3y=1$, so $5y=-3$. Thus $y=-\\frac35$ and $x=\\frac75$.",
+   "cat": "Systems of two linear equations"
   },
   {
    "id": "g0-7",
@@ -2054,7 +2060,8 @@ window.STILLMATH = {
    "tol": 1e-06,
    "labels": null,
    "show": "\\begin{bmatrix}-1&4\\end{bmatrix}",
-   "sol": "$-5\\le 2x-3\\le 5$. Add $3$: $-2\\le 2x\\le 8$. Divide by $2$: $-1\\le x\\le 4$."
+   "sol": "$-5\\le 2x-3\\le 5$. Add $3$: $-2\\le 2x\\le 8$. Divide by $2$: $-1\\le x\\le 4$.",
+   "cat": "Absolute-value and linear inequalities"
   },
   {
    "id": "g0-8",
@@ -2078,7 +2085,8 @@ window.STILLMATH = {
     2.4
    ],
    "show": "x^{2} - 4",
-   "sol": "Compose first: $(f\\circ g)(x)=\\sqrt{x+4}$, which needs $x+4\\ge 0$. Set $y=\\sqrt{x+4}$ and square both sides to get $x=y^{2}-4$. The inverse formula is $x^{2}-4$."
+   "sol": "Compose first: $(f\\circ g)(x)=\\sqrt{x+4}$, which needs $x+4\\ge 0$. Set $y=\\sqrt{x+4}$ and square both sides to get $x=y^{2}-4$. The inverse formula is $x^{2}-4$.",
+   "cat": "Functions (composition and inverses)"
   },
   {
    "id": "g0-9",
@@ -2096,7 +2104,8 @@ window.STILLMATH = {
    "answer": 2.3333333333333335,
    "tol": 2.3333333333333336e-06,
    "show": "\\frac{7}{3}",
-   "sol": "Slope is $\\dfrac{5-(-2)}{4-1}=\\dfrac{7}{3}$. The line is $y+2=\\dfrac{7}{3}(x-1)$."
+   "sol": "Slope is $\\dfrac{5-(-2)}{4-1}=\\dfrac{7}{3}$. The line is $y+2=\\dfrac{7}{3}(x-1)$.",
+   "cat": "Slope and lines"
   },
   {
    "id": "g0-10",
@@ -2114,7 +2123,8 @@ window.STILLMATH = {
    "answer": -0.5,
    "tol": 1e-06,
    "show": "- \\frac{1}{2}",
-   "sol": "SOH-CAH-TOA on that triangle gives $\\cos(\\pi/3)=\\frac12$. Quadrant II makes cosine negative, so $\\cos(2\\pi/3)=-\\frac12$. Check the identity: $\\left(-\\frac12\\right)^{2}+\\left(\\frac{\\sqrt{3}}{2}\\right)^{2}=1$."
+   "sol": "SOH-CAH-TOA on that triangle gives $\\cos(\\pi/3)=\\frac12$. Quadrant II makes cosine negative, so $\\cos(2\\pi/3)=-\\frac12$. Check the identity: $\\left(-\\frac12\\right)^{2}+\\left(\\frac{\\sqrt{3}}{2}\\right)^{2}=1$.",
+   "cat": "Unit circle and basic trig"
   },
   {
    "id": "g0-11",
@@ -2132,7 +2142,8 @@ window.STILLMATH = {
    "answer": 670.0,
    "tol": 0.00067,
    "show": "670",
-   "sol": "The difference is $3$, and $(62-5)/3+1=20$ terms. $S=\\dfrac{20}{2}(5+62)=670$."
+   "sol": "The difference is $3$, and $(62-5)/3+1=20$ terms. $S=\\dfrac{20}{2}(5+62)=670$.",
+   "cat": "Arithmetic and geometric series"
   },
   {
    "id": "g0-12",
@@ -2150,7 +2161,1338 @@ window.STILLMATH = {
    "answer": 1772.97525208118,
    "tol": 0.01,
    "show": "1772.98",
-   "sol": "This is a geometric series with first term $500/1.05$ and ratio $1/1.05$. The sum is $500\\dfrac{1-1.05^{-4}}{0.05}\\approx 1772.98$."
+   "sol": "This is a geometric series with first term $500/1.05$ and ratio $1/1.05$. The sum is $500\\dfrac{1-1.05^{-4}}{0.05}\\approx 1772.98$.",
+   "cat": "Present value and annuities"
+  },
+  {
+   "id": "g0-13",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Evaluate $\\dfrac{3}{4}-\\dfrac{2}{5}\\times\\dfrac{1}{2}-\\left(\\dfrac{1}{3}\\right)^{2}$, using the usual order of operations. A fraction is fine.",
+   "answer": 0.4388888888888889,
+   "tol": 1e-06,
+   "show": "\\frac{79}{180}",
+   "sol": "Powers and products come first: $\\left(\\frac{1}{3}\\right)^2=\\frac{1}{9}$ and $\\frac{2}{5}\\cdot\\frac{1}{2}=\\frac{1}{5}$. Then the expression equals $\\frac{79}{180}$.",
+   "cat": "Fractions and order of operations"
+  },
+  {
+   "id": "g0-14",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Evaluate $\\dfrac{5}{6}-\\dfrac{3}{4}\\div\\dfrac{2}{3}-\\left(\\dfrac{1}{2}\\right)^{2}$, using the usual order of operations. A fraction is fine.",
+   "answer": -0.5416666666666666,
+   "tol": 1e-06,
+   "show": "- \\frac{13}{24}",
+   "sol": "Powers and products come first: $\\left(\\frac{1}{2}\\right)^2=\\frac{1}{4}$ and $\\frac{3}{4}\\div\\frac{2}{3}=\\frac{9}{8}$. Then the expression equals $- \\frac{13}{24}$.",
+   "cat": "Fractions and order of operations"
+  },
+  {
+   "id": "g0-15",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Evaluate $\\dfrac{7}{8}+\\dfrac{1}{2}\\times\\dfrac{3}{5}-\\left(\\dfrac{2}{3}\\right)^{2}$, using the usual order of operations. A fraction is fine.",
+   "answer": 0.7305555555555555,
+   "tol": 1e-06,
+   "show": "\\frac{263}{360}",
+   "sol": "Powers and products come first: $\\left(\\frac{2}{3}\\right)^2=\\frac{4}{9}$ and $\\frac{1}{2}\\cdot\\frac{3}{5}=\\frac{3}{10}$. Then the expression equals $\\frac{263}{360}$.",
+   "cat": "Fractions and order of operations"
+  },
+  {
+   "id": "g0-16",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Evaluate $\\dfrac{4}{5}+\\dfrac{2}{3}\\div\\dfrac{5}{6}-\\left(\\dfrac{1}{4}\\right)^{2}$, using the usual order of operations. A fraction is fine.",
+   "answer": 1.5375,
+   "tol": 1.5375e-06,
+   "show": "\\frac{123}{80}",
+   "sol": "Powers and products come first: $\\left(\\frac{1}{4}\\right)^2=\\frac{1}{16}$ and $\\frac{2}{3}\\div\\frac{5}{6}=\\frac{4}{5}$. Then the expression equals $\\frac{123}{80}$.",
+   "cat": "Fractions and order of operations"
+  },
+  {
+   "id": "g0-17",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Evaluate $\\dfrac{1}{3}-\\dfrac{5}{6}\\times\\dfrac{3}{10}-\\left(\\dfrac{3}{2}\\right)^{2}$, using the usual order of operations. A fraction is fine.",
+   "answer": -2.1666666666666665,
+   "tol": 2.1666666666666665e-06,
+   "show": "- \\frac{13}{6}",
+   "sol": "Powers and products come first: $\\left(\\frac{3}{2}\\right)^2=\\frac{9}{4}$ and $\\frac{5}{6}\\cdot\\frac{3}{10}=\\frac{1}{4}$. Then the expression equals $- \\frac{13}{6}$.",
+   "cat": "Fractions and order of operations"
+  },
+  {
+   "id": "g0-18",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "A salary of $250$ rises by $20\\%$ and then falls by $20\\%$. What is the percent change from the original salary? Enter a negative number if it fell.",
+   "answer": -4.0,
+   "tol": 4e-06,
+   "show": "-4",
+   "sol": "The factors are $\\frac{6}{5}$ and $\\frac{4}{5}$, so the salary becomes $250\\times\\frac{6}{5}\\times\\frac{4}{5}=240$. The percent change is $100\\left(240-250\\right)/250=-4$.",
+   "cat": "Percent change"
+  },
+  {
+   "id": "g0-19",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "A salary of $800$ falls by $15\\%$ and then rises by $15\\%$. What is the percent change from the original salary? Enter a negative number if it fell. Give 2 decimals.",
+   "answer": -2.25,
+   "tol": 0.01,
+   "show": "-2.25",
+   "sol": "The factors are $\\frac{17}{20}$ and $\\frac{23}{20}$, so the salary becomes $800\\times\\frac{17}{20}\\times\\frac{23}{20}=782$. The percent change is $100\\left(782-800\\right)/800=- \\frac{9}{4}$.",
+   "cat": "Percent change"
+  },
+  {
+   "id": "g0-20",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "A salary of $1500$ rises by $8\\%$ and then rises by $5\\%$. What is the percent change from the original salary? Enter a negative number if it fell. Give 2 decimals.",
+   "answer": 13.4,
+   "tol": 0.01,
+   "show": "13.40",
+   "sol": "The factors are $\\frac{27}{25}$ and $\\frac{21}{20}$, so the salary becomes $1500\\times\\frac{27}{25}\\times\\frac{21}{20}=1701$. The percent change is $100\\left(1701-1500\\right)/1500=\\frac{67}{5}$.",
+   "cat": "Percent change"
+  },
+  {
+   "id": "g0-21",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "A salary of $60$ falls by $25\\%$ and then rises by $40\\%$. What is the percent change from the original salary? Enter a negative number if it fell.",
+   "answer": 5.0,
+   "tol": 4.9999999999999996e-06,
+   "show": "5",
+   "sol": "The factors are $\\frac{3}{4}$ and $\\frac{7}{5}$, so the salary becomes $60\\times\\frac{3}{4}\\times\\frac{7}{5}=63$. The percent change is $100\\left(63-60\\right)/60=5$.",
+   "cat": "Percent change"
+  },
+  {
+   "id": "g0-22",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "A salary of $2000$ rises by $25\\%$ and then falls by $20\\%$. What is the percent change from the original salary? Enter a negative number if it fell.",
+   "answer": 0.0,
+   "tol": 1e-06,
+   "show": "0",
+   "sol": "The factors are $\\frac{5}{4}$ and $\\frac{4}{5}$, so the salary becomes $2000\\times\\frac{5}{4}\\times\\frac{4}{5}=2000$. The percent change is $100\\left(2000-2000\\right)/2000=0$.",
+   "cat": "Percent change"
+  },
+  {
+   "id": "g0-23",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "expr",
+   "prompt": "Simplify $\\dfrac{\\sqrt{18}\\, x^{4}}{\\sqrt{2}\\, x}$ for $x>0$. Enter an expression in $x$.",
+   "answer": "3*x^3",
+   "vars": [
+    "x"
+   ],
+   "dom": [
+    0.6,
+    2.4
+   ],
+   "show": "3 x^{3}",
+   "sol": "$\\sqrt{18}/\\sqrt{2}=3$ and $x^{4}/x=x^{3}$, so the product is $3 x^{3}$.",
+   "cat": "Exponents and roots"
+  },
+  {
+   "id": "g0-24",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "expr",
+   "prompt": "Simplify $\\dfrac{\\sqrt{50}\\, x^{6}}{\\sqrt{2}\\, x^{2}}$ for $x>0$. Enter an expression in $x$.",
+   "answer": "5*x^4",
+   "vars": [
+    "x"
+   ],
+   "dom": [
+    0.6,
+    2.4
+   ],
+   "show": "5 x^{4}",
+   "sol": "$\\sqrt{50}/\\sqrt{2}=5$ and $x^{6}/x^{2}=x^{4}$, so the product is $5 x^{4}$.",
+   "cat": "Exponents and roots"
+  },
+  {
+   "id": "g0-25",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "expr",
+   "prompt": "Simplify $\\dfrac{\\sqrt{12}\\, x^{3}}{\\sqrt{3}\\, x^{7}}$ for $x>0$. Enter an expression in $x$.",
+   "answer": "2/x^4",
+   "vars": [
+    "x"
+   ],
+   "dom": [
+    0.6,
+    2.4
+   ],
+   "show": "\\frac{2}{x^{4}}",
+   "sol": "$\\sqrt{12}/\\sqrt{3}=2$ and $x^{3}/x^{7}=x^{-4}$, so the product is $\\frac{2}{x^{4}}$.",
+   "cat": "Exponents and roots"
+  },
+  {
+   "id": "g0-26",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "expr",
+   "prompt": "Simplify $\\dfrac{\\sqrt{12}\\, x^{6}}{\\sqrt{75}\\, x^{2}}$ for $x>0$. Enter an expression in $x$.",
+   "answer": "2*x^4/5",
+   "vars": [
+    "x"
+   ],
+   "dom": [
+    0.6,
+    2.4
+   ],
+   "show": "\\frac{2 x^{4}}{5}",
+   "sol": "$\\sqrt{12}/\\sqrt{75}=\\frac{2}{5}$ and $x^{6}/x^{2}=x^{4}$, so the product is $\\frac{2 x^{4}}{5}$.",
+   "cat": "Exponents and roots"
+  },
+  {
+   "id": "g0-27",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "expr",
+   "prompt": "Simplify $\\dfrac{\\sqrt{32}\\, x^{2}}{\\sqrt{2}\\, x^{5}}$ for $x>0$. Enter an expression in $x$.",
+   "answer": "4/x^3",
+   "vars": [
+    "x"
+   ],
+   "dom": [
+    0.6,
+    2.4
+   ],
+   "show": "\\frac{4}{x^{3}}",
+   "sol": "$\\sqrt{32}/\\sqrt{2}=4$ and $x^{2}/x^{5}=x^{-3}$, so the product is $\\frac{4}{x^{3}}$.",
+   "cat": "Exponents and roots"
+  },
+  {
+   "id": "g0-28",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Solve $\\ln(3x)-\\ln(4)=\\ln(2)$. Enter $x$. A fraction is fine.",
+   "answer": 2.6666666666666665,
+   "tol": 2.6666666666666664e-06,
+   "show": "\\frac{8}{3}",
+   "sol": "The difference rule gives $\\ln(3x/4)=\\ln 2$, so $3x/4=2$ and $x=\\frac{8}{3}$. Exponentiating both sides is the same step.",
+   "cat": "Logarithms and exponential equations"
+  },
+  {
+   "id": "g0-29",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Solve $\\ln(5x)-\\ln(2)=\\ln(6)$. Enter $x$. A fraction is fine.",
+   "answer": 2.4,
+   "tol": 2.4e-06,
+   "show": "\\frac{12}{5}",
+   "sol": "The difference rule gives $\\ln(5x/2)=\\ln 6$, so $5x/2=6$ and $x=\\frac{12}{5}$. Exponentiating both sides is the same step.",
+   "cat": "Logarithms and exponential equations"
+  },
+  {
+   "id": "g0-30",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Solve $\\ln(4x)-\\ln(3)=\\ln(8)$. Enter $x$. A fraction is fine.",
+   "answer": 6.0,
+   "tol": 6e-06,
+   "show": "6",
+   "sol": "The difference rule gives $\\ln(4x/3)=\\ln 8$, so $4x/3=8$ and $x=6$. Exponentiating both sides is the same step.",
+   "cat": "Logarithms and exponential equations"
+  },
+  {
+   "id": "g0-31",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Solve $\\ln(x)-\\ln(6)=\\ln(3)$. Enter $x$. A fraction is fine.",
+   "answer": 18.0,
+   "tol": 1.8e-05,
+   "show": "18",
+   "sol": "The difference rule gives $\\ln(x/6)=\\ln 3$, so $x/6=3$ and $x=18$. Exponentiating both sides is the same step.",
+   "cat": "Logarithms and exponential equations"
+  },
+  {
+   "id": "g0-32",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Solve $\\ln(2x)+\\ln(4)=\\ln(40)$. Enter $x$. A fraction is fine.",
+   "answer": 5.0,
+   "tol": 4.9999999999999996e-06,
+   "show": "5",
+   "sol": "The sum rule gives $\\ln(8x)=\\ln 40$, so $8x=40$ and $x=5$.",
+   "cat": "Logarithms and exponential equations"
+  },
+  {
+   "id": "g0-33",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "mat",
+   "prompt": "Solve $2 x^{2} + 7 x - 4=0$. Enter the roots in increasing order as a row of two numbers. Fractions are fine.",
+   "rows": 1,
+   "cols": 2,
+   "answer": [
+    [
+     -4.0,
+     0.5
+    ]
+   ],
+   "tol": 1e-06,
+   "labels": null,
+   "show": "\\begin{bmatrix}-4&\\frac{1}{2}\\end{bmatrix}",
+   "sol": "The discriminant is $81$. The roots are $-4$ and $\\frac{1}{2}$.",
+   "cat": "Quadratic equations"
+  },
+  {
+   "id": "g0-34",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "mat",
+   "prompt": "Solve $x^{2} + 2 x - 15=0$. Enter the roots in increasing order as a row of two numbers. Fractions are fine.",
+   "rows": 1,
+   "cols": 2,
+   "answer": [
+    [
+     -5.0,
+     3.0
+    ]
+   ],
+   "tol": 1e-06,
+   "labels": null,
+   "show": "\\begin{bmatrix}-5&3\\end{bmatrix}",
+   "sol": "The discriminant is $64$. The roots are $-5$ and $3$.",
+   "cat": "Quadratic equations"
+  },
+  {
+   "id": "g0-35",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "mat",
+   "prompt": "Solve $3 x^{2} - 4 x - 4=0$. Enter the roots in increasing order as a row of two numbers. Fractions are fine.",
+   "rows": 1,
+   "cols": 2,
+   "answer": [
+    [
+     -0.6666666666666666,
+     2.0
+    ]
+   ],
+   "tol": 1e-06,
+   "labels": null,
+   "show": "\\begin{bmatrix}- \\frac{2}{3}&2\\end{bmatrix}",
+   "sol": "The discriminant is $64$. The roots are $- \\frac{2}{3}$ and $2$.",
+   "cat": "Quadratic equations"
+  },
+  {
+   "id": "g0-36",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "mat",
+   "prompt": "Solve $2 x^{2} + 5 x + 3=0$. Enter the roots in increasing order as a row of two numbers. Fractions are fine.",
+   "rows": 1,
+   "cols": 2,
+   "answer": [
+    [
+     -1.5,
+     -1.0
+    ]
+   ],
+   "tol": 1e-06,
+   "labels": null,
+   "show": "\\begin{bmatrix}- \\frac{3}{2}&-1\\end{bmatrix}",
+   "sol": "The discriminant is $1$. The roots are $- \\frac{3}{2}$ and $-1$.",
+   "cat": "Quadratic equations"
+  },
+  {
+   "id": "g0-37",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "mat",
+   "prompt": "Solve $2 x^{2} - 11 x + 12=0$. Enter the roots in increasing order as a row of two numbers. Fractions are fine.",
+   "rows": 1,
+   "cols": 2,
+   "answer": [
+    [
+     1.5,
+     4.0
+    ]
+   ],
+   "tol": 1e-06,
+   "labels": null,
+   "show": "\\begin{bmatrix}\\frac{3}{2}&4\\end{bmatrix}",
+   "sol": "The discriminant is $25$. The roots are $\\frac{3}{2}$ and $4$.",
+   "cat": "Quadratic equations"
+  },
+  {
+   "id": "g0-38",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "mat",
+   "prompt": "Solve $x+y=-1$ and $2x-y=7$. Enter $(x,y)$ as a column vector. Fractions are fine.",
+   "rows": 2,
+   "cols": 1,
+   "answer": [
+    [
+     2.0
+    ],
+    [
+     -3.0
+    ]
+   ],
+   "tol": 1e-06,
+   "labels": null,
+   "show": "\\begin{bmatrix}2\\\\-3\\end{bmatrix}",
+   "sol": "Solving the system gives $x=2$ and $y=-3$. Both original equations hold at that point.",
+   "cat": "Systems of two linear equations"
+  },
+  {
+   "id": "g0-39",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "mat",
+   "prompt": "Solve $3x+y=-1$ and $x+y=3$. Enter $(x,y)$ as a column vector. Fractions are fine.",
+   "rows": 2,
+   "cols": 1,
+   "answer": [
+    [
+     -2.0
+    ],
+    [
+     5.0
+    ]
+   ],
+   "tol": 1e-06,
+   "labels": null,
+   "show": "\\begin{bmatrix}-2\\\\5\\end{bmatrix}",
+   "sol": "Solving the system gives $x=-2$ and $y=5$. Both original equations hold at that point.",
+   "cat": "Systems of two linear equations"
+  },
+  {
+   "id": "g0-40",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "mat",
+   "prompt": "Solve $x-2y=2$ and $2x+y=9$. Enter $(x,y)$ as a column vector. Fractions are fine.",
+   "rows": 2,
+   "cols": 1,
+   "answer": [
+    [
+     4.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "tol": 1e-06,
+   "labels": null,
+   "show": "\\begin{bmatrix}4\\\\1\\end{bmatrix}",
+   "sol": "Solving the system gives $x=4$ and $y=1$. Both original equations hold at that point.",
+   "cat": "Systems of two linear equations"
+  },
+  {
+   "id": "g0-41",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "mat",
+   "prompt": "Solve $2x+2y=2$ and $x-y=2$. Enter $(x,y)$ as a column vector. Fractions are fine.",
+   "rows": 2,
+   "cols": 1,
+   "answer": [
+    [
+     1.5
+    ],
+    [
+     -0.5
+    ]
+   ],
+   "tol": 1e-06,
+   "labels": null,
+   "show": "\\begin{bmatrix}\\frac{3}{2}\\\\- \\frac{1}{2}\\end{bmatrix}",
+   "sol": "Solving the system gives $x=\\frac{3}{2}$ and $y=- \\frac{1}{2}$. Both original equations hold at that point.",
+   "cat": "Systems of two linear equations"
+  },
+  {
+   "id": "g0-42",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "mat",
+   "prompt": "Solve $x-y=-1$ and $2x+y=-8$. Enter $(x,y)$ as a column vector. Fractions are fine.",
+   "rows": 2,
+   "cols": 1,
+   "answer": [
+    [
+     -3.0
+    ],
+    [
+     -2.0
+    ]
+   ],
+   "tol": 1e-06,
+   "labels": null,
+   "show": "\\begin{bmatrix}-3\\\\-2\\end{bmatrix}",
+   "sol": "Solving the system gives $x=-3$ and $y=-2$. Both original equations hold at that point.",
+   "cat": "Systems of two linear equations"
+  },
+  {
+   "id": "g0-43",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "mat",
+   "prompt": "Solve $|x - 2|\\le 5$ by rewriting it as two linear inequalities. Enter the lower and upper endpoints of the solution interval, in that order.",
+   "rows": 1,
+   "cols": 2,
+   "answer": [
+    [
+     -3.0,
+     7.0
+    ]
+   ],
+   "tol": 1e-06,
+   "labels": null,
+   "show": "\\begin{bmatrix}-3&7\\end{bmatrix}",
+   "sol": "$-5\\le x - 2\\le 5$. Solving those linear inequalities gives $-3\\le x\\le 7$.",
+   "cat": "Absolute-value and linear inequalities"
+  },
+  {
+   "id": "g0-44",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "mat",
+   "prompt": "Solve $|3 x + 6|\\le 9$ by rewriting it as two linear inequalities. Enter the lower and upper endpoints of the solution interval, in that order.",
+   "rows": 1,
+   "cols": 2,
+   "answer": [
+    [
+     -5.0,
+     1.0
+    ]
+   ],
+   "tol": 1e-06,
+   "labels": null,
+   "show": "\\begin{bmatrix}-5&1\\end{bmatrix}",
+   "sol": "$-9\\le 3 x + 6\\le 9$. Solving those linear inequalities gives $-5\\le x\\le 1$.",
+   "cat": "Absolute-value and linear inequalities"
+  },
+  {
+   "id": "g0-45",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "mat",
+   "prompt": "Solve $|2 x + 1|\\le 7$ by rewriting it as two linear inequalities. Enter the lower and upper endpoints of the solution interval, in that order.",
+   "rows": 1,
+   "cols": 2,
+   "answer": [
+    [
+     -4.0,
+     3.0
+    ]
+   ],
+   "tol": 1e-06,
+   "labels": null,
+   "show": "\\begin{bmatrix}-4&3\\end{bmatrix}",
+   "sol": "$-7\\le 2 x + 1\\le 7$. Solving those linear inequalities gives $-4\\le x\\le 3$.",
+   "cat": "Absolute-value and linear inequalities"
+  },
+  {
+   "id": "g0-46",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "mat",
+   "prompt": "Solve $|4 x - 8|\\le 4$ by rewriting it as two linear inequalities. Enter the lower and upper endpoints of the solution interval, in that order.",
+   "rows": 1,
+   "cols": 2,
+   "answer": [
+    [
+     1.0,
+     3.0
+    ]
+   ],
+   "tol": 1e-06,
+   "labels": null,
+   "show": "\\begin{bmatrix}1&3\\end{bmatrix}",
+   "sol": "$-4\\le 4 x - 8\\le 4$. Solving those linear inequalities gives $1\\le x\\le 3$.",
+   "cat": "Absolute-value and linear inequalities"
+  },
+  {
+   "id": "g0-47",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "mat",
+   "prompt": "Solve $|4 - 2 x|\\le 6$ by rewriting it as two linear inequalities. Enter the lower and upper endpoints of the solution interval, in that order.",
+   "rows": 1,
+   "cols": 2,
+   "answer": [
+    [
+     -1.0,
+     5.0
+    ]
+   ],
+   "tol": 1e-06,
+   "labels": null,
+   "show": "\\begin{bmatrix}-1&5\\end{bmatrix}",
+   "sol": "$-6\\le 4 - 2 x\\le 6$. Solving those linear inequalities gives $-1\\le x\\le 5$.",
+   "cat": "Absolute-value and linear inequalities"
+  },
+  {
+   "id": "g0-48",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "expr",
+   "prompt": "Let $f(x)=\\sqrt{x}$, defined for $x\\ge 0$, and $g(x)=x+1$. Find a formula for $(f\\circ g)^{-1}(x)$.",
+   "answer": "x^2 - 1",
+   "vars": [
+    "x"
+   ],
+   "dom": [
+    0.6,
+    2.4
+   ],
+   "show": "x^{2} - 1",
+   "sol": "Compose first: $(f\\circ g)(x)=\\sqrt{x + 1}$, which needs $x + 1\\ge 0$. Set $y=\\sqrt{x + 1}$ and square both sides. The inverse formula is $x^{2} - 1$.",
+   "cat": "Functions (composition and inverses)"
+  },
+  {
+   "id": "g0-49",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "expr",
+   "prompt": "Let $f(x)=\\sqrt{x}$, defined for $x\\ge 0$, and $g(x)=x+9$. Find a formula for $(f\\circ g)^{-1}(x)$.",
+   "answer": "x^2 - 9",
+   "vars": [
+    "x"
+   ],
+   "dom": [
+    0.6,
+    2.4
+   ],
+   "show": "x^{2} - 9",
+   "sol": "Compose first: $(f\\circ g)(x)=\\sqrt{x + 9}$, which needs $x + 9\\ge 0$. Set $y=\\sqrt{x + 9}$ and square both sides. The inverse formula is $x^{2} - 9$.",
+   "cat": "Functions (composition and inverses)"
+  },
+  {
+   "id": "g0-50",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "expr",
+   "prompt": "Let $f(x)=\\sqrt{x}$, defined for $x\\ge 0$, and $g(x)=x-2$. Find a formula for $(f\\circ g)^{-1}(x)$.",
+   "answer": "x^2 + 2",
+   "vars": [
+    "x"
+   ],
+   "dom": [
+    0.6,
+    2.4
+   ],
+   "show": "x^{2} + 2",
+   "sol": "Compose first: $(f\\circ g)(x)=\\sqrt{x - 2}$, which needs $x - 2\\ge 0$. Set $y=\\sqrt{x - 2}$ and square both sides. The inverse formula is $x^{2} + 2$.",
+   "cat": "Functions (composition and inverses)"
+  },
+  {
+   "id": "g0-51",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "expr",
+   "prompt": "Let $f(x)=\\sqrt{x}$, defined for $x\\ge 0$, and $g(x)=2x$. Find a formula for $(f\\circ g)^{-1}(x)$.",
+   "answer": "x^2/2",
+   "vars": [
+    "x"
+   ],
+   "dom": [
+    0.6,
+    2.4
+   ],
+   "show": "\\frac{x^{2}}{2}",
+   "sol": "Compose first: $(f\\circ g)(x)=\\sqrt{2 x}$, which needs $2 x\\ge 0$. Set $y=\\sqrt{2 x}$ and square both sides. The inverse formula is $\\frac{x^{2}}{2}$.",
+   "cat": "Functions (composition and inverses)"
+  },
+  {
+   "id": "g0-52",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "expr",
+   "prompt": "Let $f(x)=\\sqrt{x}$, defined for $x\\ge 0$, and $g(x)=3x+3$. Find a formula for $(f\\circ g)^{-1}(x)$.",
+   "answer": "x^2/3 - 1",
+   "vars": [
+    "x"
+   ],
+   "dom": [
+    0.6,
+    2.4
+   ],
+   "show": "\\frac{x^{2}}{3} - 1",
+   "sol": "Compose first: $(f\\circ g)(x)=\\sqrt{3 x + 3}$, which needs $3 x + 3\\ge 0$. Set $y=\\sqrt{3 x + 3}$ and square both sides. The inverse formula is $\\frac{x^{2}}{3} - 1$.",
+   "cat": "Functions (composition and inverses)"
+  },
+  {
+   "id": "g0-53",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "A line passes through $(0,2)$ and $(3,8)$. Find its slope. A fraction is fine.",
+   "answer": 2.0,
+   "tol": 2e-06,
+   "show": "2",
+   "sol": "Slope is $\\dfrac{8-(2)}{3-(0)}=2$.",
+   "cat": "Slope and lines"
+  },
+  {
+   "id": "g0-54",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "A line passes through $(5,1)$ and $(1,9)$. Find its slope. A fraction is fine.",
+   "answer": -2.0,
+   "tol": 2e-06,
+   "show": "-2",
+   "sol": "Slope is $\\dfrac{9-(1)}{1-(5)}=-2$.",
+   "cat": "Slope and lines"
+  },
+  {
+   "id": "g0-55",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "A line passes through $(-2,-4)$ and $(4,5)$. Find its slope. A fraction is fine.",
+   "answer": 1.5,
+   "tol": 1.5e-06,
+   "show": "\\frac{3}{2}",
+   "sol": "Slope is $\\dfrac{5-(-4)}{4-(-2)}=\\frac{3}{2}$.",
+   "cat": "Slope and lines"
+  },
+  {
+   "id": "g0-56",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "A line passes through $(2,3)$ and $(7,3)$. Find its slope. A fraction is fine.",
+   "answer": 0.0,
+   "tol": 1e-06,
+   "show": "0",
+   "sol": "Slope is $\\dfrac{3-(3)}{7-(2)}=0$.",
+   "cat": "Slope and lines"
+  },
+  {
+   "id": "g0-57",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "A line passes through $(8,-2)$ and $(2,1)$. Find its slope. A fraction is fine.",
+   "answer": -0.5,
+   "tol": 1e-06,
+   "show": "- \\frac{1}{2}",
+   "sol": "Slope is $\\dfrac{1-(-2)}{2-(8)}=- \\frac{1}{2}$.",
+   "cat": "Slope and lines"
+  },
+  {
+   "id": "g0-58",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Find $\\sin\\dfrac{2\\pi}{3}$. Use the $\\pi/3$ reference triangle with opposite $\\sqrt{3}$, adjacent $1$ and hypotenuse $2$, and keep the quadrant sign.",
+   "answer": 0.8660254037844386,
+   "tol": 1e-06,
+   "show": "\\frac{\\sqrt{3}}{2} \\approx 0.8660",
+   "sol": "SOH-CAH-TOA on that triangle gives the reference value. Quadrant II makes sine positive, so the reference value $\\sqrt{3}/2$ keeps its sign. So $\\sin\\dfrac{2\\pi}{3}=\\frac{\\sqrt{3}}{2}$. Check the identity: $\\sin^2+\\cos^2=1$ at this angle.",
+   "cat": "Unit circle and basic trig"
+  },
+  {
+   "id": "g0-59",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Find $\\cos\\dfrac{3\\pi}{4}$. Use the $\\pi/4$ reference triangle with opposite $1$, adjacent $1$ and hypotenuse $\\sqrt{2}$, and keep the quadrant sign.",
+   "answer": -0.7071067811865476,
+   "tol": 1e-06,
+   "show": "- \\frac{\\sqrt{2}}{2} \\approx -0.7071",
+   "sol": "SOH-CAH-TOA on that triangle gives the reference value. Quadrant II makes cosine negative, so $\\cos(\\pi/4)=\\sqrt{2}/2$ becomes negative. So $\\cos\\dfrac{3\\pi}{4}=- \\frac{\\sqrt{2}}{2}$. Check the identity: $\\sin^2+\\cos^2=1$ at this angle.",
+   "cat": "Unit circle and basic trig"
+  },
+  {
+   "id": "g0-60",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Find $\\sin\\dfrac{5\\pi}{6}$. Use the $\\pi/6$ reference triangle with opposite $1$, adjacent $\\sqrt{3}$ and hypotenuse $2$, and keep the quadrant sign.",
+   "answer": 0.5,
+   "tol": 1e-06,
+   "show": "\\frac{1}{2}",
+   "sol": "SOH-CAH-TOA on that triangle gives the reference value. Quadrant II makes sine positive, so $\\sin(\\pi/6)=1/2$ keeps its sign. So $\\sin\\dfrac{5\\pi}{6}=\\frac{1}{2}$. Check the identity: $\\sin^2+\\cos^2=1$ at this angle.",
+   "cat": "Unit circle and basic trig"
+  },
+  {
+   "id": "g0-61",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Find $\\cos\\dfrac{5\\pi}{6}$. Use the $\\pi/6$ reference triangle with opposite $1$, adjacent $\\sqrt{3}$ and hypotenuse $2$, and keep the quadrant sign.",
+   "answer": -0.8660254037844386,
+   "tol": 1e-06,
+   "show": "- \\frac{\\sqrt{3}}{2} \\approx -0.8660",
+   "sol": "SOH-CAH-TOA on that triangle gives the reference value. Quadrant II makes cosine negative, so $\\cos(\\pi/6)=\\sqrt{3}/2$ becomes negative. So $\\cos\\dfrac{5\\pi}{6}=- \\frac{\\sqrt{3}}{2}$. Check the identity: $\\sin^2+\\cos^2=1$ at this angle.",
+   "cat": "Unit circle and basic trig"
+  },
+  {
+   "id": "g0-62",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Find $\\sin\\dfrac{4\\pi}{3}$. Use the $\\pi/3$ reference triangle with opposite $\\sqrt{3}$, adjacent $1$ and hypotenuse $2$, and keep the quadrant sign.",
+   "answer": -0.8660254037844386,
+   "tol": 1e-06,
+   "show": "- \\frac{\\sqrt{3}}{2} \\approx -0.8660",
+   "sol": "SOH-CAH-TOA on that triangle gives the reference value. Quadrant III makes sine negative, so $\\sin(\\pi/3)=\\sqrt{3}/2$ becomes negative. So $\\sin\\dfrac{4\\pi}{3}=- \\frac{\\sqrt{3}}{2}$. Check the identity: $\\sin^2+\\cos^2=1$ at this angle.",
+   "cat": "Unit circle and basic trig"
+  },
+  {
+   "id": "g0-63",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Find the sum $3+7+11+\\cdots+43$.",
+   "answer": 253.0,
+   "tol": 0.00025299999999999997,
+   "show": "253",
+   "sol": "The difference is $4$, and $(43-3)/4+1=11$ terms. $S=\\dfrac{11}{2}(3+43)=253$.",
+   "cat": "Arithmetic and geometric series"
+  },
+  {
+   "id": "g0-64",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Find the sum $2+7+12+\\cdots+47$.",
+   "answer": 245.0,
+   "tol": 0.000245,
+   "show": "245",
+   "sol": "The difference is $5$, and $(47-2)/5+1=10$ terms. $S=\\dfrac{10}{2}(2+47)=245$.",
+   "cat": "Arithmetic and geometric series"
+  },
+  {
+   "id": "g0-65",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Find the sum $10+16+22+\\cdots+70$.",
+   "answer": 440.0,
+   "tol": 0.00043999999999999996,
+   "show": "440",
+   "sol": "The difference is $6$, and $(70-10)/6+1=11$ terms. $S=\\dfrac{11}{2}(10+70)=440$.",
+   "cat": "Arithmetic and geometric series"
+  },
+  {
+   "id": "g0-66",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Find the sum $20+17+14+\\cdots+2$.",
+   "answer": 77.0,
+   "tol": 7.7e-05,
+   "show": "77",
+   "sol": "The difference is $-3$, and $(2-20)/-3+1=7$ terms. $S=\\dfrac{7}{2}(20+2)=77$.",
+   "cat": "Arithmetic and geometric series"
+  },
+  {
+   "id": "g0-67",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "Find the sum $1+4+7+\\cdots+100$.",
+   "answer": 1717.0,
+   "tol": 0.001717,
+   "show": "1717",
+   "sol": "The difference is $3$, and $(100-1)/3+1=34$ terms. $S=\\dfrac{34}{2}(1+100)=1717$.",
+   "cat": "Arithmetic and geometric series"
+  },
+  {
+   "id": "g0-68",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "An annuity pays $200$ at the end of each year for $5$ years. The interest rate is $4\\%$ per year. Find the present value. Give $2$ decimals.",
+   "answer": 890.3644662032411,
+   "tol": 0.01,
+   "show": "890.36",
+   "sol": "This is a geometric series with first term $200/1.04$ and ratio $1/1.04$. The sum is $200\\dfrac{1-1.04^{-5}}{0.04}\\approx 890.36$.",
+   "cat": "Present value and annuities"
+  },
+  {
+   "id": "g0-69",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "An annuity pays $1000$ at the end of each year for $3$ years. The interest rate is $6\\%$ per year. Find the present value. Give $2$ decimals.",
+   "answer": 2673.011949461636,
+   "tol": 0.01,
+   "show": "2673.01",
+   "sol": "This is a geometric series with first term $1000/1.06$ and ratio $1/1.06$. The sum is $1000\\dfrac{1-1.06^{-3}}{0.06}\\approx 2673.01$.",
+   "cat": "Present value and annuities"
+  },
+  {
+   "id": "g0-70",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "An annuity pays $750$ at the end of each year for $6$ years. The interest rate is $8\\%$ per year. Find the present value. Give $2$ decimals.",
+   "answer": 3467.1597479708926,
+   "tol": 0.01,
+   "show": "3467.16",
+   "sol": "This is a geometric series with first term $750/1.08$ and ratio $1/1.08$. The sum is $750\\dfrac{1-1.08^{-6}}{0.08}\\approx 3467.16$.",
+   "cat": "Present value and annuities"
+  },
+  {
+   "id": "g0-71",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "An annuity pays $100$ at the end of each year for $10$ years. The interest rate is $5\\%$ per year. Find the present value. Give $2$ decimals.",
+   "answer": 772.1734929184812,
+   "tol": 0.01,
+   "show": "772.17",
+   "sol": "This is a geometric series with first term $100/1.05$ and ratio $1/1.05$. The sum is $100\\dfrac{1-1.05^{-10}}{0.05}\\approx 772.17$.",
+   "cat": "Present value and annuities"
+  },
+  {
+   "id": "g0-72",
+   "g": 0,
+   "tags": [
+    "348",
+    "365",
+    "366",
+    "468",
+    "457",
+    "450"
+   ],
+   "type": "num",
+   "prompt": "An annuity pays $400$ at the end of each year for $7$ years. The interest rate is $3\\%$ per year. Find the present value. Give $2$ decimals.",
+   "answer": 2492.1131820886167,
+   "tol": 0.01,
+   "show": "2492.11",
+   "sol": "This is a geometric series with first term $400/1.03$ and ratio $1/1.03$. The sum is $400\\dfrac{1-1.03^{-7}}{0.03}\\approx 2492.11$.",
+   "cat": "Present value and annuities"
   }
  ]
 };

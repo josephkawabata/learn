@@ -22,6 +22,10 @@ h3{font-size:.95rem;margin:0 0 .4rem;text-transform:uppercase;letter-spacing:.03
 .card ul{margin:0;padding-left:1.1rem}.card li{margin:.15rem 0}.card p{margin:0}
 .card.forget{background:#fbfaf4;border-style:dashed}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:.5rem}
+.catrow{margin:0 0 1.15rem}
+.cath{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem .8rem;margin:0 0 .4rem}
+.cath h3{margin:0;text-transform:none;letter-spacing:0;font-size:.98rem;font-weight:650;color:var(--ink)}
+.catcount{color:var(--muted);font-size:.8rem;font-weight:500}
 .sq{display:block;width:100%;background:#fff;border:2px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)}
 .sq::before{content:"";display:block;padding-top:100%}
 .sq:hover,.sq:focus-visible{border-color:var(--blue);outline:none}

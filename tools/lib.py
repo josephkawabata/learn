@@ -37,21 +37,27 @@ def _num_show(val, dp):
     return f"{f:.{dp}f}" if dp else f"{f:.6g}"
 
 
-def num(g, tags, prompt, val, dp=None, sol="", show=None):
+def _store(q, cat):
+    if cat:
+        q["cat"] = cat
+    QUESTIONS.append(q)
+
+
+def num(g, tags, prompt, val, dp=None, sol="", show=None, cat=None):
     """Numeric answer. dp = decimal places asked; None = exact (tight tolerance)."""
     f = float(val)
     tol = 10 ** (-dp) if dp else 1e-6 * max(1.0, abs(f))
-    QUESTIONS.append(dict(id=_id(g), g=g, tags=_tags(tags), type="num", prompt=prompt,
-                          answer=f, tol=tol, show=show or _num_show(val, dp), sol=sol))
+    _store(dict(id=_id(g), g=g, tags=_tags(tags), type="num", prompt=prompt,
+                answer=f, tol=tol, show=show or _num_show(val, dp), sol=sol), cat)
 
 
-def expr(g, tags, prompt, e, vars_, dom=(0.6, 2.4), sol="", show=None):
-    QUESTIONS.append(dict(id=_id(g), g=g, tags=_tags(tags), type="expr", prompt=prompt,
-                          answer=js_expr(e), vars=list(vars_), dom=list(dom),
-                          show=show or sp.latex(e), sol=sol))
+def expr(g, tags, prompt, e, vars_, dom=(0.6, 2.4), sol="", show=None, cat=None):
+    _store(dict(id=_id(g), g=g, tags=_tags(tags), type="expr", prompt=prompt,
+                answer=js_expr(e), vars=list(vars_), dom=list(dom),
+                show=show or sp.latex(e), sol=sol), cat)
 
 
-def mat(g, tags, prompt, M, dp=None, sol="", labels=None, show=None):
+def mat(g, tags, prompt, M, dp=None, sol="", labels=None, show=None, cat=None):
     M = sp.Matrix(M)
     tol = 10 ** (-dp) if dp else 1e-6
     ans = [[float(M[i, j]) for j in range(M.cols)] for i in range(M.rows)]
@@ -62,9 +68,9 @@ def mat(g, tags, prompt, M, dp=None, sol="", labels=None, show=None):
             return sp.latex(v)
         body = r"\\".join("&".join(cell(M[i, j]) for j in range(M.cols)) for i in range(M.rows))
         show = r"\begin{bmatrix}" + body + r"\end{bmatrix}"
-    QUESTIONS.append(dict(id=_id(g), g=g, tags=_tags(tags), type="mat", prompt=prompt,
-                          rows=M.rows, cols=M.cols, answer=ans, tol=tol,
-                          labels=labels, show=show, sol=sol))
+    _store(dict(id=_id(g), g=g, tags=_tags(tags), type="mat", prompt=prompt,
+                rows=M.rows, cols=M.cols, answer=ans, tol=tol,
+                labels=labels, show=show, sol=sol), cat)
 
 
 def choice(g, tags, prompt, correct, wrong, sol=""):
