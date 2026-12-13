@@ -32,7 +32,7 @@ The home page lists seven things:
 | 345 and 366 prep | [exercises/#/econ345](https://josephkawabata.github.io/exercises/#/econ345) |
 | Diffy Qs | [exercises/#/diffyqs](https://josephkawabata.github.io/exercises/#/diffyqs) |
 | Python for AI & Finance | `courses/python-ai-finance/` |
-| Math Practice | `math-practice/` (the original site, unchanged) |
+| Math Practice | `math-practice/` (the original algebra and trig site) |
 | Arithmetic and algebra drills | [dummy](https://josephkawabata.github.io/dummy/) |
 | Chess Memory Game | [chess positions](https://josephkawabata.github.io/chess_positions/) |
 
