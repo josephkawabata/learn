@@ -359,12 +359,20 @@
       var head = el("div", { class: "cath" });
       head.appendChild(el("h3", null, subject));
       block.appendChild(head);
-      var list = el("div", { class: "ptiles", role: "list" });
+      var list = el("div", { class: "grid", role: "list" });
       window.MATHGEN.types.filter(function (t) { return t.subject === subject; }).forEach(function (t) {
         var score = tally(t.id);
-        var a = el("a", { class: "ptile", href: "#/practice/" + t.id, role: "listitem" });
-        a.appendChild(el("span", { class: "ptile-name" }, t.title));
-        a.appendChild(el("span", { class: "ptile-score" }, score.correct + " correct of " + score.attempted));
+        var state = score.correct > 0 ? "s-solved" : (score.attempted > 0 ? "s-tried" : "");
+        var label = t.title + ". " + score.correct + " correct of " + score.attempted + ".";
+        var a = el("a", {
+          class: ("sq " + state).trim(),
+          href: "#/practice/" + t.id,
+          role: "listitem",
+          "aria-label": label
+        });
+        if (window.bindStillMathTip) {
+          window.bindStillMathTip(a, "<p>" + t.title + "</p><p>" + score.correct + " correct of " + score.attempted + "</p>");
+        }
         list.appendChild(a);
       });
       block.appendChild(list);
@@ -511,4 +519,7 @@
     show(type.next(), false);
     return true;
   };
+
+  window.rewritePracticeAnswer = rewriteAnswer;
+  window.practicePreviewTex = previewTex;
 })();

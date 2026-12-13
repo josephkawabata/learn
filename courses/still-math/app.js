@@ -242,6 +242,7 @@
     anchor.addEventListener("focus", function () { scheduleTip(anchor, html, 0); });
     anchor.addEventListener("blur", hideTip);
   }
+  window.bindStillMathTip = bindTip;
   window.addEventListener("scroll", function () { if (tipAnchor) placeTip(tipAnchor); }, true);
   window.addEventListener("resize", function () { if (tipAnchor) placeTip(tipAnchor); });
 
@@ -396,9 +397,210 @@
     });
   }
 
+  var GKEY = "stillmath.generator.v1";
+  function generatorTally(id) {
+    var data = load(GKEY, {});
+    return data[id] || { correct: 0, attempted: 0 };
+  }
+  function putGeneratorTally(id, row) {
+    var data = load(GKEY, {});
+    data[id] = row;
+    save(GKEY, data);
+  }
+  function wireAnswerSymbols(input, preview) {
+    if (!input || input.type === "radio") return;
+    var composing = false;
+    function paint() {
+      if (!preview || !window.practicePreviewTex || !window.katex) return;
+      var tex = window.practicePreviewTex(input.value);
+      if (!tex) { preview.hidden = true; preview.innerHTML = ""; return; }
+      try {
+        window.katex.render(tex, preview, { throwOnError: true, displayMode: true });
+        preview.hidden = false;
+      } catch (e) { preview.hidden = true; preview.innerHTML = ""; }
+    }
+    input.addEventListener("compositionstart", function () { composing = true; });
+    input.addEventListener("compositionend", function () {
+      composing = false;
+      if (window.rewritePracticeAnswer) window.rewritePracticeAnswer(input);
+      paint();
+    });
+    input.addEventListener("input", function (e) {
+      if (composing || (e && e.isComposing)) return;
+      if (window.rewritePracticeAnswer) window.rewritePracticeAnswer(input);
+      paint();
+    });
+  }
+  function renderGenerated(q) {
+    var make = window.TOPICGEN.get(q.id);
+    hideTip();
+    app.innerHTML = "";
+    var place = placement(q);
+    document.title = "Exercise " + place.idx + " · " + COURSE;
+    app.appendChild(el("a", { class: "back", href: "#/g" + q.g }, "\u2190 " + groupTitle(q.g)));
+    var box = el("section", { class: "qbox pscreen" });
+    box.appendChild(el("div", { class: "qmeta" },
+      "<span>Exercise " + place.idx + " of " + place.total + "</span>" + (isHs(q) ? '<span class="chip">High School</span>' : q.tags.map(courseChip).join(" "))));
+    var prompt = el("div", { class: "prompt", id: "prompt" });
+    box.appendChild(prompt);
+    var help = el("p", { class: "fmt" });
+    box.appendChild(help);
+    var form = el("form", { class: "answer genrow", autocomplete: "off" });
+    box.appendChild(form);
+    var preview = el("div", { class: "genpreview" });
+    preview.hidden = true;
+    box.appendChild(preview);
+    var feedback = el("div", { class: "feedback", id: "feedback", role: "status", "aria-live": "polite" });
+    box.appendChild(feedback);
+    var next = el("button", { type: "button", class: "secondary", id: "next-problem" }, "New problem");
+    next.hidden = true;
+    box.appendChild(next);
+    var reveal = el("div", { class: "reveal", id: "reveal", hidden: "hidden" });
+    box.appendChild(reveal);
+    var score = el("p", { class: "fmt genscore" });
+    box.appendChild(score);
+    var pos = place.idx - 1;
+    var nav = el("div", { class: "qnav" });
+    var prev = pos > 0 ? place.list[pos - 1] : null;
+    var nxt = pos < place.list.length - 1 ? place.list[pos + 1] : null;
+    nav.appendChild(prev ? el("a", { href: "#/q/" + prev.id, class: "navbtn" }, "\u2190 Previous") : el("span"));
+    nav.appendChild(nxt ? el("a", { href: "#/q/" + nxt.id, class: "navbtn" }, "Next \u2192") : el("a", { href: "#/g" + q.g, class: "navbtn" }, "Back to the list"));
+    box.appendChild(nav);
+    app.appendChild(box);
+
+    var current = null;
+    var counted = false;
+    function paintScore() {
+      var t = generatorTally(q.id);
+      score.textContent = t.correct + " correct of " + t.attempted;
+    }
+    function showSolution() {
+      if (!current) return;
+      reveal.hidden = false;
+      var body = current.kind === "choice" ? current.show : "$$" + current.show + "$$";
+      reveal.innerHTML = "<h3>Answer</h3><div class=\"ansline\">" + body + "</div>" +
+        (current.sol ? "<h3>Why</h3><p>" + current.sol + "</p>" : "");
+      typeset(reveal);
+    }
+    function show(p) {
+      current = p;
+      counted = false;
+      prompt.innerHTML = p.prompt;
+      help.textContent = p.help || "";
+      form.innerHTML = "";
+      feedback.textContent = "";
+      feedback.className = "feedback";
+      reveal.hidden = true;
+      reveal.innerHTML = "";
+      next.hidden = true;
+      preview.hidden = true;
+      var inputs = [];
+      if (p.kind === "mat") {
+        form.className = "answer";
+        var mwrap = el("div", { class: "matrix", style: "grid-template-columns: repeat(" + p.cols + ", minmax(3.2rem, 5.5rem)); margin: 0 auto;" });
+        for (var r = 0; r < p.rows; r++) for (var c = 0; c < p.cols; c++) {
+          var cell = el("input", { type: "text", "aria-label": "Row " + (r + 1) + ", column " + (c + 1), autocapitalize: "off", autocorrect: "off", spellcheck: "false" });
+          mwrap.appendChild(cell);
+          inputs.push(cell);
+          wireAnswerSymbols(cell, null);
+        }
+        form.appendChild(el("div", { class: "bracket" })).appendChild(mwrap);
+      } else if (p.kind === "choice") {
+        form.className = "answer";
+        var ch = el("div", { class: "choices", role: "radiogroup" });
+        p.options.forEach(function (o, k) {
+          var lab = el("label", { class: "opt" });
+          var radio = el("input", { type: "radio", name: "opt", value: String(k) });
+          lab.appendChild(radio);
+          lab.appendChild(el("span", { class: "otext" }, o));
+          ch.appendChild(lab);
+          inputs.push(radio);
+        });
+        form.appendChild(ch);
+      } else {
+        form.className = "answer genrow";
+        var field = el("input", { type: "text", id: "ans", "aria-label": "Your answer", autocapitalize: "off", autocorrect: "off", spellcheck: "false", class: "wide" });
+        inputs.push(field);
+        form.appendChild(field);
+        form.appendChild(el("button", { type: "submit", class: "primary", id: "check" }, "Check"));
+        wireAnswerSymbols(field, preview);
+      }
+      if (p.kind === "mat" || p.kind === "choice") {
+        form.appendChild(el("div", { class: "btns" })).appendChild(el("button", { type: "submit", class: "primary", id: "check" }, "Check"));
+      }
+      form._inputs = inputs;
+      var showBtn = el("button", { type: "button", class: "secondary" }, "Show answer");
+      showBtn.addEventListener("click", function () {
+        showSolution();
+        next.hidden = false;
+        if (!counted) {
+          setStatus(q.id, "revealed", false);
+          counted = true;
+          updateFooter();
+        }
+      });
+      var btns = form.querySelector(".btns");
+      if (btns) btns.appendChild(showBtn);
+      else form.appendChild(showBtn);
+      typeset(box);
+      if (inputs[0] && p.kind !== "choice") inputs[0].focus({ preventScroll: true });
+    }
+    function readRaw() {
+      var inputs = form._inputs || [];
+      if (current.kind === "mat") {
+        var grid = [];
+        for (var r = 0; r < current.rows; r++) {
+          grid.push([]);
+          for (var c = 0; c < current.cols; c++) {
+            var value = inputs[r * current.cols + c].value;
+            if (!value.trim()) return null;
+            grid[r].push(value);
+          }
+        }
+        return grid;
+      }
+      if (current.kind === "choice") {
+        var sel = inputs.filter(function (node) { return node.checked; })[0];
+        return sel ? parseInt(sel.value, 10) : null;
+      }
+      return inputs[0] && inputs[0].value.trim() ? inputs[0].value : null;
+    }
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (!current) return;
+      var raw = readRaw();
+      if (raw == null) {
+        feedback.className = "feedback note";
+        feedback.textContent = current.kind === "choice" ? "Choose an answer first." : "Type an answer first.";
+        return;
+      }
+      var ok = false;
+      try { ok = current.check(raw); }
+      catch (e) { ok = false; }
+      feedback.className = "feedback " + (ok ? "good" : "bad");
+      feedback.textContent = ok ? "Correct." : "Not correct. A worked solution is below.";
+      showSolution();
+      next.hidden = false;
+      if (!counted) {
+        var t = generatorTally(q.id);
+        t.attempted += 1;
+        if (ok) t.correct += 1;
+        putGeneratorTally(q.id, t);
+        setStatus(q.id, ok ? "solved" : "tried", true);
+        counted = true;
+        paintScore();
+        updateFooter();
+      }
+    });
+    next.addEventListener("click", function () { show(make()); });
+    paintScore();
+    show(make());
+  }
+
   function renderQuestion(id) {
     var q = byId[id];
     if (!q) { location.hash = "#/"; return; }
+    if (window.TOPICGEN && TOPICGEN.get(q.id)) { renderGenerated(q); return; }
     hideTip();
     app.innerHTML = "";
     var place = placement(q);
