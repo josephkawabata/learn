@@ -17,6 +17,34 @@ function badText(value) {
   return s.indexOf("NaN") >= 0 || s.indexOf("undefined") >= 0 || s.indexOf("null") >= 0;
 }
 
+function gcd(a, b) {
+  a = Math.abs(a); b = Math.abs(b);
+  while (b) { var t = a % b; a = b; b = t; }
+  return a || 1;
+}
+
+function degenerateIssues(text) {
+  var s = String(text);
+  var out = [];
+  var fracRe = /\\d?frac\{(-?\d+)\}\{(-?\d+)\}|(?<![A-Za-z0-9.√])(\d+)\s*\/\s*(\d+)/g;
+  var m;
+  while ((m = fracRe.exec(s))) {
+    var n = Number(m[1] != null ? m[1] : m[3]);
+    var d = Number(m[2] != null ? m[2] : m[4]);
+    if (!d) continue;
+    if (Math.abs(n) === Math.abs(d)) out.push("fraction " + n + "/" + d + " equals 1");
+    else if (gcd(n, d) > 1) out.push("unreduced fraction " + n + "/" + d);
+    else if (Math.abs(d) === 1) out.push("denominator 1 in " + n + "/" + d);
+  }
+  if (/(^|[^0-9])1x/.test(s)) out.push("coefficient 1x");
+  if (/x\^\{1\}|x\^1(?!\d)/.test(s)) out.push("power x^1");
+  if (/\+\s*-|-\s*-|\+\s*\+/.test(s)) out.push("double sign");
+  if (/(^|[^\d.])[+-]\s*0(?![\d.])/.test(s) || /\+0[a-z]/.test(s)) out.push("explicit zero term");
+  if (/\\sqrt\{1\}|\\div\s*1(?!\d)|\\times\s*1(?!\d)/.test(s)) out.push("trivial factor 1");
+  if (/\\ln\(1\)|\\log\(1\)/.test(s)) out.push("log of 1");
+  return out;
+}
+
 function fail(id, msg) { failures.push(id + ": " + msg); }
 
 function pureValue(src) {
@@ -75,6 +103,11 @@ gen.types.forEach(function (type) {
       fail(type.id, "bad problem on try " + i + " " + JSON.stringify(problem && { tex: problem.tex, submit: problem.submit }));
       break;
     }
+    var messy = degenerateIssues((problem.tex || "") + " " + (problem.prompt || "") + " " + (problem.reveal || ""));
+    if (messy.length) {
+      fail(type.id, "degenerate question on try " + i + ": " + messy[0] + " in " + (problem.tex || problem.prompt));
+      break;
+    }
     if (!problem.check(problem.submit)) {
       fail(type.id, "correct answer rejected on try " + i + ": " + problem.submit + " for " + problem.tex);
       break;
@@ -125,6 +158,7 @@ const bank = JSON.parse(qsrc.replace(/^\s*window\.STILLMATH\s*=\s*/, "").replace
 if (topics.ids.length !== bank.questions.length) fail("topics", "generator count " + topics.ids.length + " != " + bank.questions.length);
 bank.questions.forEach(function (q) {
   if (!topics.get(q.id)) { fail(q.id, "no generator"); return; }
+  var zeros = 0;
   for (var i = 0; i < N; i++) {
     var problem;
     try { problem = topics.get(q.id)(); }
@@ -134,9 +168,19 @@ bank.questions.forEach(function (q) {
       fail(q.id, "bad text on try " + i);
       break;
     }
+    var messyTopic = degenerateIssues(problem.prompt + " " + problem.show);
+    if (messyTopic.length) {
+      fail(q.id, "degenerate question on try " + i + ": " + messyTopic[0]);
+      break;
+    }
     if (!problem.check(problem.submit)) { fail(q.id, "canonical rejected: " + problem.submit); break; }
     if (!problem.check(problem.alt)) { fail(q.id, "equivalent rejected: " + problem.alt + " vs " + problem.submit); break; }
     if (problem.check(problem.wrong)) { fail(q.id, "wrong value accepted"); break; }
+    var flat = String(problem.submit).replace(/\s/g, "");
+    if (flat === "0" || flat === "0,0") zeros++;
+  }
+  if (zeros > N * 0.25 && !/^g0-(10|58|59|60|61|62)$/.test(q.id)) {
+    fail(q.id, "answer 0 on " + zeros + " of " + N + " draws");
   }
 });
 console.log("Checked " + bank.questions.length + " topic generators, " + N + " problems each.");

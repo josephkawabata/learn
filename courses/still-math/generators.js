@@ -95,7 +95,7 @@
 
   function quadTex(a, b, c) {
     var s = (a === 1 ? "" : String(a)) + "x^2";
-    if (b) s += (b > 0 ? "+" : "-") + Math.abs(b) + "x";
+    if (b) s += (b > 0 ? "+" : "-") + (Math.abs(b) === 1 ? "" : Math.abs(b)) + "x";
     if (c) s += (c > 0 ? "+" : "-") + Math.abs(c);
     return s + "=0";
   }
@@ -152,6 +152,7 @@
 
   function completeSquare() {
     var b = signedDigit() * 2, c = Math.pow(b / 2, 2), d = digit(), answer;
+    if (c === d) d = d === 9 ? 1 : d + 1;
     if (b < 0) {
       answer = (c - d) < 0
         ? "(x-" + Math.abs(b / 2) + ")^2 + " + Math.abs(d - c)
