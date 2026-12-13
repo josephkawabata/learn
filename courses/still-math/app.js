@@ -501,6 +501,21 @@
   function route() {
     var h = location.hash || "#/";
     var m;
+    if ((m = /^#\/practice\/([\w-]+)$/.exec(h))) {
+      if (window.renderMathPracticeScreen && window.renderMathPracticeScreen(m[1])) {
+        window.scrollTo(0, 0);
+        return;
+      }
+      location.hash = "#/practice";
+      return;
+    }
+    if (h === "#/practice") {
+      if (filter !== "all" && filter !== "hs") { filter = "hs"; save(FKEY, filter); }
+      renderHome();
+      var practice = document.getElementById("practice-generator");
+      if (practice) practice.scrollIntoView();
+      return;
+    }
     if ((m = /^#\/q\/([\w-]+)$/.exec(h))) { renderQuestion(m[1]); window.scrollTo(0, 0); return; }
     if ((m = /^#\/c\/([\w-]+)$/.exec(h)) && validFilter(m[1])) {
       filter = m[1];
