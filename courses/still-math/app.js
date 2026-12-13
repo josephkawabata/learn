@@ -10,6 +10,8 @@
     { id: "450", name: "STAT 450", full: "Mathematical Statistics II" }
   ];
   var KEY = "stillmath.progress.v1", FKEY = "stillmath.filter.v1";
+  var HS = {};
+  GROUPS.forEach(function (g) { if (/^high school/i.test(g.title)) HS[g.id] = true; });
   var app = document.getElementById("app");
   var byId = {};
   QS.forEach(function (q) { byId[q.id] = q; });
@@ -19,7 +21,10 @@
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
   var progress = load(KEY, {});
   var filter = load(FKEY, "all");
-  if (filter !== "all" && !COURSES.some(function (c) { return c.id === filter; })) filter = "all";
+  function validFilter(id) {
+    return id === "all" || id === "hs" || COURSES.some(function (c) { return c.id === id; });
+  }
+  if (!validFilter(filter)) filter = "all";
 
   function status(id) { return (progress[id] && progress[id].s) || "new"; }
   function setStatus(id, s, tried) {
@@ -47,7 +52,28 @@
       });
     }
   }
-  function inFilter(q) { return filter === "all" || q.tags.indexOf(filter) >= 0; }
+  function isHs(q) { return !!HS[q.g]; }
+  function inFilter(q) {
+    if (filter === "all") return true;
+    if (filter === "hs") return isHs(q);
+    return !isHs(q) && q.tags.indexOf(filter) >= 0;
+  }
+  function sectionQuestions(id) {
+    return QS.filter(function (q) {
+      if (id === "all") return true;
+      if (id === "hs") return isHs(q);
+      return !isHs(q) && q.tags.indexOf(id) >= 0;
+    });
+  }
+  function sectionGroupCount(list) {
+    var seen = {};
+    list.forEach(function (q) { seen[q.g] = true; });
+    return Object.keys(seen).length;
+  }
+  function solvedIn(list) {
+    return list.filter(function (q) { return status(q.id) === "solved"; }).length;
+  }
+  function countLabel(n, one, many) { return n + " " + (n === 1 ? one : many); }
   function groupQs(gid) { return QS.filter(function (q) { return q.g === gid; }); }
   // Strings always apply. Objects apply only when tags or courses include the filter.
   function coreApplies(item) {
@@ -254,7 +280,7 @@
 
   /* ---------- views ---------- */
   function renderHome() {
-    document.title = "Still Math · AI University";
+    document.title = "Math · AI University";
     hideTip();
     app.innerHTML = "";
     var intro = el("section", { class: "intro" });
@@ -265,20 +291,39 @@
       "Each group has a short list of core skills, a note on what is safe to forget, and practice questions.</p>";
     app.appendChild(intro);
 
-    var bar = el("section", { class: "filterbar", "aria-label": "Course filter" });
-    var chips = el("div", { class: "filters" });
-    function mk(id, label, title) {
-      var b = el("button", { type: "button", class: "fbtn" + (filter === id ? " on" : ""), "data-course": id, title: title || label }, label);
-      b.addEventListener("click", function () { filter = id; save(FKEY, filter); renderHome(); window.scrollTo(0, 0); });
+    var bar = el("section", { class: "filterbar", "aria-label": "Section" });
+    var chips = el("div", { class: "filters", role: "group" });
+    var sections = [
+      { id: "hs", code: "High School", full: "High School Fundamentals" },
+      { id: "all", code: "All", full: "Every section" }
+    ];
+    COURSES.forEach(function (c) { sections.push({ id: c.id, code: c.name, full: c.full }); });
+    sections.forEach(function (sec) {
+      var list = sectionQuestions(sec.id);
+      var solved = solvedIn(list);
+      var groups = sectionGroupCount(list);
+      var pressed = filter === sec.id;
+      var b = el("button", {
+        type: "button",
+        class: "fcard" + (pressed ? " on" : ""),
+        "aria-pressed": pressed ? "true" : "false",
+        "data-course": sec.id
+      });
+      b.appendChild(el("span", { class: "fcode" }, sec.code));
+      b.appendChild(el("span", { class: "ffull" }, sec.full));
+      b.appendChild(el("span", { class: "fmeta" }, countLabel(groups, "group", "groups") + " · " + countLabel(list.length, "question", "questions")));
+      b.appendChild(el("span", { class: "fprog" }, solved + " of " + list.length + " solved"));
+      b.addEventListener("click", function () {
+        filter = sec.id;
+        save(FKEY, filter);
+        var next = "#/c/" + sec.id;
+        if (location.hash !== next) history.replaceState(null, "", next);
+        renderHome();
+        window.scrollTo(0, 0);
+      });
       chips.appendChild(b);
-    }
-    mk("all", "All courses");
-    COURSES.forEach(function (c) { mk(c.id, c.name.replace(" ", "\u00a0"), c.name + " " + c.full); });
+    });
     bar.appendChild(chips);
-    if (filter !== "all") {
-      var c = COURSES.filter(function (x) { return x.id === filter; })[0];
-      bar.appendChild(el("div", { class: "coursename" }, c.name + ": " + c.full));
-    }
     app.appendChild(bar);
 
     var visible = GROUPS.filter(function (g) { return groupQs(g.id).some(inFilter); });
@@ -341,13 +386,13 @@
     app.innerHTML = "";
     var place = placement(q);
     var idx = place.idx, total = place.total, list = place.list;
-    document.title = "Exercise " + idx + " · Still Math";
+    document.title = "Exercise " + idx + " · Math";
     var back = el("a", { class: "back", href: "#/g" + q.g }, "\u2190 " + groupTitle(q.g));
     app.appendChild(back);
 
     var box = el("section", { class: "qbox" });
     box.appendChild(el("div", { class: "qmeta" },
-      "<span>Exercise " + idx + " of " + total + "</span>" + q.tags.map(courseChip).join(" ")));
+      "<span>Exercise " + idx + " of " + total + "</span>" + (isHs(q) ? '<span class="chip">High School</span>' : q.tags.map(courseChip).join(" "))));
     var prompt = el("div", { class: "prompt", id: "prompt" }, q.prompt);
     box.appendChild(prompt);
 
@@ -453,6 +498,10 @@
     var h = location.hash || "#/";
     var m;
     if ((m = /^#\/q\/([\w-]+)$/.exec(h))) { renderQuestion(m[1]); window.scrollTo(0, 0); return; }
+    if ((m = /^#\/c\/([\w-]+)$/.exec(h)) && validFilter(m[1])) {
+      filter = m[1];
+      save(FKEY, filter);
+    }
     renderHome();
     if ((m = /^#\/g(\d+)$/.exec(h))) {
       var t = document.getElementById("g" + m[1]);

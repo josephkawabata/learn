@@ -89,7 +89,7 @@ function checkCatalog() {
   if (!chess || chess.href !== "https://josephkawabata.github.io/chess_positions/") fail("chess", "wrong href");
   const original = items.filter(function (item) { return item.id === "math-practice"; })[0];
   if (!original || original.href !== "math-practice/" || original.title !== "Math Practice") fail("math-practice", "wrong card");
-  console.log("Catalog: " + items.length + " items, Still Math " + math.questions + " questions in " + math.groups + " groups.");
+  console.log("Catalog: " + items.length + " items, Math " + math.questions + " questions in " + math.groups + " groups.");
 }
 
 function wrongSource(ex) {

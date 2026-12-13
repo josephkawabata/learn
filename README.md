@@ -8,7 +8,7 @@ The site is static HTML, CSS, and JavaScript. GitHub Pages serves it with no bui
 index.html                  home page (renders data/courses.js)
 data/courses.js             the catalog: courses and practice cards
 assets/                     shared styles, theme, fonts, favicon
-courses/still-math/         Still Math practice
+courses/still-math/         Math practice (URL kept; /courses/math/ redirects here)
 courses/python-ai-finance/  Python for AI & Finance, including SQL
 math-practice/              the original Math Practice site, unchanged
 tools/                      question generators and the course checker
@@ -20,7 +20,7 @@ To run it locally:
 python3 -m http.server
 ```
 
-Then open `http://localhost:8000/`. Python 3.11 or newer serves `.wasm` as `application/wasm`, which the Python course needs. Old Still Math links such as `#/q/g1-1` and `#/g3` on the home page redirect to `courses/still-math/`.
+Then open `http://localhost:8000/`. Python 3.11 or newer serves `.wasm` as `application/wasm`, which the Python course needs. Old Math links such as `#/q/g1-1` and `#/g3` on the home page redirect to `courses/still-math/`. `/courses/math/` redirects there too.
 
 ## Catalog
 
@@ -28,7 +28,7 @@ The home page lists seven things:
 
 | | Where |
 | --- | --- |
-| Still Math | `courses/still-math/` |
+| Math | `courses/still-math/` |
 | 345 and 366 prep | [exercises/#/econ345](https://josephkawabata.github.io/exercises/#/econ345) |
 | Diffy Qs | [exercises/#/diffyqs](https://josephkawabata.github.io/exercises/#/diffyqs) |
 | Python for AI & Finance | `courses/python-ai-finance/` |
@@ -36,7 +36,7 @@ The home page lists seven things:
 | Arithmetic and algebra drills | [dummy](https://josephkawabata.github.io/dummy/) |
 | Chess Memory Game | [chess positions](https://josephkawabata.github.io/chess_positions/) |
 
-Still Math and Python for AI & Finance share `assets/site.css` and a header that links back to AI University. Math Practice is a copy of the site as it was before that home page, with its own header and styles. The theme follows the system light or dark setting, and the header button stores a choice in `localStorage` under `aiu.theme`.
+Math and Python for AI & Finance share `assets/site.css` and a header that links back to AI University. Math Practice is a copy of the site as it was before that home page, with its own header and styles. The theme follows the system light or dark setting, and the header button stores a choice in `localStorage` under `aiu.theme`.
 
 ## Add a course
 
@@ -69,12 +69,12 @@ For a course that lives in this repository:
 
 Progress kinds the home page already understands:
 
-- `stillmath`: the value is an object of question id to `{ s }`, where `s` is `solved`, `tried`, or `revealed`. The card counts `solved`. Still Math must keep the key `stillmath.progress.v1` so existing progress survives.
+- `stillmath`: the value is an object of question id to `{ s }`, where `s` is `solved`, `tried`, or `revealed`. The card counts `solved`. Math must keep the key `stillmath.progress.v1` so existing progress survives.
 - `pyfinance`: the value is `{ done: { [exerciseId]: { clean, xp } }, resume: { lessonId, exIdx } }`. The card counts keys in `done` and continues at `resume`.
 
 To teach the home page a new shape, extend `readProgress` in `assets/home.js`.
 
-## Still Math
+## Math
 
 Practice for the durable core of a financial mathematics and economics degree. Twelve skill groups, 176 questions (the high-school fundamentals group is the twelfth, with 72 questions). No hints. The answer stays hidden until you press **Show answer**. Progress is saved in this browser under `stillmath.progress.v1`.
 
@@ -107,7 +107,7 @@ pip install sympy numpy scipy
 python3 tools/build.py
 ```
 
-That writes `courses/still-math/data/questions.js`. If the question count changes, update the Still Math `size` and `progress.total` in `data/courses.js`. `node tools/check_python_course.mjs` checks that those numbers match the file.
+That writes `courses/still-math/data/questions.js`. If the question count changes, update the Math `size` and `progress.total` in `data/courses.js`. `node tools/check_python_course.mjs` checks that those numbers match the file.
 
 ## Python for AI & Finance
 
