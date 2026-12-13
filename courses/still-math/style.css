@@ -96,7 +96,29 @@ h1,h2{font-family:var(--serif),Georgia,serif;font-weight:600;letter-spacing:-.02
 .ptile-score{color:var(--muted);font-size:.85rem;white-space:nowrap}
 .genprompt{font-size:1.15rem;margin:.3rem 0 .6rem}
 .genmath{overflow-x:auto}
-.pscreen .genrow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
-.pscreen .genrow input{flex:1;min-width:8rem;max-width:26rem}
+.pscreen{text-align:center}
+.pscreen h2{justify-content:center}
+.pscreen .qmeta{justify-content:center}
+.pscreen .fmt,.pscreen .feedback,.pscreen .genprompt,.pscreen .genask{text-align:center}
+.pscreen .genmath{display:flex;justify-content:center}
+.pscreen .genrow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center}
+.pscreen .genrow input.wide{flex:0 1 14rem;width:14rem;min-width:8rem;max-width:calc(100% - 7rem)}
 .pscreen button[hidden]{display:none}
 .genscore{margin-top:.8rem}
+.uc-toggle{font:inherit;font-size:.92rem;margin:.15rem 0 .45rem;padding:.38rem .9rem;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.uc-toggle[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft)}
+.uc-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.uc-fig{max-width:26rem;margin:.1rem auto .35rem}
+.uc-fig[hidden]{display:none}
+.ucircle{display:block;width:100%;height:auto;overflow:visible}
+.ucircle .ring{fill:var(--blue-soft);stroke:var(--ink);stroke-width:2}
+.ucircle .axis{stroke:var(--muted);stroke-width:1.4}
+.ucircle .axis-head{fill:var(--muted)}
+.ucircle .tick{stroke:var(--muted);stroke-width:1.5}
+.ucircle .label{fill:var(--ink);font-size:15px;font-weight:650;font-family:var(--sans),system-ui,sans-serif}
+.ucircle .arc{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ucircle .arc-head{fill:var(--blue)}
+.ucircle .ray{stroke:var(--blue);stroke-width:2.4;stroke-linecap:round}
+.ucircle .point{fill:var(--blue);stroke:var(--card);stroke-width:2}
+.ucircle .ref{stroke:var(--blue);stroke-width:1.6;stroke-dasharray:5 4;stroke-linecap:round}
+.ucircle .origin{fill:var(--ink)}
