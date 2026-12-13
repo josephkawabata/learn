@@ -436,11 +436,11 @@
     hideTip();
     app.innerHTML = "";
     var place = placement(q);
-    document.title = "Exercise " + place.idx + " · " + COURSE;
+    document.title = "Topic " + place.idx + " · " + COURSE;
     app.appendChild(el("a", { class: "back", href: "#/g" + q.g }, "\u2190 " + groupTitle(q.g)));
     var box = el("section", { class: "qbox pscreen" });
     box.appendChild(el("div", { class: "qmeta" },
-      "<span>Exercise " + place.idx + " of " + place.total + "</span>" + (isHs(q) ? '<span class="chip">High School</span>' : q.tags.map(courseChip).join(" "))));
+      "<span>Topic " + place.idx + " of " + place.total + "</span>" + (isHs(q) ? '<span class="chip">High School</span>' : q.tags.map(courseChip).join(" "))));
     var prompt = el("div", { class: "prompt", id: "prompt" });
     box.appendChild(prompt);
     var help = el("p", { class: "fmt" });
@@ -605,13 +605,13 @@
     app.innerHTML = "";
     var place = placement(q);
     var idx = place.idx, total = place.total, list = place.list;
-    document.title = "Exercise " + idx + " · " + COURSE;
+    document.title = "Topic " + idx + " · " + COURSE;
     var back = el("a", { class: "back", href: "#/g" + q.g }, "\u2190 " + groupTitle(q.g));
     app.appendChild(back);
 
     var box = el("section", { class: "qbox" });
     box.appendChild(el("div", { class: "qmeta" },
-      "<span>Exercise " + idx + " of " + total + "</span>" + (isHs(q) ? '<span class="chip">High School</span>' : q.tags.map(courseChip).join(" "))));
+      "<span>Topic " + idx + " of " + total + "</span>" + (isHs(q) ? '<span class="chip">High School</span>' : q.tags.map(courseChip).join(" "))));
     var prompt = el("div", { class: "prompt", id: "prompt" }, q.prompt);
     box.appendChild(prompt);
 

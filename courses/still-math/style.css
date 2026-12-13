@@ -46,7 +46,7 @@ h3{font-size:.95rem;margin:0 0 .4rem;text-transform:uppercase;letter-spacing:.03
 .qbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem}
 .qmeta{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;color:var(--muted);font-size:.85rem;margin-bottom:.6rem}
 .chip{display:inline-block;font-size:.72rem;padding:.1rem .5rem;border-radius:999px;background:var(--blue-soft);color:var(--blue);white-space:nowrap}
-.prompt{font-size:1.1rem;margin:.4rem 0 1rem;overflow-x:auto}
+.prompt{font-size:1.1rem;margin:.4rem 0 1rem;overflow-x:auto;overflow-y:hidden}
 .prompt code,.fmt code{background:var(--code-bg);padding:.05rem .3rem;border-radius:4px;font-size:.9em}
 .answer input[type=text]{font:inherit;padding:.5rem .6rem;border:2px solid var(--line);border-radius:8px;width:14rem;max-width:100%;background:var(--input-bg);color:var(--ink)}
 .answer input.wide{width:100%;max-width:26rem}
@@ -94,8 +94,8 @@ h1,h2{font-family:var(--serif),Georgia,serif;font-weight:600;letter-spacing:-.02
 .ptile:hover,.ptile:focus-visible{border-color:var(--blue);outline:none}
 .ptile-name{font-weight:650}
 .ptile-score{color:var(--muted);font-size:.85rem;white-space:nowrap}
-.genprompt{font-size:1.15rem;margin:.3rem 0 .6rem}
-.genmath{overflow-x:auto}
+.genprompt{font-size:1.15rem;margin:.3rem 0 .6rem;overflow-x:auto;overflow-y:hidden}
+.genmath{overflow-x:auto;overflow-y:hidden}
 .pscreen{text-align:center}
 .pscreen h2{justify-content:center}
 .pscreen .qmeta{justify-content:center}
@@ -104,7 +104,8 @@ h1,h2{font-family:var(--serif),Georgia,serif;font-weight:600;letter-spacing:-.02
 .pscreen .genrow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center}
 .pscreen .genrow input.wide{flex:0 1 14rem;width:14rem;min-width:8rem;max-width:calc(100% - 7rem)}
 .pscreen button[hidden]{display:none}
-.genpreview{margin:.35rem auto 0;overflow-x:auto}
+.genpreview{margin:.35rem auto 0;overflow-x:auto;overflow-y:hidden}
+.prompt .katex-display,.genmath .katex-display,.genpreview .katex-display{overflow-x:auto;overflow-y:hidden}
 .genpreview[hidden]{display:none}
 .pscreen .genpreview .katex-display{margin:.15rem 0}
 .genscore{margin-top:.8rem}

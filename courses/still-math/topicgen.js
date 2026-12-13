@@ -5,6 +5,18 @@
   root.TOPICGEN = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   function ri(lo, hi) { return lo + Math.floor(Math.random() * (hi - lo + 1)); }
+  function reducedPair(nLo, nHi, dLo, dHi) {
+    for (var i = 0; i < 40; i++) {
+      var n = ri(nLo, nHi), d = ri(Math.max(2, dLo), dHi);
+      if (gcd(n, d) === 1 && n !== d) return [n, d];
+    }
+    return [2, 3];
+  }
+  function xPow(k) { return k === 1 ? "x" : "x^{" + k + "}"; }
+  function shiftExpr(name, v) {
+    if (!v) return name;
+    return "(" + name + (v > 0 ? "-" + v : "+" + (-v)) + ")";
+  }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
   function frac(n, d) {
@@ -128,7 +140,8 @@
 
   /* ---------- High school ---------- */
   reg(["g0-1", "g0-13", "g0-14", "g0-15", "g0-16", "g0-17"], "Fractions and order of operations", function () {
-    var a = ri(1, 7), b = ri(2, 6), c = ri(1, 5), d = ri(2, 6), e = ri(1, 4), f = ri(2, 5), p = ri(1, 3), q = ri(2, 4);
+    var A = reducedPair(1, 7, 2, 6), B = reducedPair(1, 5, 2, 6), C = reducedPair(1, 4, 2, 5), D = reducedPair(1, 3, 2, 4);
+    var a = A[0], b = A[1], c = B[0], d = B[1], e = C[0], f = C[1], p = D[0], q = D[1];
     var how = Math.random() < 0.5 ? "times" : "div";
     var plus = Math.random() < 0.5;
     var left = a / b, mid = how === "times" ? (c / d) * (e / f) : (c / d) / (e / f), power = (p / q) * (p / q);
@@ -170,27 +183,23 @@
   });
 
   reg(["g0-3", "g0-23", "g0-24", "g0-25", "g0-26", "g0-27"], "Exponents and roots", function () {
-    var pairs = [[16, 1], [36, 4], [48, 3], [18, 2], [50, 2], [12, 3], [32, 2], [75, 3], [4, 1], [9, 1]];
+    var pairs = [[48, 3], [18, 2], [50, 2], [12, 3], [32, 2], [75, 3], [36, 4], [16, 4], [8, 2]];
     var pr = pick(pairs);
-    var numE = ri(2, 6), denE = ri(1, numE - 1);
-    var coeff = Math.sqrt(pr[0] / pr[1]);
-    if (Math.abs(coeff - Math.round(coeff)) > 1e-9) {
-      pr = [16, 1]; coeff = 4; numE = 5; denE = 2;
-    }
-    coeff = Math.round(coeff);
+    var numE = ri(3, 6), denE = ri(1, numE - 2);
+    var coeff = Math.round(Math.sqrt(pr[0] / pr[1]));
     var exp = numE - denE;
     var pow = function (n) { return n === 1 ? "x" : "x^{" + n + "}"; };
-    var submit = coeff + "*x^" + exp;
-    var alt = coeff + "x^" + exp;
+    var submit = coeff + "*" + (exp === 1 ? "x" : "x^" + exp);
+    var alt = coeff + (exp === 1 ? "x" : "x^" + exp);
     return exprP("Exponents and roots", 8,
       "Simplify $\\dfrac{\\sqrt{" + pr[0] + "}\\, " + pow(numE) + "}{\\sqrt{" + pr[1] + "}\\, " + pow(denE) + "}$ for $x>0$. Enter an expression in $x$.",
-      submit, alt, coeff + "x^{" + exp + "}",
-      "$\\sqrt{" + pr[0] + "}/\\sqrt{" + pr[1] + "}=" + coeff + "$ and the powers of $x$ leave $x^{" + exp + "}$.");
+      submit, alt, coeff + xPow(exp),
+      "$\\sqrt{" + pr[0] + "}/\\sqrt{" + pr[1] + "}=" + coeff + "$ and the powers of $x$ leave $" + xPow(exp) + "$.");
   });
 
   reg(["g0-4", "g0-28", "g0-29", "g0-30", "g0-31", "g0-32"], "Logarithms", function () {
     var diff = Math.random() < 0.5;
-    var a = ri(1, 5), b = ri(1, 6), c = ri(1, 8);
+    var a = ri(1, 5), b = ri(2, 6), c = ri(2, 8);
     var root, prompt, sol;
     if (diff) {
       root = frac(b * c, a);
@@ -232,7 +241,8 @@
     var x = ri(-4, 4), y = ri(-4, 4);
     var a1 = ri(1, 3), b1 = pick([-2, -1, 1, 2, 3]);
     var a2 = ri(1, 3), b2 = pick([-3, -1, 1, 2]);
-    if (a1 * b2 === a2 * b1) b2 = b1 + 1;
+    var guard = 0;
+    while ((b2 === 0 || a1 * b2 === a2 * b1) && guard++ < 8) b2 = pick([-3, -2, -1, 1, 2, 3]);
     var c1 = a1 * x + b1 * y, c2 = a2 * x + b2 * y;
     function eq(a, b, c) {
       var left = (a === 1 ? "" : a) + "x";
@@ -331,8 +341,8 @@
   });
 
   reg(["g0-11", "g0-63", "g0-64", "g0-65", "g0-66", "g0-67"], "Arithmetic series", function () {
-    var first = ri(1, 12), diff = pick([2, 3, 4, 5, -2, -3]);
-    var steps = ri(4, 12);
+    var first = ri(2, 12), diff = pick([2, 3, 4, 5]);
+    var steps = ri(4, 10);
     var last = first + diff * steps;
     var n = steps + 1;
     var total = n * (first + last) / 2;
@@ -360,19 +370,22 @@
   /* ---------- Group 1 calculus ---------- */
   reg(["g1-1"], "Derivative of x^n ln x", function () {
     var n = ri(2, 5);
-    var submit = n + "*x^" + (n - 1) + "*ln(x)+x^" + (n - 1);
-    var alt = n + "x^" + (n - 1) + "*ln(x)+x^" + (n - 1);
+    var k = n - 1;
+    var powAns = k === 1 ? "x" : "x^" + k;
+    var submit = n + "*" + powAns + "*ln(x)+" + powAns;
+    var alt = n + powAns + "*ln(x)+" + powAns;
     return exprP("Derivatives", 4,
       "Find $\\dfrac{d}{dx}\\big[x^{" + n + "}\\ln x\\big]$.",
-      submit, alt, n + "x^{" + (n - 1) + "}\\ln x+x^{" + (n - 1) + "}",
-      "Product rule: $" + n + "x^{" + (n - 1) + "}\\ln x+x^{" + n + "}\\cdot\\frac{1}{x}$.");
+      submit, alt, n + xPow(k) + "\\ln x+" + xPow(k),
+      "Product rule: $" + n + xPow(k) + "\\ln x+x^{" + n + "}\\cdot\\frac{1}{x}$.");
   });
   reg(["g1-2"], "Definite integral", function () {
     var a = ri(1, 4);
     var val = (a / 2) * (Math.E * Math.E - 1) + 1;
     var shown = val.toFixed(3);
+    var term = a === 1 ? "x" : a + "x";
     return numP("Integrals", 4,
-      "Evaluate $\\displaystyle\\int_1^{e}\\left(" + a + "x+\\frac{1}{x}\\right)dx$. Give an exact value or 3 decimals.",
+      "Evaluate $\\displaystyle\\int_1^{e}\\left(" + term + "+\\frac{1}{x}\\right)dx$. Give an exact value or 3 decimals.",
       shown, shown + "0", shown,
       "The antiderivative is $\\dfrac{" + a + "}{2}x^{2}+\\ln x$. From $1$ to $e$ that is $" + shown + "$ to 3 decimals.",
       "Give 3 decimals, or an exact expression in e.", 0.001);
@@ -384,7 +397,7 @@
     return exprP("Taylor", 3, "Write the second-order Taylor expansion of $\\dfrac{1}{1-x}$ around $x=0$ as a polynomial in $x$.", "1+x+x^2", "1+x+x*x", "1+x+x^{2}", "The geometric series $1+x+x^{2}+\\cdots$ truncated after $x^{2}$.");
   });
   reg(["g1-4"], "Gradient", function () {
-    var pt = pick([[1, 0, "0", "2"], [2, 0, "0", "6"], [0, 0, "0", "0"]]);
+    var pt = pick([[1, 0, "0", "2"], [2, 0, "0", "6"], [1, 1, "2+e", "1+e"]]);
     return matP("Gradient", 3,
       "Let $f(x,y)=x^{2}y+e^{xy}$. Find $\\nabla f(" + pt[0] + "," + pt[1] + ")$ as a column. Entries may use $e$.",
       [pt[2], pt[3]], ["(" + pt[2] + ")", "(" + pt[3] + ")"], 2, 1,
@@ -437,8 +450,9 @@
   });
   reg(["g1-9"], "Improper integral", function () {
     var lam = ri(1, 4);
+    var exponent = lam === 1 ? "x" : lam + "x";
     return numP("Improper integrals", 4,
-      "Evaluate $\\displaystyle\\int_0^{\\infty} x e^{-" + lam + "x}\\,dx$. A fraction is fine.",
+      "Evaluate $\\displaystyle\\int_0^{\\infty} x e^{-" + exponent + "}\\,dx$. A fraction is fine.",
       frac(1, lam * lam), frac(2, 2 * lam * lam), latexFrac(1, lam * lam),
       "Integration by parts gives $1/\\lambda^{2}$. Here $\\lambda=" + lam + "$, so the value is $" + latexFrac(1, lam * lam) + "$.");
   });
@@ -457,7 +471,7 @@
     return matP("Inverse", 4,
       "Find $A^{-1}$ for $A=\\begin{bmatrix}" + m.a + "&" + m.b + "\\\\" + m.c + "&" + m.d + "\\end{bmatrix}$. Fractions are fine.",
       cells, cells.map(function (c) { return "(" + c + ")"; }), 2, 2,
-      "\\frac{1}{" + det + "}\\begin{bmatrix}" + m.d + "&" + (-m.b) + "\\\\" + (-m.c) + "&" + m.a + "\\end{bmatrix}",
+      "\\begin{bmatrix}" + latexFrac(m.d, det) + "&" + latexFrac(-m.b, det) + "\\\\" + latexFrac(-m.c, det) + "&" + latexFrac(m.a, det) + "\\end{bmatrix}",
       "Use $\\frac{1}{ad-bc}\\begin{bmatrix}d&-b\\\\-c&a\\end{bmatrix}$. Here $\\det A=" + det + "$.",
       true);
   });
@@ -505,7 +519,7 @@
     var pairs = [[1, 2, 2], [2, 3, 3], [0, 2, "sqrt(2)"], [3, 4, 4]];
     var row = pick(pairs.filter(function (r) { return typeof r[2] === "number"; }));
     return numP("Companion matrix", 3,
-      "The AR(2) $y_t=" + row[0] + "y_{t-1}+" + row[1] + "y_{t-2}+\\varepsilon_t$ has companion matrix $\\begin{bmatrix}" + row[0] + "&" + row[1] + "\\\\1&0\\end{bmatrix}$. Find its larger eigenvalue. A fraction or radical is fine.",
+      "The AR(2) $y_t=" + (row[0] === 1 ? "" : row[0]) + "y_{t-1}+" + row[1] + "y_{t-2}+\\varepsilon_t$ has companion matrix $\\begin{bmatrix}" + row[0] + "&" + row[1] + "\\\\1&0\\end{bmatrix}$. Find its larger eigenvalue. A fraction or radical is fine.",
       String(row[2]), frac(row[2], 1), String(row[2]),
       "The characteristic equation is $\\lambda^{2}-" + row[0] + "\\lambda-" + row[1] + "=0$. The larger root is $" + row[2] + "$.");
   });
@@ -547,6 +561,7 @@
   });
   reg(["g3-2"], "Covariance of sums and differences", function () {
     var vx = pick([1, 4]), vy = pick([1, 4, 9]), cov = pick([0, 1, 0.5]);
+    if (vx === vy) vy = vx === 9 ? 4 : vx + 3;
     var val = vx - vy;
     var shown = Number.isInteger(val) ? String(val) : val.toFixed(1);
     return numP("Covariance identity", 3,
@@ -943,7 +958,7 @@
 
   /* ---------- Group 8 ---------- */
   reg(["g8-1"], "Fixed effects slope", function () {
-    var b = ri(-2, 3);
+    var b = pick([-3, -2, -1, 1, 2, 3]);
     return numP("Fixed effects", 4,
       "Two people, two periods. Person 1: $(x,y)=(0,1)$ then $(1," + (1 + b) + ")$. Person 2: $(0,4)$ then $(1," + (4 + b) + ")$. Find the fixed-effects slope.",
       String(b), frac(b, 1), String(b),
@@ -1029,7 +1044,7 @@
       "The log return is $\\ln(" + row[1] + "/" + row[0] + ")=" + row[2] + "$.");
   });
   reg(["g9-2"], "AR(1) autocorrelation", function () {
-    var rho = pick(["1/2", "1/3", "2/3", "-1/2", "0"]);
+    var rho = pick(["1/2", "1/3", "2/3", "-1/2", "3/4"]);
     return numP("AR autocorrelation", 5,
       "A stationary AR(1) has coefficient $\\phi=" + rho + "$. Find the autocorrelation at lag 1.",
       rho, "(" + rho + ")", rho,
@@ -1039,7 +1054,7 @@
     var th = pick([1, 2, -1]);
     var num = th, den = 1 + th * th;
     return numP("MA autocorrelation", 3,
-      "MA(1): $y_t=\\varepsilon_t+" + th + "\\varepsilon_{t-1}$, with $\\mathrm{Var}(\\varepsilon)=1$. Find the lag-1 autocorrelation. A fraction is fine.",
+      "MA(1): $y_t=\\varepsilon_t" + (th < 0 ? "-" : "+") + (Math.abs(th) === 1 ? "" : Math.abs(th)) + "\\varepsilon_{t-1}$, with $\\mathrm{Var}(\\varepsilon)=1$. Find the lag-1 autocorrelation. A fraction is fine.",
       frac(num, den), frac(num * 2, den * 2), latexFrac(num, den),
       "$\\gamma_1=\\theta\\sigma^{2}$ and $\\gamma_0=(1+\\theta^{2})\\sigma^{2}$, so $\\rho_1=\\theta/(1+\\theta^{2})$.");
   });
@@ -1160,17 +1175,24 @@
       true);
   });
   reg(["g10-7"], "Interpolating quadratic", function () {
-    var A = ri(-2, 2), B = ri(-3, 3), C = ri(-3, 3);
+    var A = ri(-2, 2), B = ri(-3, 3), C = ri(-2, 4);
     if (A === 0 && B === 0) A = 1;
     var y0 = C, y1 = A + B + C, y2 = 4 * A + 2 * B + C;
-    var submit = (A === 0 ? "" : A + "*x^2") + (B === 0 ? "" : (B > 0 ? "+" : "") + B + "*x") + (C === 0 ? "" : (C > 0 ? "+" : "") + C);
-    if (submit.charAt(0) === "+") submit = submit.slice(1);
-    if (!submit) submit = "0";
-    var alt = submit.replace(/\*/g, "");
+    function quadPiece(coef, pow, lead) {
+      if (!coef) return "";
+      var mag = Math.abs(coef) === 1 && pow ? "" : String(Math.abs(coef));
+      var body = mag + pow;
+      if (lead) return (coef < 0 ? "-" : "") + body;
+      return (coef < 0 ? "-" : "+") + body;
+    }
+    var submit = quadPiece(A, "x^2", true) + quadPiece(B, "x", A === 0) + quadPiece(C, "", A === 0 && B === 0);
+    var show = quadPiece(A, "x^{2}", true) + quadPiece(B, "x", A === 0) + quadPiece(C, "", A === 0 && B === 0);
+    var alt = submit.replace(/\^2/g, "*x").replace(/x\^2/g, "x*x");
+    if (alt === submit) alt = "(" + submit + ")";
     return exprP("Interpolation", 3,
-      "Find the quadratic $ax^{2}+bx+c$ that passes through $(0," + y0 + ")$, $(1," + y1 + ")$ and $(2," + y2 + ")$.",
-      submit, alt, submit.replace(/\*/g, "").replace(/x\^2/g, "x^{2}"),
-      "The constant is the value at $0$. Matching the other two points gives $" + submit + "$.");
+      "Find the quadratic that passes through $(0," + y0 + ")$, $(1," + y1 + ")$ and $(2," + y2 + ")$.",
+      submit, alt, show,
+      "The constant is the value at $0$. Matching the other two points gives $" + show + "$.");
   });
   reg(["g10-8"], "Least-squares line", function () {
     var a = ri(0, 2), b = ri(-2, 3);
@@ -1218,17 +1240,20 @@
 
   /* ---------- Group 11 ---------- */
   reg(["g11-1"], "Quadratic minimum", function () {
-    var a = pick([1, 2]), b = -2 * a * ri(-3, 4);
-    var x = -b / (2 * a);
+    var a = pick([1, 2]), m = ri(1, 4) * (Math.random() < 0.5 ? -1 : 1);
+    var b = -2 * a * m;
+    var aTex = a === 1 ? "x^{2}" : a + "x^{2}";
+    var bTex = (b > 0 ? "+" : "-") + (Math.abs(b) === 1 ? "" : Math.abs(b)) + "x";
     return numP("Unconstrained minimum", 4,
-      "Minimize $" + a + "x^{2}" + (b >= 0 ? "+" : "") + b + "x$. Find the minimizing $x$. A fraction is fine.",
-      frac(-b, 2 * a), frac(-b * 2, 4 * a), latexFrac(-b, 2 * a),
-      "The vertex of $ax^{2}+bx+c$ is at $x=-b/(2a)$, and $a>0$ so it is a minimum.");
+      "Minimize $" + aTex + bTex + "$. Find the minimizing $x$. A fraction is fine.",
+      String(m), frac(m, 1), String(m),
+      "The vertex of $ax^{2}+bx$ is at $x=-b/(2a)=" + m + "$, and $a>0$ so it is a minimum.");
   });
   reg(["g11-2"], "Stationary point", function () {
     var px = ri(-3, 3), py = ri(-3, 3);
+    if (!px && !py) px = 2;
     return matP("Stationary point", 3,
-      "Find the stationary point of $(x-" + px + ")^{2}+(y-" + py + ")^{2}$ and enter it as a row $(x,y)$.",
+      "Find the stationary point of $" + shiftExpr("x", px) + "^{2}+" + shiftExpr("y", py) + "^{2}$ and enter it as a row $(x,y)$.",
       [String(px), String(py)], [frac(px, 1), frac(py, 1)], 1, 2,
       "(" + px + ", " + py + ")",
       "The gradient is zero only at the center of the paraboloid.",
@@ -1247,17 +1272,18 @@
       "Look at the Hessian eigenvalues, or at the signs of $f_{xx}$ and the Hessian determinant.");
   });
   reg(["g11-4"], "Newton for a minimum", function () {
-    var m = ri(-4, 5);
+    var m = ri(1, 5) * (Math.random() < 0.5 ? -1 : 1);
     var start = m + pick([-3, -2, 2, 3]);
     return numP("Newton minimization", 4,
-      "Newton's method for minimizing $(x-" + m + ")^{2}$, starting at $" + start + "$. Find the next point. It is exact for a quadratic.",
+      "Newton's method for minimizing $" + shiftExpr("x", m) + "^{2}$, starting at $" + start + "$. Find the next point. It is exact for a quadratic.",
       String(m), frac(m, 1), String(m),
       "For a quadratic, one Newton step from anywhere lands on the minimizer $" + m + "$.");
   });
   reg(["g11-5"], "Newton in two variables", function () {
     var a = ri(-2, 3), b = ri(-2, 3);
+    if (!a && !b) a = 2;
     return matP("Multivariate Newton", 2,
-      "One Newton step for minimizing $(x-" + a + ")^{2}+(y-" + b + ")^{2}$, from any other point. Enter the new point as a column.",
+      "One Newton step for minimizing $" + shiftExpr("x", a) + "^{2}+" + shiftExpr("y", b) + "^{2}$, from any other point. Enter the new point as a column.",
       [String(a), String(b)], [frac(a, 1), frac(b, 1)], 2, 1,
       a + ", " + b,
       "The objective is quadratic and strictly convex, so Newton jumps to the minimum in one step.",
