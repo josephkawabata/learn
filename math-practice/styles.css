@@ -1,0 +1,247 @@
+body {
+    font-family: Arial, sans-serif;
+    font-size: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+    background: linear-gradient(90deg, #4a4a4a, #2f2f2f, #4a4a4a);
+    color: #ffffff;
+}
+
+.explanation-box {
+    position: relative;
+    left: -550px;
+    top: 160px;
+    transform: translateY(-50%);
+    
+    background: linear-gradient(145deg, #fffacd, #ffeb99); 
+    padding: 10px;
+    border: 2px solid #d4a017;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2), inset 0 0 10px rgba(212, 160, 23, 0.2);
+    font-size: 28px;
+    font-weight: 400;
+    color: #4b4b4b;
+    z-index: 1000;
+    width: 400px;
+    height: 300px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif; 
+    border-radius: 15px; 
+    letter-spacing: 0.5px;
+    text-shadow: none; 
+}
+
+.container {
+    position: absolute;
+    background: linear-gradient(145deg, #fffacd, #ffeb99); 
+    padding: 40px 30px;
+    border-radius: 15px; 
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2); 
+    border: 2px solid #d4a017; 
+    font-family: 'Arial', sans-serif; 
+    color: #4b4b4b; 
+    letter-spacing: 0.5px;
+    text-shadow: none; 
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 36px;
+    margin-top: 0px;
+    margin-bottom: 70px;
+}
+
+.input-button-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.input-button-wrapper input[type="text"] {
+    margin: 0;
+    margin-right: 15px;
+    padding: 15px;
+    font-size: 24px;
+    width: 135px;
+    text-align: center;
+}
+
+.input-button-wrapper button.submit-button {
+    margin: 0;
+    padding: 15px 25px;
+    font-size: 22px;
+    flex-shrink: 0;
+    width: auto;
+}
+
+button {
+    margin-top: 20px;
+    padding: 15px 25px;
+    font-size: 22px;
+    font-weight: 500;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    border-radius: 4px;
+    color: #ffffff;
+    text-transform: none;
+    letter-spacing: 0.5px;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    width: 100%;
+    max-width: 200px;
+}
+
+.container .start-button,
+.container .submit-button,
+.container button[id*="next-question"] {
+    background: linear-gradient(145deg, #4CAF50, #388E3C, #2E7D32) !important;
+    border: 2px solid #2E7D32 !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3) !important;
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease !important;
+    cursor: pointer !important;
+}
+
+.container .start-button:hover,
+.container .submit-button:hover,
+.container button[id*="next-question"]:hover {
+    background: linear-gradient(145deg, #43A047, #388E3C, #2E7D32) !important; 
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 7px rgba(0, 0, 0, 0.4) !important;
+}
+
+.container .start-button:active,
+.container .submit-button:active,
+.container button[id*="next-question"]:active {
+    transform: translateY(0) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+}
+
+.container .back-button {
+    background: linear-gradient(145deg, #8d4e4e, #a65f5f) !important;
+    border: 2px solid #8d4e4e !important;
+    color: #ffffff !important;
+    padding: 10px 20px !important;
+    font-size: 18px !important;
+    font-weight: 500 !important;
+    font-family: 'Arial', 'Helvetica', sans-serif !important;
+    border-radius: 4px !important;
+    cursor: pointer !important;
+    width: auto !important;
+    margin-top: 15px !important;
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.container .back-button:hover {
+    background: linear-gradient(145deg, #a65f5f, #8d4e4e) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 7px rgba(0, 0, 0, 0.4) !important;
+}
+
+.container .back-button:active {
+    transform: translateY(0) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+}
+
+button.back-button {
+    background: linear-gradient(145deg, #8d4e4e, #a65f5f) !important;
+    border: 2px solid #8d4e4e !important;
+    color: #ffffff !important;
+}
+
+#difficulty-button {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    text-align: center;
+    position: absolute;
+    width: 250px;
+    bottom: -90px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.button-selected {
+    background: linear-gradient(145deg, #3a8bff, #61b0ff) !important;
+    border: 2px solid #3a8bff !important;
+    color: #ffffff !important;
+    transform: translateY(1px) !important;
+}
+
+button:not(.button-selected) {
+    background: grey;
+    color: #ffffff !important;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:not(.button-selected):hover {
+    background: #61b0ff;
+}
+
+#result {
+    margin-top: 30px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.button-container {
+    margin: -20px 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+a, .button-container button {
+    margin: 5px 0;
+    padding: 15px 20px;
+    max-width: 550px;
+    width: 500%;
+}
+
+#home-screen a {
+    margin: 10px 0;
+    padding: 15px 20px;
+    max-width: 250px;
+    width: 80%;
+    display: block;
+    text-align: center;
+}
+
+a {
+    color: #3366FF; 
+    font-size: 26px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    display: block;
+    font-family: 'Arial', sans-serif; 
+    text-align: center;
+    padding: 15px 20px;
+    margin: 10px 0;
+    border-radius: 8px; 
+    background: linear-gradient(145deg, #fffacd, #ffeb99);
+    border: 2px solid #d4a017; 
+    transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+a:hover {
+    text-decoration: underline; 
+}
+
+.question-text, p {
+    color: black;
+    text-shadow: none;
+    font-size: 34px;
+}

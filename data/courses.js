@@ -46,7 +46,7 @@ window.AIU_CATALOG = {
     {
       id: "math-practice",
       title: "Math Practice",
-      description: "The original Math Practice site.",
+      description: "The original Math Practice site: algebra, trig and more.",
       tags: ["Math"],
       size: "176 questions",
       href: "math-practice/",
