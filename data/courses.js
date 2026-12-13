@@ -48,7 +48,7 @@ window.AIU_CATALOG = {
       title: "Math Practice",
       description: "The original Math Practice site: algebra, trig and more.",
       tags: ["Math"],
-      size: "176 questions",
+      size: "Algebra & trig",
       href: "math-practice/",
       external: false,
       progress: { kind: "stillmath", key: "stillmath.progress.v1", total: 176, unit: "questions" }
