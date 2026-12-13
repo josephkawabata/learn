@@ -40,7 +40,9 @@ function stillMathCount() {
   const src = readFileSync(new URL("../courses/still-math/data/questions.js", import.meta.url), "utf8");
   const json = src.replace(/^\s*window\.STILLMATH\s*=\s*/, "").replace(/;\s*$/, "");
   const data = JSON.parse(json);
-  return { groups: data.groups.length, questions: data.questions.length };
+  const hs = data.questions.filter(function (q) { return q.g === 0; }).length;
+  const hsGroups = data.groups.filter(function (g) { return /^high school/i.test(g.title); }).length;
+  return { groups: data.groups.length, questions: data.questions.length, hs: hs, uni: data.questions.length - hs, hsGroups: hsGroups };
 }
 
 function checkCatalog() {
@@ -48,9 +50,10 @@ function checkCatalog() {
   const items = catalog.courses.concat(catalog.practice);
   if (items.length !== 7) fail("catalog", "expected 7 items, found " + items.length);
   const ids = items.map(function (item) { return item.id; });
-  ["still-math", "econ-345-366", "diffyqs", "python-ai-finance", "math-practice", "drills", "chess"].forEach(function (id) {
+  ["math-fundamentals", "still-math", "econ-345-366", "diffyqs", "python-ai-finance", "drills", "chess"].forEach(function (id) {
     if (ids.indexOf(id) < 0) fail("catalog", "missing " + id);
   });
+  if (ids.indexOf("math-practice") >= 0) fail("math-practice", "the original site stays in the repo but is not a catalog card");
   items.forEach(function (item) {
     ["id", "title", "description", "tags", "size", "href"].forEach(function (key) {
       if (item[key] == null || item[key] === "") fail(item.id || "item", "missing " + key);
@@ -63,15 +66,31 @@ function checkCatalog() {
     }
   });
   const math = stillMathCount();
+  const courseIds = catalog.courses.map(function (item) { return item.id; });
+  if (courseIds.indexOf("math-fundamentals") !== courseIds.indexOf("still-math") - 1) {
+    fail("catalog", "Math Fundamentals should be the card immediately before Math");
+  }
+  const fund = catalog.courses.filter(function (item) { return item.id === "math-fundamentals"; })[0];
   const still = catalog.courses.filter(function (item) { return item.id === "still-math"; })[0];
+  if (!fund || fund.title !== "Math Fundamentals" || fund.href !== "courses/math-fundamentals/") {
+    fail("math-fundamentals", "wrong card");
+  } else if (!fund.progress || fund.progress.key !== "stillmath.progress.v1" || fund.progress.total !== math.hs) {
+    fail("math-fundamentals", "progress should stay on stillmath.progress.v1 and total " + math.hs);
+  } else if (fund.size.indexOf(String(math.hs)) < 0) {
+    fail("math-fundamentals", "size label should mention " + math.hs);
+  }
   if (!still || !still.progress || still.progress.key !== "stillmath.progress.v1") {
     fail("still-math", "progress key must stay stillmath.progress.v1");
-  } else if (still.progress.total !== math.questions) {
-    fail("still-math", "progress.total " + still.progress.total + " != " + math.questions + " questions");
-  } else if (still.size.indexOf(String(math.questions)) < 0) {
-    fail("still-math", "size label should mention " + math.questions);
+  } else if (still.progress.total !== math.uni) {
+    fail("still-math", "progress.total " + still.progress.total + " != " + math.uni + " university questions");
+  } else if (still.size.indexOf(String(math.uni)) < 0) {
+    fail("still-math", "size label should mention " + math.uni);
   }
-  if (math.groups !== 12) fail("still-math", "expected 12 skill groups, found " + math.groups);
+  if (math.groups !== 12) fail("still-math", "expected 12 skill groups in the bank, found " + math.groups);
+  if (math.hsGroups !== 1 || math.hs !== 72) fail("math-fundamentals", "expected 1 high-school group and 72 questions");
+  if (!existsSync(new URL("../math-practice/index.html", import.meta.url))) {
+    fail("math-practice", "keep the unlisted original site");
+  }
   const py = catalog.courses.filter(function (item) { return item.id === "python-ai-finance"; })[0];
   const exerciseCount = LESSONS.reduce(function (sum, lesson) { return sum + lesson.ex.length; }, 0);
   if (!py || !py.progress || py.progress.total !== exerciseCount) {
@@ -87,9 +106,7 @@ function checkCatalog() {
   if (!diffy || diffy.href !== "https://josephkawabata.github.io/exercises/#/diffyqs") fail("diffyqs", "wrong href");
   if (!drills || drills.href !== "https://josephkawabata.github.io/dummy/") fail("drills", "wrong href");
   if (!chess || chess.href !== "https://josephkawabata.github.io/chess_positions/") fail("chess", "wrong href");
-  const original = items.filter(function (item) { return item.id === "math-practice"; })[0];
-  if (!original || original.href !== "math-practice/" || original.title !== "Math Practice") fail("math-practice", "wrong card");
-  console.log("Catalog: " + items.length + " items, Math " + math.questions + " questions in " + math.groups + " groups.");
+  console.log("Catalog: " + items.length + " items, Math " + math.uni + " questions, Fundamentals " + math.hs + ".");
 }
 
 function wrongSource(ex) {
