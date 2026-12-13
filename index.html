@@ -2,26 +2,56 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+(function () {
+  function redirect() {
+    var h = location.hash;
+    if (h === "#/" || /^#\/q\/[\w-]+$/.test(h) || /^#\/g\d+$/.test(h)) {
+      document.documentElement.hidden = true;
+      location.replace("courses/still-math/" + h);
+    }
+  }
+  redirect();
+  window.addEventListener("hashchange", redirect);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>All the math you should still be able to do</title>
-<meta name="description" content="Practice questions for the durable core math in UVic Financial Mathematics and Economics: numerical methods, econometrics, time series and mathematical statistics.">
-<link rel="stylesheet" href="vendor/katex.min.css">
-<link rel="stylesheet" href="style.css">
+<title>AI University</title>
+<meta name="description" content="Joseph Kawabata's personal learning site for the math, statistics, and code behind quantitative work.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#/">Still math</a>
-  <span class="tagline">All the math you should still be able to do</span>
+<a class="skip" href="#main">Skip to content</a>
+<header class="uni-header" id="top">
+  <a class="uni-brand" href="#top">
+    <span class="uni-mark" aria-hidden="true">AU</span>
+    <span>AI University</span>
+  </a>
+  <button type="button" class="theme-btn" data-theme-toggle>Theme</button>
 </header>
-<main id="app"><noscript>This site needs JavaScript to run the practice questions.</noscript></main>
-<footer class="foot">
-  <span id="progress-total"></span>
-  <button id="reset" class="linkbtn" type="button">Reset my progress</button>
+<main id="main" class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Joseph Kawabata</p>
+    <h1>AI University</h1>
+    <p class="mission" id="mission">A personal learning site for the math, statistics, and code behind quantitative work.</p>
+  </section>
+  <section class="section" aria-labelledby="courses-heading">
+    <h2 id="courses-heading">Courses</h2>
+    <div id="course-list" class="catalog"></div>
+  </section>
+  <section class="section" aria-labelledby="practice-heading">
+    <h2 id="practice-heading">Practice and games</h2>
+    <div id="practice-list" class="catalog catalog-compact"></div>
+  </section>
+</main>
+<footer class="uni-foot">
+  <p>Progress for courses on this site is saved in this browser.</p>
 </footer>
-<script src="vendor/katex.min.js"></script>
-<script src="vendor/auto-render.min.js"></script>
-<script src="data/questions.js"></script>
-<script src="mathparse.js"></script>
-<script src="app.js"></script>
+<noscript><p class="wrap">This page needs JavaScript to show the catalog.</p></noscript>
+<script src="data/courses.js"></script>
+<script src="assets/home.js"></script>
 </body>
 </html>

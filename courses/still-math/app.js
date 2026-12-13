@@ -254,7 +254,7 @@
 
   /* ---------- views ---------- */
   function renderHome() {
-    document.title = "All the math you should still be able to do";
+    document.title = "Still Math · AI University";
     hideTip();
     app.innerHTML = "";
     var intro = el("section", { class: "intro" });
@@ -341,7 +341,7 @@
     app.innerHTML = "";
     var place = placement(q);
     var idx = place.idx, total = place.total, list = place.list;
-    document.title = "Exercise " + idx + ": " + groupTitle(q.g);
+    document.title = "Exercise " + idx + " · Still Math";
     var back = el("a", { class: "back", href: "#/g" + q.g }, "\u2190 " + groupTitle(q.g));
     app.appendChild(back);
 

@@ -1,0 +1,67 @@
+/* AI University catalog. The home page renders this file.
+   To add a course, see README.md, "Add a course". */
+window.AIU_CATALOG = {
+  title: "AI University",
+  owner: "Joseph Kawabata",
+  mission: "A personal learning site for the math, statistics, and code behind quantitative work.",
+  courses: [
+    {
+      id: "still-math",
+      title: "Still Math",
+      description: "The math you should still be able to do: high-school fundamentals through econometrics, time series, and numerical methods.",
+      tags: ["Math", "Econometrics", "Statistics"],
+      size: "176 questions",
+      href: "courses/still-math/",
+      external: false,
+      progress: { kind: "stillmath", key: "stillmath.progress.v1", total: 176, unit: "questions" }
+    },
+    {
+      id: "econ-345-366",
+      title: "345 and 366 prep",
+      description: "Khan-style econometrics practice for ECON 366, with ECON 345 where the same idea is simpler.",
+      tags: ["Econometrics", "ECON 345", "ECON 366"],
+      size: "117 questions",
+      href: "https://josephkawabata.github.io/exercises/#/econ345",
+      external: true
+    },
+    {
+      id: "diffyqs",
+      title: "Diffy Qs",
+      description: "Practice from Jiří Lebl’s Notes on Diffy Qs, chapters 0 and 1, through first-order PDEs.",
+      tags: ["Differential equations", "Math"],
+      size: "Chapters 0–1",
+      href: "https://josephkawabata.github.io/exercises/#/diffyqs",
+      external: true
+    },
+    {
+      id: "python-ai-finance",
+      title: "Python for AI & Finance",
+      description: "Returns, drawdowns, anomaly detection, and beta from scratch, plus SQL on a trade blotter. Code runs in the browser.",
+      tags: ["Python", "SQL", "Finance"],
+      size: "4 lessons · 25 exercises",
+      href: "courses/python-ai-finance/",
+      external: false,
+      progress: { kind: "pyfinance", key: "aiu.python-ai-finance.v1", total: 25, unit: "exercises" }
+    }
+  ],
+  practice: [
+    {
+      id: "drills",
+      title: "Arithmetic and algebra drills",
+      description: "Generate addition, subtraction, multiplication, division, and solve-for-x problems.",
+      tags: ["Arithmetic", "Algebra"],
+      size: "Drills",
+      href: "https://josephkawabata.github.io/dummy/",
+      external: true
+    },
+    {
+      id: "chess",
+      title: "Chess Memory Game",
+      description: "Look at a position, then place the pieces back from memory.",
+      tags: ["Chess", "Memory"],
+      size: "Game",
+      href: "https://josephkawabata.github.io/chess_positions/",
+      external: true
+    }
+  ]
+};

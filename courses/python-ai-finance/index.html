@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python for AI &amp; Finance · AI University</title>
+<meta name="description" content="Four lessons on returns, anomaly detection, and beta, plus SQL on a trade blotter. Python and SQL run in the browser.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../assets/favicon.svg">
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="uni-header">
+  <a class="uni-brand" href="../../">
+    <span class="uni-mark" aria-hidden="true">AU</span>
+    <span>AI University</span>
+  </a>
+  <span class="uni-here">Python for AI &amp; Finance</span>
+  <button type="button" class="theme-btn" data-theme-toggle>Theme</button>
+</header>
+<main id="main" class="wrap">
+  <header class="course-hero">
+    <p class="eyebrow">Course</p>
+    <h1>Python for AI &amp; Finance</h1>
+    <p class="lede">Four lessons, from returns to beta, and a SQL lesson on a trade blotter. Your code runs in this browser.</p>
+  </header>
+  <dl class="metrics">
+    <div><dt>XP</dt><dd id="m-xp">0</dd></div>
+    <div><dt>Streak</dt><dd id="m-streak">0</dd></div>
+    <div><dt>Solved</dt><dd id="m-solved">0 / 25</dd></div>
+    <div><dt>Review</dt><dd id="m-review">0</dd></div>
+  </dl>
+  <div class="tabs" role="tablist" aria-label="Course sections">
+    <button type="button" role="tab" id="tab-learn" data-tab="learn" aria-selected="true" aria-controls="panel">Learn</button>
+    <button type="button" role="tab" id="tab-review" data-tab="review" aria-selected="false" aria-controls="panel" tabindex="-1">Review <span class="count" id="review-count" hidden></span></button>
+    <button type="button" role="tab" id="tab-progress" data-tab="progress" aria-selected="false" aria-controls="panel" tabindex="-1">Progress</button>
+    <button type="button" role="tab" id="tab-about" data-tab="about" aria-selected="false" aria-controls="panel" tabindex="-1">How it works</button>
+  </div>
+  <p id="engine" class="engine" role="status">Loading Python and SQL. You can read the lesson while they start.</p>
+  <div id="panel" class="panel" role="tabpanel" aria-labelledby="tab-learn"></div>
+</main>
+<footer class="uni-foot">
+  <p>Progress is saved in this browser. Python is Pyodide 0.27.8. SQL is sql.js 1.13.0.</p>
+</footer>
+<noscript><p class="wrap">This course needs JavaScript. Python and SQL run in the browser.</p></noscript>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

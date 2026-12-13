@@ -1,0 +1,9 @@
+Fonts in this folder are licensed under the SIL Open Font License.
+The license text is OFL.txt.
+
+- Fraunces, latin roman 400 and 600, by Undercase Type (The League of Moveable Type / Google Fonts).
+- Source Sans 3, latin roman 400 and 600, by Paul D. Hunt for Adobe.
+- IBM Plex Mono, latin roman 400, by IBM.
+
+Files were taken from the Fontsource builds on jsDelivr so the site can load them
+without a runtime request to a font CDN.
