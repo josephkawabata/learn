@@ -104,6 +104,9 @@ h1,h2{font-family:var(--serif),Georgia,serif;font-weight:600;letter-spacing:-.02
 .pscreen .genrow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center}
 .pscreen .genrow input.wide{flex:0 1 14rem;width:14rem;min-width:8rem;max-width:calc(100% - 7rem)}
 .pscreen button[hidden]{display:none}
+.genpreview{margin:.35rem auto 0;overflow-x:auto}
+.genpreview[hidden]{display:none}
+.pscreen .genpreview .katex-display{margin:.15rem 0}
 .genscore{margin-top:.8rem}
 .uc-toggle{font:inherit;font-size:.92rem;margin:.15rem 0 .45rem;padding:.38rem .9rem;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .uc-toggle[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft)}

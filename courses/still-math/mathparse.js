@@ -9,7 +9,7 @@
   var CONSTS = { e: Math.E, pi: Math.PI };
 
   function tokenize(src, vars) {
-    src = String(src).replace(/\u2212/g, "-").replace(/[\u00d7\u00b7]/g, "*").replace(/\u03c0/g, "pi");
+    src = String(src).replace(/\u2212/g, "-").replace(/[\u00d7\u00b7]/g, "*").replace(/\u03c0/g, "pi").replace(/\u221a/g, "sqrt").replace(/\u00b2/g, "^2");
     var names = Object.keys(FUNCS).concat(Object.keys(CONSTS), vars || []);
     names.sort(function (a, b) { return b.length - a.length; });
     var toks = [], i = 0, m;
@@ -67,6 +67,15 @@
       if (eat("+")) return unary();
       return power();
     }
+    function juxtapose() {
+      var l = unary();
+      for (;;) {
+        if (startsAtom(peek())) {
+          var r = power();
+          l = (function (a, b) { return function (v) { return a(v) * b(v); }; })(l, r);
+        } else return l;
+      }
+    }
     function power() {
       var base = atom();
       if (eat("^")) {
@@ -82,12 +91,20 @@
       if (tk.t === "var") { p++; var name = tk.v; return function (v) { return v[name]; }; }
       if (tk.t === "fn") {
         p++;
-        if (!eat("(")) throw new Error("paren");
-        var inner = expr();
-        if (!eat(")")) throw new Error("paren");
-        var f = FUNCS[tk.v];
-        // allow exp(x)^2 style: power() handles ^ after atom
-        return function (v) { return f(inner(v)); };
+        var fname = tk.v;
+        var exponent = null;
+        if (eat("^")) exponent = unary();
+        var inner;
+        if (eat("(")) {
+          inner = expr();
+          if (!eat(")")) throw new Error("paren");
+        } else if (startsAtom(peek()) || (peek() && (peek().t === "+" || peek().t === "-"))) {
+          inner = juxtapose();
+        } else throw new Error("paren");
+        var f = FUNCS[fname];
+        var call = function (v) { return f(inner(v)); };
+        if (!exponent) return call;
+        return function (v) { return Math.pow(call(v), exponent(v)); };
       }
       if (eat("(")) {
         var e = expr();
