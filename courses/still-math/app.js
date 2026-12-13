@@ -284,20 +284,19 @@
     hideTip();
     app.innerHTML = "";
     var intro = el("section", { class: "intro" });
-    intro.innerHTML =
-      "<h1>All the math you should still be able to do</h1>" +
-      "<p>In Calculus II you learn many special ways to solve integrals. Later, you only need a few. " +
-      "This site keeps the math that stays useful for the last five courses of a Financial Mathematics and Economics degree. " +
-      "Each group has a short list of core skills, a note on what is safe to forget, and practice questions.</p>";
+    intro.innerHTML = "<h1>All the math you should still be able to do</h1>";
     app.appendChild(intro);
 
     var bar = el("section", { class: "filterbar", "aria-label": "Section" });
     var chips = el("div", { class: "filters", role: "group" });
     var sections = [
-      { id: "hs", code: "High School", full: "High School Fundamentals" },
-      { id: "all", code: "All", full: "Every section" }
+      { id: "all", code: "All", full: "Every section" },
+      { id: "hs", code: "High School", full: "High School Fundamentals" }
     ];
-    COURSES.forEach(function (c) { sections.push({ id: c.id, code: c.name, full: c.full }); });
+    ["348", "365", "366", "468", "450", "457"].forEach(function (id) {
+      var c = COURSES.filter(function (x) { return x.id === id; })[0];
+      sections.push({ id: c.id, code: c.name, full: c.full });
+    });
     sections.forEach(function (sec) {
       var list = sectionQuestions(sec.id);
       var solved = solvedIn(list);
