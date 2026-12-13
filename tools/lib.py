@@ -1,4 +1,4 @@
-"""Helpers that turn question definitions into data/questions.js.
+"""Helpers that turn question definitions into courses/still-math/data/questions.js.
 Every answer is computed here (sympy / numpy / scipy), never typed by hand."""
 import json, random, re
 import sympy as sp

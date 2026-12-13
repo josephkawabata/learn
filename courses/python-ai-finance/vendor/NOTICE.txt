@@ -1,0 +1,15 @@
+Python engine: Pyodide 0.27.8 (CPython compiled to WebAssembly).
+License: Mozilla Public License 2.0.
+Source: https://github.com/pyodide/pyodide/tree/0.27.8
+Files: pyodide.js, pyodide.mjs, pyodide.asm.js, pyodide.asm.wasm,
+python_stdlib.zip, pyodide-lock.json.
+NumPy, pandas, and the rest of the Pyodide package index are not included.
+The standard library in python_stdlib.zip is.
+
+SQL engine: sql.js 1.13.0 (SQLite compiled to WebAssembly).
+License: MIT. See vendor/sqljs/LICENSE.
+Source: https://github.com/sql-js/sql.js
+Files: sql-wasm.js, sql-wasm.wasm.
+
+Both engines are stored in this repository and loaded with relative URLs.
+The course does not request them from a CDN at runtime.
