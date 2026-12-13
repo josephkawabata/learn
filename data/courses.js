@@ -42,6 +42,16 @@ window.AIU_CATALOG = {
       href: "courses/python-ai-finance/",
       external: false,
       progress: { kind: "pyfinance", key: "aiu.python-ai-finance.v1", total: 25, unit: "exercises" }
+    },
+    {
+      id: "math-practice",
+      title: "Math Practice",
+      description: "The original Math Practice site.",
+      tags: ["Math"],
+      size: "176 questions",
+      href: "math-practice/",
+      external: false,
+      progress: { kind: "stillmath", key: "stillmath.progress.v1", total: 176, unit: "questions" }
     }
   ],
   practice: [
