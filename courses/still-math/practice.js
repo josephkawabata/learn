@@ -230,6 +230,125 @@
   }
   window.unitCircleFigure = unitCircleFigure;
 
+  function applySymbols(s) {
+    return String(s).replace(/sqrt/ig, "\u221a").replace(/pi/ig, "\u03c0");
+  }
+  function rewriteAnswer(input) {
+    var v = input.value;
+    var next = applySymbols(v);
+    if (next === v) return;
+    var a = input.selectionStart, b = input.selectionEnd;
+    function map(idx) { return applySymbols(v.slice(0, idx)).length; }
+    input.value = next;
+    if (a != null && b != null) {
+      try { input.setSelectionRange(map(a), map(b)); } catch (e) { /* some mobile fields */ }
+    }
+  }
+  function previewTex(src) {
+    var raw = String(src);
+    if (!/[/\^\u221a]|sqrt/i.test(raw)) return null;
+    var s = applySymbols(raw);
+    var i = 0;
+    function skip() { while (s[i] === " " || s[i] === "\t") i++; }
+    function atomStart() {
+      skip();
+      return !!s[i] && /[0-9.\u03c0\u221aa-zA-Z(]/.test(s[i]);
+    }
+    function expr() {
+      var left = term();
+      for (;;) {
+        skip();
+        if (s[i] === "+") { i++; left += "+" + term(); }
+        else if (s[i] === "-") { i++; left += "-" + term(); }
+        else return left;
+      }
+    }
+    function term() {
+      var left = unary();
+      for (;;) {
+        skip();
+        if (s[i] === "*") { i++; left += "\\cdot " + unary(); }
+        else if (s[i] === "/") { i++; left = "\\dfrac{" + left + "}{" + unary() + "}"; }
+        else if (atomStart()) left += power();
+        else return left;
+      }
+    }
+    function unary() {
+      skip();
+      if (s[i] === "-") { i++; return "-" + unary(); }
+      if (s[i] === "+") { i++; return "+" + unary(); }
+      return power();
+    }
+    function juxtapose() {
+      var left = unary();
+      for (;;) {
+        if (!atomStart()) return left;
+        left += power();
+      }
+    }
+    function power() {
+      var base = atom();
+      skip();
+      if (s[i] === "^") { i++; return base + "^{" + unary() + "}"; }
+      return base;
+    }
+    function atom() {
+      skip();
+      var c = s[i];
+      if (!c) throw new Error("end");
+      if (/[0-9.]/.test(c)) {
+        var m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+        if (!m) throw new Error("number");
+        i += m[0].length;
+        return m[0];
+      }
+      if (c === "\u03c0") { i++; return "\\pi "; }
+      if (c === "\u221a") {
+        i++;
+        skip();
+        var arg = s[i] === "(" ? grouped() : juxtapose();
+        return "\\sqrt{" + arg + "}";
+      }
+      if (/[a-zA-Z]/.test(c)) {
+        var name = /^[a-zA-Z]+/.exec(s.slice(i))[0];
+        var fn = /^(sin|cos|tan|ln|log|exp|abs)/.exec(name);
+        if (fn && (name.length === fn[1].length || !/^[a-zA-Z]/.test(name.charAt(fn[1].length)))) {
+          i += fn[1].length;
+          skip();
+          var exponent = "";
+          if (s[i] === "^") { i++; exponent = "^{" + unary() + "}"; skip(); }
+          var inner = s[i] === "(" ? grouped() : juxtapose();
+          return "\\" + fn[1] + exponent + "{" + inner + "}";
+        }
+        i += name.length;
+        return name;
+      }
+      if (c === "(") return "(" + grouped() + ")";
+      throw new Error("syntax");
+    }
+    function grouped() {
+      if (s[i] !== "(") throw new Error("paren");
+      i++;
+      var inner = expr();
+      skip();
+      if (s[i] !== ")") throw new Error("paren");
+      i++;
+      return inner;
+    }
+    try {
+      var bits = [];
+      bits.push(expr());
+      skip();
+      while (s[i] === ",") {
+        i++;
+        bits.push(expr());
+        skip();
+      }
+      if (i !== s.length) return null;
+      return bits.join(",\\ ");
+    } catch (e) { return null; }
+  }
+
   window.renderMathPractice = function (parent) {
     if (!window.MATHGEN) return;
     var sec = el("section", { class: "practice", id: "practice-generator" });
@@ -302,6 +421,9 @@
     form.appendChild(input);
     form.appendChild(check);
     box.appendChild(form);
+    var preview = el("div", { class: "genpreview", id: "ans-preview" });
+    preview.hidden = true;
+    box.appendChild(preview);
     var feedback = el("div", { class: "feedback", id: "feedback", role: "status", "aria-live": "polite" });
     box.appendChild(feedback);
     var next = el("button", { type: "button", class: "secondary", id: "next-problem" }, "New problem");
@@ -313,6 +435,29 @@
 
     var problem = null;
     var counted = false;
+    var composing = false;
+    function paintPreview() {
+      var tex = previewTex(input.value);
+      if (!tex || !window.katex) { preview.hidden = true; preview.innerHTML = ""; return; }
+      try {
+        window.katex.render(tex, preview, { throwOnError: true, displayMode: true });
+        preview.hidden = false;
+      } catch (e) {
+        preview.hidden = true;
+        preview.innerHTML = "";
+      }
+    }
+    input.addEventListener("compositionstart", function () { composing = true; });
+    input.addEventListener("compositionend", function () {
+      composing = false;
+      rewriteAnswer(input);
+      paintPreview();
+    });
+    input.addEventListener("input", function (e) {
+      if (composing || (e && e.isComposing)) return;
+      rewriteAnswer(input);
+      paintPreview();
+    });
     function paintScore() {
       var t = tally(type.id);
       score.textContent = t.correct + " correct of " + t.attempted;
@@ -333,6 +478,7 @@
       typeset(prompt);
       paintFigure(p);
       input.value = "";
+      paintPreview();
       feedback.textContent = "";
       feedback.className = "feedback";
       next.hidden = true;

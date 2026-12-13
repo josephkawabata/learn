@@ -1,5 +1,5 @@
 /* Problem generators ported from math-practice/script.js.
-   Each type returns a fresh problem. check() is true for the same answers the original accepts. */
+   Each type returns a fresh problem. check() accepts mathematically equivalent answers. */
 (function (root, factory) {
   var api = factory();
   if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -10,6 +10,88 @@
   function signedDigit() { return digit() * (Math.random() < 0.5 ? -1 : 1); }
   function signed2to9() { return randInt(2, 9) * (Math.random() < 0.5 ? -1 : 1); }
   function finite(v) { return typeof v === "number" ? Number.isFinite(v) : v != null && v !== ""; }
+
+  var SAMPLES = [0.21, 0.47, 0.63, 0.84, 1.13, 1.37, 1.72, 2.05, 2.41, 2.86, -0.35, -1.15];
+  function isUndefWord(s) {
+    return /^(undefined|dne|does\s*not\s*exist)$/i.test(String(s).trim());
+  }
+  function splitParts(src) {
+    var parts = [], depth = 0, cur = "", s = String(src);
+    for (var i = 0; i < s.length; i++) {
+      var c = s[i];
+      if (c === "(") depth++;
+      else if (c === ")") depth = Math.max(0, depth - 1);
+      else if (c === "," && depth === 0) { parts.push(cur); cur = ""; continue; }
+      cur += c;
+    }
+    parts.push(cur);
+    return parts.map(function (p) { return p.trim(); }).filter(function (p) { return p.length > 0; });
+  }
+  function compilePart(src) {
+    if (isUndefWord(src)) return { kind: "undef" };
+    return { kind: "expr", fn: MathParse.parse(src, ["x"]) };
+  }
+  function near(a, b, absTol) {
+    if (typeof a !== "number" || typeof b !== "number") return false;
+    if (!isFinite(a) || !isFinite(b)) return !isFinite(a) && !isFinite(b);
+    var rel = 1e-3 * Math.max(1, Math.abs(a), Math.abs(b));
+    return Math.abs(a - b) <= Math.max(rel, absTol || 0) + 1e-12;
+  }
+  function mostlyFinite(fn) {
+    var finiteCount = 0, seen = 0;
+    for (var i = 0; i < SAMPLES.length; i++) {
+      var v = fn({ x: SAMPLES[i] });
+      if (typeof v !== "number") return false;
+      seen++;
+      if (isFinite(v)) finiteCount++;
+    }
+    return seen > 0 && finiteCount * 2 >= seen;
+  }
+  function exprsClose(a, b, absTol) {
+    var good = 0;
+    for (var i = 0; i < SAMPLES.length; i++) {
+      var av = a({ x: SAMPLES[i] }), bv = b({ x: SAMPLES[i] });
+      if (typeof av !== "number" || typeof bv !== "number") return false;
+      if (!isFinite(av) || !isFinite(bv)) {
+        if (!isFinite(av) && !isFinite(bv)) { good++; continue; }
+        return false;
+      }
+      if (!near(av, bv, absTol)) return false;
+      good++;
+    }
+    return good >= 8;
+  }
+  function partsClose(user, expected, absTol) {
+    if (user.kind === "undef" || expected.kind === "undef") {
+      if (user.kind === "undef" && expected.kind === "undef") return true;
+      if (user.kind === "undef" && expected.kind === "expr" && !mostlyFinite(expected.fn)) return true;
+      if (expected.kind === "undef" && user.kind === "expr" && !mostlyFinite(user.fn)) return true;
+      return false;
+    }
+    return exprsClose(user.fn, expected.fn, absTol);
+  }
+  function answersMatch(expected, raw, absTol) {
+    var expParts = splitParts(expected).map(compilePart);
+    var userParts = splitParts(raw).map(compilePart);
+    if (!expParts.length || expParts.length !== userParts.length) return false;
+    var used = expParts.map(function () { return false; });
+    for (var i = 0; i < userParts.length; i++) {
+      var found = false;
+      for (var j = 0; j < expParts.length; j++) {
+        if (used[j]) continue;
+        if (partsClose(userParts[i], expParts[j], absTol)) { used[j] = true; found = true; break; }
+      }
+      if (!found) return false;
+    }
+    return true;
+  }
+  function equivCheck(answer, absTol) {
+    return function (raw) {
+      if (raw == null || !String(raw).trim()) return false;
+      try { return answersMatch(answer, raw, absTol); }
+      catch (e) { return false; }
+    };
+  }
 
   function quadTex(a, b, c) {
     var s = (a === 1 ? "" : String(a)) + "x^2";
@@ -29,13 +111,6 @@
     };
   }
 
-  function numCheck(answer) {
-    return function (raw) {
-      var user = parseFloat(String(raw).trim());
-      return user === answer;
-    };
-  }
-
   var basic = different(function () {
     var d1 = digit(), d2 = digit(), plus = Math.random() < 0.5, xFirst = Math.random() < 0.5, answer, tex;
     if (xFirst) {
@@ -46,19 +121,19 @@
     } else {
       answer = d1 - d2; tex = d1 + "-x=" + d2;
     }
-    return { key: tex, tex: tex, submit: String(answer), reveal: String(answer), check: function (raw) { return parseInt(String(raw).trim(), 10) === answer; } };
+    return { key: tex, tex: tex, submit: String(answer), reveal: String(answer), check: equivCheck(String(answer)) };
   });
 
   var oneEasy = different(function () {
     var a = 1, b = signedDigit() * 2 * a, c = Math.pow(b / 2, 2) / a, answer = -(b / (2 * a));
     var tex = quadTex(a, b, c);
-    return { key: tex, tex: tex, submit: String(answer), reveal: String(answer), check: numCheck(answer) };
+    return { key: tex, tex: tex, submit: String(answer), reveal: String(answer), check: equivCheck(String(answer)) };
   });
 
   var oneMedium = different(function () {
     var a = signed2to9(), b = signedDigit() * 2 * a, c = Math.pow(b / 2, 2) / a, answer = -(b / (2 * a));
     var tex = quadTex(a, b, c);
-    return { key: tex, tex: tex, submit: String(answer), reveal: String(answer), check: numCheck(answer) };
+    return { key: tex, tex: tex, submit: String(answer), reveal: String(answer), check: equivCheck(String(answer)) };
   });
 
   var twoRoots = different(function () {
@@ -71,10 +146,7 @@
       tex: tex,
       submit: answers.join(", "),
       reveal: answers.join(", "),
-      check: function (raw) {
-        var user = String(raw).split(",").map(function (n) { return parseFloat(n.trim()); });
-        return user.length === 2 && user.indexOf(answers[0]) >= 0 && user.indexOf(answers[1]) >= 0;
-      }
+      check: equivCheck(answers.join(", "))
     };
   });
 
@@ -95,10 +167,7 @@
       tex: tex,
       submit: answer,
       reveal: answer,
-      check: function (raw) {
-        var user = String(raw).trim().replace(/²/g, "^2").replace(/\s+/g, "");
-        return user === answer.replace(/\s+/g, "");
-      }
+      check: equivCheck(answer)
     };
   }
 
@@ -112,25 +181,11 @@
     "210": "7π/6", "240": "4π/3", "270": "3π/2", "300": "5π/3", "330": "11π/6", "360": "2π"
   };
 
-  function stdPi(s) { return String(s).trim().toLowerCase().replace(/\s+/g, "").replace(/π/g, "pi"); }
-  function equivFrac(user, correct) {
-    if (user.indexOf("/") < 0 || correct.indexOf("/") < 0) return false;
-    var u = user.split("/"), c = correct.split("/");
-    var un = parseFloat(u[0]), ud = parseFloat(u[1]), cn = parseFloat(c[0]), cd = parseFloat(c[1]);
-    return un * cd === cn * ud;
-  }
-  function acceptsRadian(answer) {
-    return function (raw) {
-      var user = stdPi(raw), correct = stdPi(answer);
-      return user === correct || equivFrac(user, correct);
-    };
-  }
-
   var degEasy = different(function () {
     var keys = Object.keys(degMap);
     var deg = keys[Math.floor(Math.random() * keys.length)];
     var answer = degMap[deg];
-    return { key: deg, tex: deg + "^\\circ", prompt: "How many radians?", submit: answer, reveal: answer, check: acceptsRadian(answer) };
+    return { key: deg, tex: deg + "^\\circ", prompt: "How many radians?", submit: answer, reveal: answer, check: equivCheck(answer) };
   });
 
   var mediumFlip = false;
@@ -144,10 +199,10 @@
     mediumFlip = !mediumFlip;
     if (toRad) {
       var answer = degMedium[deg];
-      return { key: "r" + deg, tex: deg + "^\\circ", prompt: "How many radians?", submit: answer, reveal: answer, check: acceptsRadian(answer) };
+      return { key: "r" + deg, tex: deg + "^\\circ", prompt: "How many radians?", submit: answer, reveal: answer, check: equivCheck(answer) };
     }
     var rad = degMedium[deg];
-    return { key: "d" + rad, tex: rad.replace("π", "\\pi"), prompt: "How many degrees?", submit: deg, reveal: deg, check: function (raw) { return String(raw).trim() === deg; } };
+    return { key: "d" + rad, tex: rad.replace("π", "\\pi"), prompt: "How many degrees?", submit: deg, reveal: deg, check: equivCheck(deg) };
   }
 
   var hardFlip = true;
@@ -176,10 +231,7 @@
     var shown = Number(answer.toFixed(2));
     return {
       key: key, tex: tex, prompt: prompt, submit: shown.toFixed(2), reveal: shown.toFixed(2),
-      check: function (raw) {
-        var user = parseFloat(String(raw).trim());
-        return Math.abs(user - shown) < 0.01;
-      }
+      check: equivCheck(shown.toFixed(2), 0.01)
     };
   }
 
@@ -198,7 +250,7 @@
       tex: tex,
       submit: answer,
       reveal: answer,
-      check: function (raw) { return String(raw).trim().replace(/sqrt/gi, "√") === answer; }
+      check: equivCheck(answer)
     };
   });
 
@@ -216,10 +268,7 @@
     var answer = item.answer;
     return {
       key: item.tex, tex: item.tex + "=?", submit: answer, reveal: answer,
-      check: function (raw) {
-        var user = String(raw).replace(/\s+/g, "").replace(/\((.*?)\)/g, "$1");
-        return user === answer;
-      }
+      check: equivCheck(answer)
     };
   }
 
@@ -229,19 +278,13 @@
     { tex: "\\tan 2x", answers: ["2tan(x) / (1 - tan^2(x))"] }
   ];
   var medI = 0;
-  function normMed(answer) {
-    return String(answer).replace(/\s+/g, "").replace(/²/g, "^2").replace(/\((.*?)\)/g, "$1").replace(/(\d)\(/g, "$1*(").replace(/\^2/g, "²").replace(/\/+/g, "/").replace(/([+\-*/])\1+/g, "$1").toLowerCase();
-  }
   function doubleMed() {
     var item = medIds[medI];
     medI = (medI + 1) % medIds.length;
     var answers = item.answers.slice();
     return {
       key: item.tex, tex: item.tex + "=?", submit: answers[0], reveal: answers[0],
-      check: function (raw) {
-        var user = normMed(raw);
-        return answers.some(function (a) { return normMed(a) === user; });
-      }
+      check: equivCheck(answers[0])
     };
   }
 

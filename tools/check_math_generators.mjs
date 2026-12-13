@@ -6,6 +6,7 @@
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
+require("../courses/still-math/mathparse.js");
 const gen = require("../courses/still-math/generators.js");
 const N = 500;
 const failures = [];
@@ -17,12 +18,54 @@ function badText(value) {
 
 function fail(id, msg) { failures.push(id + ": " + msg); }
 
+function pureValue(src) {
+  try {
+    var fn = MathParse.parse(String(src), ["x"]);
+    var a = fn({ x: 0.37 }), b = fn({ x: 1.91 });
+    if (typeof a !== "number" || typeof b !== "number" || !isFinite(a) || !isFinite(b)) return null;
+    if (Math.abs(a - b) > 1e-6) return null;
+    return a;
+  } catch (e) { return null; }
+}
+
+function extras(submit) {
+  var list = [];
+  var compact = String(submit).replace(/\s+/g, "");
+  if (compact !== String(submit).trim()) list.push(compact);
+  if (compact.indexOf("√2/2") >= 0) list.push(compact.replace(/√2\/2/g, "1/sqrt2"));
+  if (compact.indexOf("√3/2") >= 0) list.push(compact.replace(/√3\/2/g, "sqrt(3)/2"));
+  if (compact.indexOf("π") >= 0) list.push(compact.replace(/π/g, "pi"));
+  if (compact.indexOf("^2") >= 0) list.push(compact.replace(/\^2/g, "²"));
+  var parts = compact.split(",");
+  if (parts.length === 2) {
+    list.push(parts[1] + ", " + parts[0]);
+    var nums = parts.map(pureValue);
+    if (nums[0] != null && nums[1] != null) list.push(nums[0].toFixed(4) + ", " + nums[1].toFixed(4));
+  }
+  var n = pureValue(submit);
+  if (n != null) list.push(n.toFixed(4));
+  var square = /^\(x([+-]\d+)\)\^2([+-])(\d+)$/.exec(compact);
+  if (square) {
+    var half = parseInt(square[1], 10);
+    var k = (square[2] === "-" ? -1 : 1) * parseInt(square[3], 10);
+    var b = 2 * half;
+    var c = half * half + k;
+    list.push("x^2" + (b < 0 ? "" : "+") + b + "x" + (c < 0 ? "" : "+") + c);
+  }
+  if (compact === "sin2x") list.push("sin(2x)", "2sin(x)cos(x)");
+  if (compact === "cos2x") list.push("cos(2x)", "cos(x)^2-sin(x)^2", "2cos(x)^2-1");
+  if (compact === "tan2x") list.push("tan(2x)", "2tan(x)/(1-tan(x)^2)");
+  if (compact.replace(/\s+/g, "") === "2sin(x)cos(x)") list.push("2*sin(x)*cos(x)", "sin(2x)");
+  if (compact.indexOf("cos^2") >= 0) list.push(compact.replace(/cos\^2\(x\)/g, "cos(x)^2").replace(/sin\^2\(x\)/g, "sin(x)^2"));
+  if (compact.indexOf("tan^2") >= 0) list.push(compact.replace(/tan\^2\(x\)/g, "tan(x)^2"));
+  return list;
+}
+
 if (!gen.types || gen.types.length < 11) fail("catalog", "expected at least 11 types, found " + (gen.types ? gen.types.length : 0));
 
 var subjects = {};
 gen.types.forEach(function (type) {
   subjects[type.subject] = true;
-  var wrong = "zzzz";
   for (var i = 0; i < N; i++) {
     var problem;
     try { problem = type.next(); }
@@ -35,12 +78,44 @@ gen.types.forEach(function (type) {
       fail(type.id, "correct answer rejected on try " + i + ": " + problem.submit + " for " + problem.tex);
       break;
     }
-    if (problem.check(wrong)) {
+    var forms = extras(problem.submit);
+    var formBad = false;
+    for (var f = 0; f < forms.length; f++) {
+      if (!problem.check(forms[f])) {
+        fail(type.id, "equivalent rejected on try " + i + ": " + JSON.stringify(forms[f]) + " for " + problem.submit + " (" + problem.tex + ")");
+        formBad = true;
+        break;
+      }
+    }
+    if (formBad) break;
+    if (problem.check("zzzz")) {
       fail(type.id, "nonsense answer accepted on try " + i);
       break;
     }
+    var numeric = pureValue(problem.submit);
+    if (numeric == null || Math.abs(numeric - 999999) > 1) {
+      if (problem.check("999999")) {
+        fail(type.id, "wrong value accepted on try " + i + " for " + problem.submit);
+        break;
+      }
+    }
   }
 });
+
+var unit = gen.types.filter(function (t) { return t.id === "unit-circle"; })[0];
+var sawCos = false;
+for (var u = 0; u < 4000 && !sawCos; u++) {
+  var cosine = unit.next();
+  if (cosine.tex === "\\cos(5\\pi/4)") {
+    sawCos = true;
+    ["-1/sqrt2", "-1/√2", "-sqrt(2)/2", "-√2/2", "-0.7071", "-(2^(1/2))/2"].forEach(function (form) {
+      if (!cosine.check(form)) fail("unit-circle", "cos(5π/4) rejected " + form + " reveal " + cosine.reveal);
+    });
+    if (cosine.check("1") || cosine.check("1/sqrt2")) fail("unit-circle", "cos(5π/4) accepted a wrong value");
+    if (cosine.reveal !== "-√2/2") fail("unit-circle", "reveal changed: " + cosine.reveal);
+  }
+}
+if (!sawCos) fail("unit-circle", "did not draw cos(5π/4)");
 
 if (!subjects.Algebra || !subjects.Trigonometry) fail("subjects", "need Algebra and Trigonometry");
 
