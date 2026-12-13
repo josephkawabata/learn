@@ -11,12 +11,17 @@ h2{font-size:1.35rem;margin:0 0 .6rem;display:flex;gap:.6rem;align-items:center}
 h3{font-size:.95rem;margin:0 0 .4rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
 .num{display:inline-flex;width:2rem;height:2rem;border-radius:6px;background:var(--blue);color:var(--on-accent);align-items:center;justify-content:center;font-size:1rem;flex:none}
 .intro p{max-width:46em}
-.filterbar{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem;margin:1rem 0;position:sticky;top:var(--header-h);z-index:4}
-.filters{display:flex;flex-wrap:wrap;gap:.4rem}
-.fbtn{font:inherit;font-size:.9rem;padding:.35rem .7rem;border:1px solid var(--line);background:var(--card);border-radius:999px;cursor:pointer;color:var(--ink)}
-.fbtn.on{background:var(--blue);border-color:var(--blue);color:var(--on-accent)}
-.coursename{font-size:.85rem;color:var(--muted);margin-top:.4rem}
-.group{margin:0 0 2.2rem;scroll-margin-top:8.5rem}
+.filterbar{background:var(--bg);border:0;padding:0 0 .35rem;margin:1rem 0 1.2rem;position:sticky;top:var(--header-h);z-index:4}
+.filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.6rem}
+.fcard{display:flex;flex-direction:column;align-items:flex-start;gap:.12rem;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.7rem .8rem;cursor:pointer;box-shadow:var(--shadow)}
+.fcard:hover{border-color:var(--blue)}
+.fcard:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.fcard[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft)}
+.fcode{font-weight:700;font-size:.98rem;letter-spacing:-.01em}
+.ffull{font-size:.84rem;color:var(--muted);line-height:1.25}
+.fmeta,.fprog{font-size:.78rem;color:var(--muted)}
+.fcard[aria-pressed="true"] .fprog{color:var(--ink);font-weight:650}
+.group{margin:0 0 2.2rem;scroll-margin-top:18rem}
 .cards{display:grid;grid-template-columns:2fr 1fr;gap:.8rem;margin-bottom:.9rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem 1rem}
 .card ul{margin:0;padding-left:1.1rem}.card li{margin:.15rem 0}.card p{margin:0}
@@ -75,6 +80,9 @@ button:disabled{opacity:.5;cursor:default}
   .grid{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))}
   .tagline{display:none}
   .filterbar{position:static}
+  .filters{grid-template-columns:1fr 1fr}
+  .fcard{padding:.6rem .65rem}
+  .group{scroll-margin-top:5.5rem}
   .qbox{padding:.9rem}
 }
 .reveal .katex-display>.katex{text-align:left}

@@ -7,7 +7,7 @@ window.AIU_CATALOG = {
   courses: [
     {
       id: "still-math",
-      title: "Still Math",
+      title: "Math",
       description: "The math you should still be able to do: high-school fundamentals through econometrics, time series, and numerical methods.",
       tags: ["Math", "Econometrics", "Statistics"],
       size: "176 questions",
