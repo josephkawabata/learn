@@ -10,6 +10,9 @@
     { id: "450", name: "STAT 450", full: "Mathematical Statistics II" }
   ];
   var KEY = "stillmath.progress.v1", FKEY = "stillmath.filter.v1";
+  var MODE = window.AIU_MATH_MODE === "fundamentals" ? "fundamentals" : "university";
+  var COURSE = MODE === "fundamentals" ? "Math Fundamentals" : "Math";
+  window.AIU_COURSE_NAME = COURSE;
   var HS = {};
   GROUPS.forEach(function (g) { if (/^high school/i.test(g.title)) HS[g.id] = true; });
   var app = document.getElementById("app");
@@ -22,7 +25,8 @@
   var progress = load(KEY, {});
   var filter = load(FKEY, "all");
   function validFilter(id) {
-    return id === "all" || id === "hs" || COURSES.some(function (c) { return c.id === id; });
+    if (MODE === "fundamentals") return false;
+    return id === "all" || COURSES.some(function (c) { return c.id === id; });
   }
   if (!validFilter(filter)) filter = "all";
 
@@ -54,15 +58,16 @@
   }
   function isHs(q) { return !!HS[q.g]; }
   function inFilter(q) {
+    if (MODE === "fundamentals") return isHs(q);
+    if (isHs(q)) return false;
     if (filter === "all") return true;
-    if (filter === "hs") return isHs(q);
-    return !isHs(q) && q.tags.indexOf(filter) >= 0;
+    return q.tags.indexOf(filter) >= 0;
   }
   function sectionQuestions(id) {
     return QS.filter(function (q) {
+      if (isHs(q)) return false;
       if (id === "all") return true;
-      if (id === "hs") return isHs(q);
-      return !isHs(q) && q.tags.indexOf(id) >= 0;
+      return q.tags.indexOf(id) >= 0;
     });
   }
   function sectionGroupCount(list) {
@@ -280,18 +285,27 @@
 
   /* ---------- views ---------- */
   function renderHome() {
-    document.title = "Math · AI University";
+    document.title = COURSE + " · AI University";
     hideTip();
     app.innerHTML = "";
     var intro = el("section", { class: "intro" });
-    intro.innerHTML = "<h1>All the math you should still be able to do</h1>";
+    intro.innerHTML = MODE === "fundamentals"
+      ? "<h1>Math Fundamentals</h1><p>High school algebra, trig and more, with endless practice.</p>"
+      : "<h1>All the math you should still be able to do</h1>";
     app.appendChild(intro);
+
+    if (MODE === "fundamentals") {
+      renderGroups();
+      if (window.renderMathPractice) window.renderMathPractice(app);
+      typeset(app);
+      updateFooter();
+      return;
+    }
 
     var bar = el("section", { class: "filterbar", "aria-label": "Section" });
     var chips = el("div", { class: "filters", role: "group" });
     var sections = [
-      { id: "all", code: "All", full: "Every section" },
-      { id: "hs", code: "High School", full: "High School Fundamentals" }
+      { id: "all", code: "All", full: "Every course" }
     ];
     ["348", "365", "366", "468", "450", "457"].forEach(function (id) {
       var c = COURSES.filter(function (x) { return x.id === id; })[0];
@@ -325,6 +339,12 @@
     bar.appendChild(chips);
     app.appendChild(bar);
 
+    renderGroups();
+    typeset(app);
+    updateFooter();
+  }
+
+  function renderGroups() {
     var visible = GROUPS.filter(function (g) { return groupQs(g.id).some(inFilter); });
     visible.forEach(function (g, gi) {
       var sec = el("section", { class: "group", id: "g" + g.id });
@@ -373,14 +393,7 @@
         addSquares(sec, list);
       }
       app.appendChild(sec);
-      if ((filter === "all" || filter === "hs") && HS[g.id] && window.renderMathPractice) {
-        var laterHs = false;
-        for (var hi = gi + 1; hi < visible.length; hi++) if (HS[visible[hi].id]) laterHs = true;
-        if (!laterHs) window.renderMathPractice(app);
-      }
     });
-    typeset(app);
-    updateFooter();
   }
 
   function renderQuestion(id) {
@@ -390,7 +403,7 @@
     app.innerHTML = "";
     var place = placement(q);
     var idx = place.idx, total = place.total, list = place.list;
-    document.title = "Exercise " + idx + " · Math";
+    document.title = "Exercise " + idx + " · " + COURSE;
     var back = el("a", { class: "back", href: "#/g" + q.g }, "\u2190 " + groupTitle(q.g));
     app.appendChild(back);
 
@@ -491,15 +504,40 @@
     updateFooter();
   }
 
+  function courseQuestions() {
+    return QS.filter(function (q) { return MODE === "fundamentals" ? isHs(q) : !isHs(q); });
+  }
   function updateFooter() {
-    var s = QS.filter(function (q) { return status(q.id) === "solved"; }).length;
+    var pool = courseQuestions();
+    var s = pool.filter(function (q) { return status(q.id) === "solved"; }).length;
     var f = document.getElementById("progress-total");
-    if (f) f.textContent = s + " of " + QS.length + " exercises solved";
+    if (f) f.textContent = s + " of " + pool.length + " exercises solved";
+  }
+  function otherCourse(which) {
+    return (which === "fundamentals" ? "../math-fundamentals/" : "../still-math/");
+  }
+  function legacyTarget(h) {
+    var qm, gm;
+    if (MODE === "university") {
+      if (/^#\/practice(\/[\w-]+)?$/.test(h) || h === "#/c/hs") return "fundamentals";
+      qm = /^#\/q\/([\w-]+)$/.exec(h);
+      if (qm && byId[qm[1]] && isHs(byId[qm[1]])) return "fundamentals";
+      gm = /^#\/g(\d+)$/.exec(h);
+      if (gm && HS[gm[1]]) return "fundamentals";
+      return null;
+    }
+    qm = /^#\/q\/([\w-]+)$/.exec(h);
+    if (qm && byId[qm[1]] && !isHs(byId[qm[1]])) return "university";
+    gm = /^#\/g(\d+)$/.exec(h);
+    if (gm && !HS[gm[1]] && GROUPS.some(function (g) { return String(g.id) === gm[1]; })) return "university";
+    return null;
   }
 
   /* ---------- routing ---------- */
   function route() {
     var h = location.hash || "#/";
+    var away = legacyTarget(h);
+    if (away) { location.replace(otherCourse(away) + h); return; }
     var m;
     if ((m = /^#\/practice\/([\w-]+)$/.exec(h))) {
       if (window.renderMathPracticeScreen && window.renderMathPracticeScreen(m[1])) {
@@ -510,7 +548,6 @@
       return;
     }
     if (h === "#/practice") {
-      if (filter !== "all" && filter !== "hs") { filter = "hs"; save(FKEY, filter); }
       renderHome();
       var practice = document.getElementById("practice-generator");
       if (practice) practice.scrollIntoView();
@@ -529,7 +566,13 @@
   }
   window.addEventListener("hashchange", route);
   document.getElementById("reset").addEventListener("click", function () {
-    if (confirm("Clear all saved progress on this device?")) { progress = {}; save(KEY, progress); route(); }
+    if (!confirm("Clear saved question progress for this course on this device?")) return;
+    Object.keys(progress).forEach(function (id) {
+      var q = byId[id];
+      if (q && (MODE === "fundamentals" ? isHs(q) : !isHs(q))) delete progress[id];
+    });
+    save(KEY, progress);
+    route();
   });
   route();
 })();

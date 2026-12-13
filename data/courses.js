@@ -6,14 +6,24 @@ window.AIU_CATALOG = {
   mission: "A personal learning site for the math, statistics, and code behind quantitative work.",
   courses: [
     {
+      id: "math-fundamentals",
+      title: "Math Fundamentals",
+      description: "High school algebra, trig and more, with endless practice",
+      tags: ["Math", "Algebra", "Trigonometry"],
+      size: "72 questions",
+      href: "courses/math-fundamentals/",
+      external: false,
+      progress: { kind: "stillmath", key: "stillmath.progress.v1", total: 72, unit: "questions", match: "^g0-" }
+    },
+    {
       id: "still-math",
       title: "Math",
-      description: "The math you should still be able to do: high-school fundamentals through econometrics, time series, and numerical methods.",
+      description: "The math you should still be able to do: calculus through econometrics, time series, and numerical methods.",
       tags: ["Math", "Econometrics", "Statistics"],
-      size: "176 questions",
+      size: "104 questions",
       href: "courses/still-math/",
       external: false,
-      progress: { kind: "stillmath", key: "stillmath.progress.v1", total: 176, unit: "questions" }
+      progress: { kind: "stillmath", key: "stillmath.progress.v1", total: 104, unit: "questions", match: "^g(?!0-)" }
     },
     {
       id: "econ-345-366",
@@ -42,16 +52,6 @@ window.AIU_CATALOG = {
       href: "courses/python-ai-finance/",
       external: false,
       progress: { kind: "pyfinance", key: "aiu.python-ai-finance.v1", total: 25, unit: "exercises" }
-    },
-    {
-      id: "math-practice",
-      title: "Math Practice",
-      description: "The original Math Practice site: algebra, trig and more.",
-      tags: ["Math"],
-      size: "Algebra & trig",
-      href: "math-practice/",
-      external: false,
-      progress: { kind: "stillmath", key: "stillmath.progress.v1", total: 176, unit: "questions" }
     }
   ],
   practice: [

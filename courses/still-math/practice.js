@@ -378,7 +378,7 @@
     var app = document.getElementById("app");
     if (!type || !app) return false;
     app.innerHTML = "";
-    document.title = type.title + " · Math";
+    document.title = type.title + " · " + (window.AIU_COURSE_NAME || "Math");
 
     var back = el("a", { class: "back", href: "#/practice" }, "\u2190 Endless practice");
     app.appendChild(back);

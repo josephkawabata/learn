@@ -8,9 +8,10 @@ The site is static HTML, CSS, and JavaScript. GitHub Pages serves it with no bui
 index.html                  home page (renders data/courses.js)
 data/courses.js             the catalog: courses and practice cards
 assets/                     shared styles, theme, fonts, favicon
+courses/math-fundamentals/  Math Fundamentals: high school questions and endless practice
 courses/still-math/         Math practice (URL kept; /courses/math/ redirects here)
 courses/python-ai-finance/  Python for AI & Finance, including SQL
-math-practice/              the original Math Practice site, unchanged
+math-practice/              the original Math Practice site, kept but not listed on the home page
 tools/                      question generators and the course checker
 ```
 
@@ -20,7 +21,7 @@ To run it locally:
 python3 -m http.server
 ```
 
-Then open `http://localhost:8000/`. Python 3.11 or newer serves `.wasm` as `application/wasm`, which the Python course needs. Old Math links such as `#/q/g1-1` and `#/g3` on the home page redirect to `courses/still-math/`. `/courses/math/` redirects there too.
+Then open `http://localhost:8000/`. Python 3.11 or newer serves `.wasm` as `application/wasm`, which the Python course needs. Old university links such as `#/q/g1-1` and `#/g3` on the home page redirect to `courses/still-math/`. High-school links such as `#/q/g0-1` and `#/g0` redirect to `courses/math-fundamentals/`. `/courses/math/` redirects to Math.
 
 ## Catalog
 
@@ -28,15 +29,15 @@ The home page lists seven things:
 
 | | Where |
 | --- | --- |
+| Math Fundamentals | `courses/math-fundamentals/` |
 | Math | `courses/still-math/` |
 | 345 and 366 prep | [exercises/#/econ345](https://josephkawabata.github.io/exercises/#/econ345) |
 | Diffy Qs | [exercises/#/diffyqs](https://josephkawabata.github.io/exercises/#/diffyqs) |
 | Python for AI & Finance | `courses/python-ai-finance/` |
-| Math Practice | `math-practice/` (the original algebra and trig site) |
 | Arithmetic and algebra drills | [dummy](https://josephkawabata.github.io/dummy/) |
 | Chess Memory Game | [chess positions](https://josephkawabata.github.io/chess_positions/) |
 
-Math and Python for AI & Finance share `assets/site.css` and a header that links back to AI University. Math Practice is a copy of the site as it was before that home page, with its own header and styles. The theme follows the system light or dark setting, and the header button stores a choice in `localStorage` under `aiu.theme`.
+Math Fundamentals, Math, and Python for AI & Finance share `assets/site.css` and a header that links back to AI University. Math Fundamentals uses the Math course scripts. The original Math Practice site remains at `math-practice/` for old bookmarks and is not on the home page. The theme follows the system light or dark setting, and the header button stores a choice in `localStorage` under `aiu.theme`.
 
 ## Add a course
 
@@ -76,7 +77,7 @@ To teach the home page a new shape, extend `readProgress` in `assets/home.js`.
 
 ## Math
 
-Practice for the durable core of a financial mathematics and economics degree. Twelve skill groups, 176 questions (the high-school fundamentals group is the twelfth, with 72 questions). No hints. The answer stays hidden until you press **Show answer**. Progress is saved in this browser under `stillmath.progress.v1`.
+Practice for the durable core of a financial mathematics and economics degree. Eleven university skill groups, 104 questions. The high-school group (72 questions) and endless practice live in Math Fundamentals. No hints. The answer stays hidden until you press **Show answer**. Both courses save question progress in this browser under `stillmath.progress.v1`. Endless practice uses `stillmath.generator.v1`, and the unit-circle diagram uses `stillmath.unitcircle.v1`.
 
 ### How answers are entered
 

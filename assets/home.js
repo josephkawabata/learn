@@ -20,7 +20,9 @@
     if (item.progress.kind === "stillmath") {
       var solved = 0;
       var touched = 0;
+      var pattern = item.progress.match ? new RegExp(item.progress.match) : null;
       Object.keys(data || {}).forEach(function (id) {
+        if (pattern && !pattern.test(id)) return;
         var status = data[id] && data[id].s;
         if (!status || status === "new") return;
         touched += 1;

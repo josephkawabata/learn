@@ -6,9 +6,10 @@
 (function () {
   function redirect() {
     var h = location.hash;
-    if (h === "#/" || /^#\/q\/[\w-]+$/.test(h) || /^#\/g\d+$/.test(h)) {
+    var hs = /^#\/q\/g0-[\w-]+$/.test(h) || h === "#/g0";
+    if (hs || h === "#/" || /^#\/q\/[\w-]+$/.test(h) || /^#\/g\d+$/.test(h)) {
       document.documentElement.hidden = true;
-      location.replace("courses/still-math/" + h);
+      location.replace((hs ? "courses/math-fundamentals/" : "courses/still-math/") + h);
     }
   }
   redirect();
