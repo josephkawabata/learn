@@ -308,6 +308,7 @@
 
   return {
     types: types,
-    finite: finite
+    finite: finite,
+    equivCheck: equivCheck
   };
 });

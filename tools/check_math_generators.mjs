@@ -4,6 +4,7 @@
 //   node tools/check_math_generators.mjs
 
 import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
 
 const require = createRequire(import.meta.url);
 require("../courses/still-math/mathparse.js");
@@ -116,6 +117,29 @@ for (var u = 0; u < 4000 && !sawCos; u++) {
   }
 }
 if (!sawCos) fail("unit-circle", "did not draw cos(5π/4)");
+
+require("../courses/still-math/topicgen.js");
+const topics = require("../courses/still-math/topicgen.js");
+const qsrc = readFileSync(new URL("../courses/still-math/data/questions.js", import.meta.url), "utf8");
+const bank = JSON.parse(qsrc.replace(/^\s*window\.STILLMATH\s*=\s*/, "").replace(/;\s*$/, ""));
+if (topics.ids.length !== bank.questions.length) fail("topics", "generator count " + topics.ids.length + " != " + bank.questions.length);
+bank.questions.forEach(function (q) {
+  if (!topics.get(q.id)) { fail(q.id, "no generator"); return; }
+  for (var i = 0; i < N; i++) {
+    var problem;
+    try { problem = topics.get(q.id)(); }
+    catch (err) { fail(q.id, "threw on try " + i + ": " + err.message); break; }
+    var blob = [problem.prompt, problem.show, problem.sol, problem.submit, problem.alt].join(" ");
+    if (/\bNaN\b|\bundefined\b|\bInfinity\b/.test(blob)) {
+      fail(q.id, "bad text on try " + i);
+      break;
+    }
+    if (!problem.check(problem.submit)) { fail(q.id, "canonical rejected: " + problem.submit); break; }
+    if (!problem.check(problem.alt)) { fail(q.id, "equivalent rejected: " + problem.alt + " vs " + problem.submit); break; }
+    if (problem.check(problem.wrong)) { fail(q.id, "wrong value accepted"); break; }
+  }
+});
+console.log("Checked " + bank.questions.length + " topic generators, " + N + " problems each.");
 
 if (!subjects.Algebra || !subjects.Trigonometry) fail("subjects", "need Algebra and Trigonometry");
 
