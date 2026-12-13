@@ -46,9 +46,9 @@ function stillMathCount() {
 function checkCatalog() {
   const catalog = loadCatalog();
   const items = catalog.courses.concat(catalog.practice);
-  if (items.length !== 6) fail("catalog", "expected 6 items, found " + items.length);
+  if (items.length !== 7) fail("catalog", "expected 7 items, found " + items.length);
   const ids = items.map(function (item) { return item.id; });
-  ["still-math", "econ-345-366", "diffyqs", "python-ai-finance", "drills", "chess"].forEach(function (id) {
+  ["still-math", "econ-345-366", "diffyqs", "python-ai-finance", "math-practice", "drills", "chess"].forEach(function (id) {
     if (ids.indexOf(id) < 0) fail("catalog", "missing " + id);
   });
   items.forEach(function (item) {
@@ -87,6 +87,8 @@ function checkCatalog() {
   if (!diffy || diffy.href !== "https://josephkawabata.github.io/exercises/#/diffyqs") fail("diffyqs", "wrong href");
   if (!drills || drills.href !== "https://josephkawabata.github.io/dummy/") fail("drills", "wrong href");
   if (!chess || chess.href !== "https://josephkawabata.github.io/chess_positions/") fail("chess", "wrong href");
+  const original = items.filter(function (item) { return item.id === "math-practice"; })[0];
+  if (!original || original.href !== "math-practice/" || original.title !== "Math Practice") fail("math-practice", "wrong card");
   console.log("Catalog: " + items.length + " items, Still Math " + math.questions + " questions in " + math.groups + " groups.");
 }
 

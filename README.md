@@ -10,6 +10,7 @@ data/courses.js             the catalog: courses and practice cards
 assets/                     shared styles, theme, fonts, favicon
 courses/still-math/         Still Math practice
 courses/python-ai-finance/  Python for AI & Finance, including SQL
+math-practice/              the original Math Practice site, unchanged
 tools/                      question generators and the course checker
 ```
 
@@ -23,7 +24,7 @@ Then open `http://localhost:8000/`. Python 3.11 or newer serves `.wasm` as `appl
 
 ## Catalog
 
-The home page lists six things:
+The home page lists seven things:
 
 | | Where |
 | --- | --- |
@@ -31,10 +32,11 @@ The home page lists six things:
 | 345 and 366 prep | [exercises/#/econ345](https://josephkawabata.github.io/exercises/#/econ345) |
 | Diffy Qs | [exercises/#/diffyqs](https://josephkawabata.github.io/exercises/#/diffyqs) |
 | Python for AI & Finance | `courses/python-ai-finance/` |
+| Math Practice | `math-practice/` (the original site, unchanged) |
 | Arithmetic and algebra drills | [dummy](https://josephkawabata.github.io/dummy/) |
 | Chess Memory Game | [chess positions](https://josephkawabata.github.io/chess_positions/) |
 
-In-repo courses share `assets/site.css` and a header that links back to AI University. The theme follows the system light or dark setting, and the header button stores a choice in `localStorage` under `aiu.theme`.
+Still Math and Python for AI & Finance share `assets/site.css` and a header that links back to AI University. Math Practice is a copy of the site as it was before that home page, with its own header and styles. The theme follows the system light or dark setting, and the header button stores a choice in `localStorage` under `aiu.theme`.
 
 ## Add a course
 
