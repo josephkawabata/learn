@@ -114,7 +114,6 @@ h1,h2{font-family:var(--serif),Georgia,serif;font-weight:600;letter-spacing:-.02
 .ucircle .ring{fill:var(--blue-soft);stroke:var(--ink);stroke-width:2}
 .ucircle .axis{stroke:var(--muted);stroke-width:1.4}
 .ucircle .axis-head{fill:var(--muted)}
-.ucircle .tick{stroke:var(--muted);stroke-width:1.5}
 .ucircle .label{fill:var(--ink);font-size:15px;font-weight:650;font-family:var(--sans),system-ui,sans-serif}
 .ucircle .arc{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .ucircle .arc-head{fill:var(--blue)}

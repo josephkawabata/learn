@@ -104,37 +104,20 @@
       token = String(key).replace(/^[cs]/, "");
       rad = toRadians(token);
     }
-    return {
-      rad: rad,
-      degrees: /\\circ|°/.test(String(token || ""))
-    };
+    return { rad: rad, token: token };
   }
 
-  var MARKS = [
-    { rad: 0, radLabel: "0", degLabel: "0°" },
-    { rad: Math.PI / 6, radLabel: "π/6", degLabel: "30°" },
-    { rad: Math.PI / 4, radLabel: "π/4", degLabel: "45°" },
-    { rad: Math.PI / 3, radLabel: "π/3", degLabel: "60°" },
-    { rad: Math.PI / 2, radLabel: "π/2", degLabel: "90°" },
-    { rad: 2 * Math.PI / 3, radLabel: "2π/3", degLabel: "120°" },
-    { rad: 3 * Math.PI / 4, radLabel: "3π/4", degLabel: "135°" },
-    { rad: 5 * Math.PI / 6, radLabel: "5π/6", degLabel: "150°" },
-    { rad: Math.PI, radLabel: "π", degLabel: "180°" },
-    { rad: 7 * Math.PI / 6, radLabel: "7π/6", degLabel: "210°" },
-    { rad: 5 * Math.PI / 4, radLabel: "5π/4", degLabel: "225°" },
-    { rad: 4 * Math.PI / 3, radLabel: "4π/3", degLabel: "240°" },
-    { rad: 3 * Math.PI / 2, radLabel: "3π/2", degLabel: "270°" },
-    { rad: 5 * Math.PI / 3, radLabel: "5π/3", degLabel: "300°" },
-    { rad: 7 * Math.PI / 4, radLabel: "7π/4", degLabel: "315°" },
-    { rad: 11 * Math.PI / 6, radLabel: "11π/6", degLabel: "330°" }
-  ];
-
-  function labelRadius(rad) {
-    var a = ((rad % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-    var k = Math.round(a / (Math.PI / 12));
-    if (k % 6 === 0) return 138;
-    if (k % 3 === 0) return 156;
-    return 176;
+  function formatAngleLabel(token) {
+    if (token == null) return "";
+    var s = String(token).trim();
+    var guard = 0;
+    while (/\\d?frac\{/.test(s) && guard++ < 6) {
+      s = s.replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/, "$1/$2");
+    }
+    s = s.replace(/\\left|\\right|\\,|\\!|[{}]|\s+/g, "");
+    s = s.replace(/\^\\circ|\\circ/g, "°");
+    s = s.replace(/\\pi/g, "π").replace(/[()]/g, "");
+    return s;
   }
   function sx(mx) { return mx; }
   function sy(my) { return -my; }
@@ -174,12 +157,6 @@
     line(0, axis, 0, -(axis - 8), "axis");
     arrow(axis, 0, 0);
     arrow(0, -axis, -Math.PI / 2);
-
-    MARKS.forEach(function (mark) {
-      var inner = R - 8;
-      var outer = R + 9;
-      line(sx(inner * Math.cos(mark.rad)), sy(inner * Math.sin(mark.rad)), sx(outer * Math.cos(mark.rad)), sy(outer * Math.sin(mark.rad)), "tick");
-    });
 
     if (rad != null) {
       var sign = rad < 0 ? -1 : 1;
@@ -224,31 +201,31 @@
       }
       line(0, 0, px, py, "ray");
       svg.appendChild(svgEl("circle", { class: "point", cx: px.toFixed(2), cy: py.toFixed(2), r: "5.5" }));
+      var label = formatAngleLabel(info.token);
+      if (label) {
+        var c = Math.cos(rad);
+        var s = Math.sin(rad);
+        var lr = R + 34;
+        var anchor = "middle";
+        var dx = 0;
+        var dy = -16;
+        if (c > 0.45) { anchor = "start"; dx = 8; }
+        else if (c < -0.45) { anchor = "end"; dx = -8; }
+        if (s > 0.45) dy = -10;
+        else if (s < -0.45) dy = 12;
+        var text = svgEl("text", {
+          class: "label",
+          x: (sx(lr * c) + dx).toFixed(2),
+          y: (sy(lr * s) + dy).toFixed(2),
+          "text-anchor": anchor,
+          "dominant-baseline": "middle"
+        });
+        text.textContent = label;
+        svg.appendChild(text);
+      }
     }
 
     svg.appendChild(svgEl("circle", { class: "origin", cx: "0", cy: "0", r: "2.6" }));
-
-    MARKS.forEach(function (mark) {
-      var lr = labelRadius(mark.rad);
-      var c = Math.cos(mark.rad);
-      var s = Math.sin(mark.rad);
-      var anchor = "middle";
-      if (c > 0.4) anchor = "start";
-      else if (c < -0.4) anchor = "end";
-      var dy = 0;
-      if (Math.abs(s) < 0.15) dy = -11;
-      else if (s < -0.95) dy = 12;
-      else if (s > 0.95) dy = -6;
-      var text = svgEl("text", {
-        class: "label",
-        x: sx(lr * c).toFixed(2),
-        y: (sy(lr * s) + dy).toFixed(2),
-        "text-anchor": anchor,
-        "dominant-baseline": "middle"
-      });
-      text.textContent = info.degrees ? mark.degLabel : mark.radLabel;
-      svg.appendChild(text);
-    });
     return svg;
   }
   window.unitCircleFigure = unitCircleFigure;
@@ -290,26 +267,31 @@
     var box = el("section", { class: "qbox pscreen" });
     box.appendChild(el("div", { class: "qmeta" }, type.subject));
     box.appendChild(el("h2", null, type.title));
-    box.appendChild(el("p", { class: "fmt" }, type.help));
+    var help = el("p", { class: "fmt" }, type.help);
     var prompt = el("div", { class: "prompt genprompt" });
-    box.appendChild(prompt);
 
     var toggle = null;
     var fig = null;
     if (type.id === "unit-circle") {
       var on = circleShown();
-      toggle = el("button", { type: "button", class: "uc-toggle", "aria-pressed": on ? "true" : "false" }, "Show unit circle");
+      toggle = el("button", { type: "button", class: "uc-toggle" }, "Show unit circle");
       fig = el("div", { class: "uc-fig" });
-      if (!on) fig.hidden = true;
       box.appendChild(toggle);
       box.appendChild(fig);
+      function paintToggle(shown) {
+        toggle.setAttribute("aria-pressed", shown ? "true" : "false");
+        toggle.textContent = shown ? "Hide unit circle" : "Show unit circle";
+        fig.hidden = !shown;
+      }
+      paintToggle(on);
       toggle.addEventListener("click", function () {
         var next = toggle.getAttribute("aria-pressed") !== "true";
-        toggle.setAttribute("aria-pressed", next ? "true" : "false");
-        fig.hidden = !next;
+        paintToggle(next);
         setCircleShown(next);
       });
     }
+    box.appendChild(help);
+    box.appendChild(prompt);
 
     var form = el("form", { class: "answer genrow", autocomplete: "off" });
     var input = el("input", {
