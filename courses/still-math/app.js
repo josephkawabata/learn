@@ -373,6 +373,11 @@
         addSquares(sec, list);
       }
       app.appendChild(sec);
+      if ((filter === "all" || filter === "hs") && HS[g.id] && window.renderMathPractice) {
+        var laterHs = false;
+        for (var hi = gi + 1; hi < visible.length; hi++) if (HS[visible[hi].id]) laterHs = true;
+        if (!laterHs) window.renderMathPractice(app);
+      }
     });
     typeset(app);
     updateFooter();
