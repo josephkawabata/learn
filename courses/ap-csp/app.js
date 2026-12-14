@@ -475,8 +475,13 @@
       return '<button type="button" class="' + cls + '" data-jump="' + i + '">' + (i + 1) + "</button>";
     }).join("");
     var passage = q.passageText ? '<div class="passage"><h3>' + esc(q.passageTitle) + "</h3><p>" + esc(q.passageText) + "</p></div>" : "";
+    var flowNote = "";
+    var flow = load().finalFlow;
+    if (flow && flow.active && flow.phase === "mc") {
+      flowNote = '<p class="fmt">Section I of a full final. Section II, the written responses, starts when you submit.</p>';
+    }
     app.innerHTML =
-      '<div class="qbox"><div class="mocktop"><h1>Question ' + (run.index + 1) + ' of 70</h1><p class="timer" id="clock" role="timer">120:00</p></div>' +
+      '<div class="qbox">' + flowNote + '<div class="mocktop"><h1>Question ' + (run.index + 1) + ' of 70</h1><p class="timer" id="clock" role="timer">120:00</p></div>' +
       '<div class="qdots">' + dots + "</div>" + passage +
       '<p class="qmeta"><span class="chip">' + esc(q.idea) + "</span>" + (q.multi ? " Select two." : "") + "</p>" +
       '<div class="stem">' + esc(q.stem) + "</div><div class=\"choices\">" + choices + "</div>" +
@@ -538,37 +543,66 @@
     var pct = correct / 70;
     var band = pct >= 0.85 ? 5 : pct >= 0.70 ? 4 : pct >= 0.50 ? 3 : pct >= 0.35 ? 2 : 1;
     data.mockLast = { correct: correct, band: band, by: by, at: Date.now() };
+    var flowOn = data.finalFlow && data.finalFlow.active;
+    if (flowOn) {
+      data.finalFlow.phase = "wr";
+      data.finalFlow.mcCorrect = correct;
+      data.finalFlow.by = by;
+    }
     delete data.mockRun;
     save(data);
-    report(data.mockLast);
+    report(data.mockLast, flowOn);
   }
-  function report(last) {
+  function report(last, continueFinal) {
     var rows = course.ideas.map(function (idea) {
       var row = last.by[idea.id];
       var pct = row.total ? Math.round(100 * row.correct / row.total) : 0;
       return '<div class="barline"><strong>' + esc(idea.id) + '</strong><span><i style="width:' + pct + '%"></i></span><em>' + row.correct + "/" + row.total + "</em></div>";
     }).join("");
+    var next = continueFinal
+      ? '<a class="navbtn" href="#/final/exam">Continue to Section II</a>'
+      : '<a class="navbtn" href="#/mock">Back</a>';
     app.innerHTML =
       '<div class="qbox"><h1>Score report</h1><p>' + last.correct + " of 70 correct.</p>" +
       '<p>Estimated AP band: <strong>' + last.band + "</strong>. This is an estimate from the multiple-choice section only. The official score also includes the Create written responses, which are 30% of the exam, and College Board sets the cut points.</p>" +
       '<div class="report">' + rows + "</div>" +
-      '<div class="btns"><a class="navbtn" href="#/mock">Back</a></div></div>';
+      '<div class="btns">' + next + "</div></div>";
   }
 
-  function finalPage() {
-    var data = load();
-    var log = data.official || {};
-    var links = course.examLinks;
-    app.innerHTML =
-      '<div class="qbox"><h1>Official exam</h1>' +
-      "<p>Take this cold: no notes, no course pages, and a clock. Section I is 70 multiple-choice questions in 120 minutes. Then do the written-response section on the Create performance task under its own time. Score it with College Board's materials, not with this site's estimate.</p>" +
-      '<ul><li><a href="' + links.released + '">Released exam questions</a></li>' +
-      '<li><a href="' + links.info + '">Exam information</a></li>' +
-      '<li><a href="' + links.ced + '">Course and Exam Description</a></li></ul>' +
-      "<h2>Log your official score</h2><p>After you score a released practice or the real exam, record the 1–5 here. It stays on this device.</p>" +
+  function currentSetId(data) {
+    var known = course.finalSets.some(function (set) { return set.id === data.finalSet; });
+    return known ? data.finalSet : course.finalSets[0].id;
+  }
+  function setById(id) {
+    return course.finalSets.filter(function (set) { return set.id === id; })[0];
+  }
+  function ensureSheet(data, id) {
+    data.finals = data.finals || {};
+    if (!data.finals[id]) data.finals[id] = course.blankFinal(id);
+    return data.finals[id];
+  }
+  function pdfPane(url, title) {
+    return '<div class="exampdf"><iframe title="' + esc(title) + '" src="' + esc(url) + '"></iframe>' +
+      '<div class="btns"><button type="button" class="secondary" id="openside">Open official PDF</button></div>' +
+      '<p class="fmt">Loaded from College Board. If the frame is empty, the button opens the same PDF in a side window and this answer sheet stays here.</p></div>';
+  }
+  function openOfficial(url) {
+    var popup = window.open(url, "apcsp-official", "popup,width=820,height=900,left=40,top=40");
+    var note = document.getElementById("sidenote");
+    if (!popup) {
+      if (note) note.textContent = "The browser blocked the window. Allow pop-ups, or open the PDF from the set list.";
+      return;
+    }
+    if (note) note.textContent = "The official PDF is open in a side window.";
+  }
+  function scoreLogBox(log) {
+    return "<h2>Score log</h2><p>After a released set or the real May exam, record the 1–5 here. It stays on this device and is not sent to College Board.</p>" +
       '<label>Score <select id="oscore"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>' +
       '<label>Notes<textarea id="onotes" class="notes">' + esc(log.notes || "") + "</textarea></label>" +
-      '<div class="btns"><button type="button" class="primary" id="savescore">Save score</button></div><p id="scoremsg" class="fmt"></p></div>';
+      '<div class="btns"><button type="button" class="primary" id="savescore">Save score</button></div><p id="scoremsg" class="fmt"></p>';
+  }
+  function bindScoreLog() {
+    var log = load().official || {};
     if (log.score) document.getElementById("oscore").value = String(log.score);
     document.getElementById("savescore").onclick = function () {
       var score = document.getElementById("oscore").value;
@@ -577,6 +611,214 @@
       next.official = { score: Number(score), notes: document.getElementById("onotes").value, at: Date.now() };
       save(next);
       document.getElementById("scoremsg").textContent = "Saved a " + score + ".";
+    };
+  }
+  function finalPage() {
+    var data = load();
+    var id = currentSetId(data);
+    var links = course.examLinks;
+    var dist = course.scoreDistribution;
+    var picks = course.finalSets.map(function (set) {
+      return '<button type="button" class="secondary" data-set="' + set.id + '" aria-pressed="' + (set.id === id) + '">' + esc(set.label) + "</button>";
+    }).join("");
+    var chosen = setById(id);
+    var sheet = (data.finals || {})[id];
+    var extra = "";
+    if (chosen.cr) extra += '<li><a href="' + chosen.cr + '">Chief Reader report</a></li>';
+    if (chosen.dist) extra += '<li><a href="' + chosen.dist + '">Score distribution</a></li>';
+    else extra += '<li><a href="' + dist.url + '">' + dist.year + " score distribution</a></li>";
+    var resume = sheet && sheet.started && !sheet.submitted ? '<a class="navbtn" href="#/final/exam">Continue this set</a>' : "";
+    var graded = sheet && sheet.submitted ? '<a class="navbtn" href="#/final/grade">Score this set</a>' : "";
+    var useLast = data.mockLast ? '<button type="button" class="secondary" id="uselast">Full final using your last mock (' + data.mockLast.correct + "/70)</button>" : "";
+    app.innerHTML =
+      '<div class="qbox"><h1>Final exam</h1>' +
+      "<p>The real AP Computer Science Principles exam is given each May by College Board. A score kept here is practice, not an official score.</p>" +
+      "<h2>Section I</h2><p>College Board does not release the 70 multiple-choice questions. The timed mock is the stand-in: 70 original questions in 120 minutes, with the same big-idea weights as Section I.</p>" +
+      '<p><a class="navbtn" href="#/mock">Open the Section I mock</a></p>' +
+      "<h2>Section II</h2><p>College Board releases the written-response questions and the scoring guidelines. This page loads those PDFs from collegeboard.org. The prompts are not copied here. Section II is 2 questions, 4 responses, and 60 minutes. Paste your own program into the project-reference box so you can use it while you write.</p>" +
+      '<div class="setpick" id="setpick">' + picks + "</div>" +
+      '<div class="btns"><button type="button" class="primary" id="startexam">Start ' + esc(chosen.label) + '</button>' +
+      '<button type="button" class="secondary" id="fullfinal">Full final: mock, then this set</button>' + useLast + resume + graded + "</div>" +
+      "<ul><li><a href=\"" + chosen.frq + "\">Official questions</a></li><li><a href=\"" + chosen.sg + "\">Scoring guidelines</a></li>" + extra +
+      '<li><a href="' + links.info + '">Exam information</a></li><li><a href="' + links.released + '">Past exam questions index</a></li></ul>' +
+      scoreLogBox(data.official || {}) + "</div>";
+    document.getElementById("setpick").onclick = function (event) {
+      var btn = event.target.closest("[data-set]");
+      if (!btn) return;
+      var next = load();
+      next.finalSet = btn.getAttribute("data-set");
+      save(next);
+      finalPage();
+    };
+    document.getElementById("startexam").onclick = function () {
+      var next = load();
+      next.finalSet = id;
+      ensureSheet(next, id);
+      save(next);
+      location.hash = "#/final/exam";
+    };
+    document.getElementById("fullfinal").onclick = function () {
+      if (load().mockRun && !confirm("Replace the mock in progress and start Section I?")) return;
+      var next = load();
+      next.finalSet = id;
+      next.finalFlow = { active: true, setId: id, phase: "mc" };
+      next.mockRun = { started: Date.now(), index: 0, answers: {}, questions: buildMock() };
+      ensureSheet(next, id);
+      save(next);
+      location.hash = "#/mock";
+    };
+    var lastBtn = document.getElementById("uselast");
+    if (lastBtn) lastBtn.onclick = function () {
+      var next = load();
+      next.finalSet = id;
+      next.finalFlow = { active: true, setId: id, phase: "wr", mcCorrect: next.mockLast.correct, by: next.mockLast.by };
+      ensureSheet(next, id);
+      save(next);
+      location.hash = "#/final/exam";
+    };
+    bindScoreLog();
+  }
+  function finalExam() {
+    clearInterval(timerId);
+    var data = load();
+    var id = currentSetId(data);
+    var chosen = setById(id);
+    var sheet = ensureSheet(data, id);
+    if (!sheet.submitted && !sheet.started) {
+      sheet.started = Date.now();
+      save(data);
+    }
+    var locked = !!sheet.submitted;
+    var fields = course.finalParts.map(function (part) {
+      return "<label>" + esc(part.label) + '<textarea class="notes" data-part="' + part.id + '"' + (locked ? " readonly" : "") + ">" + esc(sheet.answers[part.id] || "") + "</textarea></label>";
+    }).join("");
+    var flow = data.finalFlow;
+    var banner = flow && flow.active && typeof flow.mcCorrect === "number"
+      ? '<p class="fmt">Section I result: ' + flow.mcCorrect + " of 70. This 60-minute clock is Section II only.</p>"
+      : "";
+    app.innerHTML =
+      '<div class="qbox"><div class="mocktop"><h1>' + esc(chosen.label) + '</h1><p class="timer" id="clock" role="timer">60:00</p></div>' + banner +
+      '<p><a class="back" href="#/final">All sets</a></p>' +
+      '<div class="examsplit">' + pdfPane(chosen.frq, "Official " + chosen.label + " questions") +
+      '<div class="answersheet"><p>Write in your own words. The boxes are labeled by question and part only.</p>' + fields +
+      '<label>Personalized project reference<textarea id="ppr" class="code"' + (locked ? " readonly" : "") + ">" + esc(sheet.code || "") + "</textarea></label>" +
+      '<p id="savenote" class="fmt">Answers save on this device as you type.</p><p id="sidenote" class="fmt"></p>' +
+      '<div class="btns">' + (locked ? '<a class="navbtn" href="#/final/grade">Go to scoring</a>' : '<button type="button" class="primary" id="submitexam">Submit</button>') +
+      "</div></div></div></div>";
+    document.getElementById("openside").onclick = function () { openOfficial(chosen.frq); };
+    if (!locked) {
+      document.querySelector(".answersheet").addEventListener("input", function (event) {
+        var el = event.target;
+        var next = load();
+        var current = ensureSheet(next, id);
+        if (el.id === "ppr") current.code = el.value;
+        else if (el.getAttribute("data-part")) next.finals[id] = course.writeAnswer(current, el.getAttribute("data-part"), el.value);
+        save(next);
+        var note = document.getElementById("savenote");
+        if (note) note.textContent = "Saved on this device.";
+      });
+      document.getElementById("submitexam").onclick = finishExam;
+      timerId = setInterval(tickExam, 250);
+      tickExam();
+    } else {
+      var clock = document.getElementById("clock");
+      if (clock) clock.textContent = "Submitted";
+    }
+  }
+  function tickExam() {
+    var data = load();
+    var clock = document.getElementById("clock");
+    var sheet = (data.finals || {})[currentSetId(data)];
+    if (!sheet || !clock || sheet.submitted) return;
+    var left = course.finalMinutes * 60 * 1000 - (Date.now() - sheet.started);
+    if (left <= 0) { clock.textContent = "0:00"; finishExam(); return; }
+    var mins = Math.floor(left / 60000);
+    var secs = Math.floor((left % 60000) / 1000);
+    clock.textContent = mins + ":" + (secs < 10 ? "0" : "") + secs;
+    clock.className = left < 5 * 60 * 1000 ? "timer late" : "timer";
+  }
+  function finishExam() {
+    clearInterval(timerId);
+    var data = load();
+    var id = currentSetId(data);
+    var sheet = ensureSheet(data, id);
+    if (!sheet.submitted) {
+      sheet.submitted = Date.now();
+      save(data);
+    }
+    if (location.hash !== "#/final/grade") location.hash = "#/final/grade";
+    else finalGrade();
+  }
+  function finalGrade() {
+    clearInterval(timerId);
+    var data = load();
+    var id = currentSetId(data);
+    var chosen = setById(id);
+    var sheet = ensureSheet(data, id);
+    var total = course.rubricTotal(sheet.earned);
+    var boxes = course.finalRubric.map(function (row) {
+      var on = sheet.earned && sheet.earned[row.id] ? " checked" : "";
+      return '<label class="opt"><input type="checkbox" data-row="' + row.id + '"' + on + "> <span>" + esc(row.label) + " · " + row.max + " point</span></label>";
+    }).join("");
+    var saved = course.finalParts.map(function (part) {
+      return "<h3>" + esc(part.label) + "</h3><pre class=\"code\">" + esc(sheet.answers[part.id] || "") + "</pre>";
+    }).join("") + "<h3>Personalized project reference</h3><pre class=\"code\">" + esc(sheet.code || "") + "</pre>";
+    var flow = data.finalFlow;
+    var combined = "";
+    if (flow && flow.active && typeof flow.mcCorrect === "number") {
+      var result = course.combinedScore(flow.mcCorrect, sheet.earned);
+      combined = '<p id="combined">Combined estimate: <strong>' + result.band + "</strong>. Composite " + result.composite + " (Section I " + result.mc + " of 70, scoring rows " + result.rubricEarned + " of " + result.rubricMax + ").</p><p class=\"fmt\">" + esc(result.basis) + '</p><p><a href="#/final/result">Combined result</a></p>';
+    }
+    app.innerHTML =
+      '<div class="qbox"><h1>Score ' + esc(chosen.label) + '</h1><p><a class="back" href="#/final">All sets</a></p>' +
+      "<p>Read the official scoring guidelines in the frame. Mark a row only when the response meets every requirement for that point. The point values are the guideline rows: two Create rows and four written-response rows, one point each.</p>" +
+      '<p id="rubrictotal">' + total.earned + " of " + total.max + " points</p>" + combined +
+      '<div class="examsplit">' + pdfPane(chosen.sg, "Official " + chosen.label + " scoring guidelines") +
+      '<div><div class="choices" id="rubric">' + boxes + "</div>" + saved +
+      scoreLogBox(data.official || {}) + "</div></div></div>";
+    document.getElementById("openside").onclick = function () { openOfficial(chosen.sg); };
+    document.getElementById("rubric").addEventListener("change", function (event) {
+      var input = event.target;
+      if (!input.getAttribute("data-row")) return;
+      var next = load();
+      next.finals[id] = course.markPoint(ensureSheet(next, id), input.getAttribute("data-row"), input.checked);
+      save(next);
+      var totalNow = course.rubricTotal(next.finals[id].earned);
+      document.getElementById("rubrictotal").textContent = totalNow.earned + " of " + totalNow.max + " points";
+      var flowNow = next.finalFlow;
+      var box = document.getElementById("combined");
+      if (box && flowNow && typeof flowNow.mcCorrect === "number") {
+        var result = course.combinedScore(flowNow.mcCorrect, next.finals[id].earned);
+        box.innerHTML = "Combined estimate: <strong>" + result.band + "</strong>. Composite " + result.composite + " (Section I " + result.mc + " of 70, scoring rows " + result.rubricEarned + " of " + result.rubricMax + ").";
+      }
+    });
+    bindScoreLog();
+  }
+  function finalResult() {
+    var data = load();
+    var flow = data.finalFlow;
+    if (!flow || typeof flow.mcCorrect !== "number") {
+      app.innerHTML = '<div class="qbox"><h1>Combined result</h1><p>Finish Section I and a written-response set first.</p><p><a class="back" href="#/final">Final exam</a></p></div>';
+      return;
+    }
+    var id = flow.setId || currentSetId(data);
+    var sheet = ensureSheet(data, id);
+    var result = course.combinedScore(flow.mcCorrect, sheet.earned);
+    var dist = course.scoreDistribution;
+    app.innerHTML =
+      '<div class="qbox"><h1>Combined result</h1><p><a class="back" href="#/final/grade">Back to scoring</a></p>' +
+      "<p>Section I: " + result.mc + " of 70. Scoring rows: " + result.rubricEarned + " of " + result.rubricMax + ". Composite: " + result.composite + ".</p>" +
+      "<p>Estimated AP band: <strong>" + result.band + "</strong>.</p>" +
+      "<p>" + esc(result.basis) + "</p>" +
+      '<p><a href="' + dist.url + '">May ' + dist.year + " score distribution</a></p>" +
+      "<p>The real exam is given each May by College Board. This band is a study estimate.</p>" +
+      '<div class="btns"><button type="button" class="primary" id="savelog">Save this estimate in the score log</button></div><p id="scoremsg" class="fmt"></p></div>';
+    document.getElementById("savelog").onclick = function () {
+      var next = load();
+      next.official = { score: result.band, notes: "Full-final estimate for " + id + ". Composite " + result.composite + ".", at: Date.now() };
+      if (next.finalFlow) next.finalFlow.phase = "done";
+      save(next);
+      document.getElementById("scoremsg").textContent = "Saved a " + result.band + " in the score log.";
     };
   }
 
@@ -591,7 +833,13 @@
     else if (route === "write") written();
     else if (route === "cards") cards();
     else if (route === "mock") mock();
-    else if (route === "final") finalPage();
+    else if (route === "final") {
+      var sub = parts[2] || "";
+      if (sub === "exam") finalExam();
+      else if (sub === "grade") finalGrade();
+      else if (sub === "result") finalResult();
+      else finalPage();
+    }
     else home();
     window.scrollTo(0, 0);
   }
