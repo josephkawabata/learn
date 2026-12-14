@@ -782,6 +782,90 @@
     gens.forEach(function (g) { if (g.id === id) g.numeric = true; });
   });
 
+  var pdfRoot = "https://apcentral.collegeboard.org/media/pdf/";
+  var finalParts = [
+    { id: "q1", label: "Question 1" },
+    { id: "q2a", label: "Question 2 part A" },
+    { id: "q2b", label: "Question 2 part B" },
+    { id: "q2c", label: "Question 2 part C" }
+  ];
+  var finalRubric = [
+    { id: "video", label: "Video", max: 1, group: "Create submission" },
+    { id: "requirements", label: "Program requirements", max: 1, group: "Create submission" },
+    { id: "q1", label: "Question 1", max: 1, group: "Written response" },
+    { id: "q2a", label: "Question 2 part A", max: 1, group: "Written response" },
+    { id: "q2b", label: "Question 2 part B", max: 1, group: "Written response" },
+    { id: "q2c", label: "Question 2 part C", max: 1, group: "Written response" }
+  ];
+  var finalSets = [
+    { id: "2026", label: "2026", frq: pdfRoot + "ap26-frq-computer-science-principles.pdf", sg: pdfRoot + "ap26-sg-computer-science-principles.pdf" },
+    { id: "2025-1", label: "2025 Set 1", frq: pdfRoot + "ap25-frq-computer-science-principles-set-1.pdf", sg: pdfRoot + "ap25-sg-computer-science-principles-set-1.pdf", cr: pdfRoot + "ap25-cr-report-computer-science-principles-set-1.pdf", dist: pdfRoot + "ap25-computer-science-principles-score-distributions.pdf" },
+    { id: "2025-2", label: "2025 Set 2", frq: pdfRoot + "ap25-frq-computer-science-principles-set-2.pdf", sg: pdfRoot + "ap25-sg-computer-science-principles-set-2.pdf", cr: pdfRoot + "ap25-cr-report-computer-science-principles-set-2.pdf", dist: pdfRoot + "ap25-computer-science-principles-score-distributions.pdf" },
+    { id: "2024-1", label: "2024 Set 1", frq: pdfRoot + "ap24-frq-csp-set-1.pdf", sg: pdfRoot + "ap24-sg-computer-science-principles-set-1.pdf", cr: pdfRoot + "ap24-cr-report-computer-science-principles-set-1.pdf", dist: pdfRoot + "ap24-computer-science-principles-score-distributions.pdf" },
+    { id: "2024-2", label: "2024 Set 2", frq: pdfRoot + "ap24-frq-csp-set-2.pdf", sg: pdfRoot + "ap24-sg-computer-science-principles-set-2.pdf", cr: pdfRoot + "ap24-cr-report-computer-science-principles-set-2.pdf", dist: pdfRoot + "ap24-computer-science-principles-score-distributions.pdf" }
+  ];
+  var scoreDistribution = {
+    year: 2025,
+    n: 175935,
+    mean: 2.86,
+    shares: { 5: 10.7, 4: 19.9, 3: 31.1, 2: 21.4, 1: 16.9 },
+    url: pdfRoot + "ap25-computer-science-principles-score-distributions.pdf"
+  };
+
+  function blankFinal(setId) {
+    var answers = {};
+    finalParts.forEach(function (part) { answers[part.id] = ""; });
+    return { setId: setId, answers: answers, code: "", earned: {}, started: null, submitted: null };
+  }
+  function copySheet(sheet) {
+    return JSON.parse(JSON.stringify(sheet));
+  }
+  function writeAnswer(sheet, partId, text) {
+    if (!sheet || !sheet.answers || !Object.prototype.hasOwnProperty.call(sheet.answers, partId)) {
+      throw new Error("Unknown written-response part");
+    }
+    var next = copySheet(sheet);
+    next.answers[partId] = String(text);
+    return next;
+  }
+  function markPoint(sheet, rowId, on) {
+    var row = finalRubric.filter(function (item) { return item.id === rowId; })[0];
+    if (!row) throw new Error("Unknown scoring row");
+    var next = copySheet(sheet);
+    next.earned[rowId] = !!on;
+    return next;
+  }
+  function rubricTotal(earned) {
+    var points = 0;
+    var max = 0;
+    finalRubric.forEach(function (row) {
+      max += row.max;
+      if (earned && earned[row.id]) points += row.max;
+    });
+    return { earned: points, max: max };
+  }
+  function bandFor(composite) {
+    if (composite >= 75) return 5;
+    if (composite >= 60) return 4;
+    if (composite >= 45) return 3;
+    if (composite >= 30) return 2;
+    return 1;
+  }
+  function combinedScore(mcCorrect, earned) {
+    if (!Number.isInteger(mcCorrect) || mcCorrect < 0 || mcCorrect > 70) throw new Error("Section I score out of range");
+    var rubric = rubricTotal(earned);
+    var composite = mcCorrect + rubric.earned * 5;
+    var shares = scoreDistribution.shares;
+    return {
+      mc: mcCorrect,
+      rubricEarned: rubric.earned,
+      rubricMax: rubric.max,
+      composite: composite,
+      band: bandFor(composite),
+      basis: "Estimate, not an official score. Section I contributes the number correct out of 70. Each of the 6 scoring-guideline points contributes 5, so the Create portion is 30 and the composite runs from 0 to 100. The study bands start at 75, 60, 45, and 30. College Board does not publish those cut scores. In May " + scoreDistribution.year + ", " + shares[5] + "% of " + scoreDistribution.n.toLocaleString("en-US") + " students scored 5, " + shares[4] + "% scored 4, " + shares[3] + "% scored 3, " + shares[2] + "% scored 2, and " + shares[1] + "% scored 1."
+    };
+  }
+
   return {
     ideas: ideas,
     topics: topics,
@@ -790,6 +874,16 @@
     exercises: exercises,
     written: written,
     passage: passage,
+    finalMinutes: 60,
+    finalParts: finalParts,
+    finalRubric: finalRubric,
+    finalSets: finalSets,
+    scoreDistribution: scoreDistribution,
+    blankFinal: blankFinal,
+    writeAnswer: writeAnswer,
+    markPoint: markPoint,
+    rubricTotal: rubricTotal,
+    combinedScore: combinedScore,
     examLinks: {
       info: "https://apcentral.collegeboard.org/courses/ap-computer-science-principles/exam",
       released: "https://apcentral.collegeboard.org/courses/ap-computer-science-principles/exam/past-exam-questions",

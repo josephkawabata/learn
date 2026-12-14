@@ -127,6 +127,60 @@ Object.keys(mockPlan).forEach(function (idea) {
   if (singles.length < 1) fail("mock", idea + " has no single-select generator");
 });
 
+const sets = course.finalSets;
+if (!sets || sets.length !== 5) fail("final", "expected 5 released sets");
+["2026", "2025-1", "2025-2", "2024-1", "2024-2"].forEach(function (id) {
+  if (!sets.some(function (set) { return set.id === id; })) fail("final", "missing set " + id);
+});
+sets.forEach(function (set) {
+  ["frq", "sg"].forEach(function (key) {
+    if (!/^https:\/\/apcentral\.collegeboard\.org\/media\/pdf\/.+\.pdf$/.test(set[key])) fail(set.id, "bad " + key);
+  });
+  if (set.id !== "2026" && !set.cr) fail(set.id, "missing chief reader link");
+});
+if (course.finalMinutes !== 60) fail("final", "Section II is 60 minutes");
+if (course.finalParts.length !== 4) fail("final", "expected 4 written-response parts");
+const partIds = course.finalParts.map(function (part) { return part.id; }).join(",");
+if (partIds !== "q1,q2a,q2b,q2c") fail("final", "part ids " + partIds);
+const rubricMax = course.finalRubric.reduce(function (sum, row) { return sum + row.max; }, 0);
+if (course.finalRubric.length !== 6 || rubricMax !== 6) fail("final", "scoring rows should be 6 points");
+course.finalRubric.forEach(function (row) {
+  if (row.max !== 1) fail("final", row.id + " should be 1 point");
+});
+let sheet = course.blankFinal("2026");
+if (sheet.answers.q1 !== "" || sheet.code !== "" || sheet.submitted) fail("sheet", "blank sheet");
+sheet = course.writeAnswer(sheet, "q2a", "my own words");
+if (sheet.answers.q2a !== "my own words" || sheet.answers.q1 !== "") fail("sheet", "write should keep the other parts");
+sheet.code = "PROCEDURE demo()";
+sheet = course.writeAnswer(sheet, "q1", "purpose");
+if (sheet.code !== "PROCEDURE demo()") fail("sheet", "writing an answer dropped the program");
+try { course.writeAnswer(sheet, "prompt-text", "no"); fail("sheet", "unknown part should throw"); } catch (err) { if (!/Unknown/.test(err.message)) fail("sheet", err.message); }
+sheet = course.markPoint(sheet, "q1", true);
+sheet = course.markPoint(sheet, "q2a", true);
+sheet = course.markPoint(sheet, "video", false);
+if (course.rubricTotal(sheet.earned).earned !== 2) fail("rubric", "expected 2 points");
+["q2b", "q2c", "requirements"].forEach(function (row) { sheet = course.markPoint(sheet, row, true); });
+if (course.rubricTotal(sheet.earned).earned !== 5 || course.rubricTotal(sheet.earned).max !== 6) fail("rubric", "expected 5 of 6");
+try { course.markPoint(sheet, "copied-prompt", true); fail("rubric", "unknown row should throw"); } catch (err) { if (!/Unknown/.test(err.message)) fail("rubric", err.message); }
+const perfect = course.combinedScore(70, { video: true, requirements: true, q1: true, q2a: true, q2b: true, q2c: true });
+if (perfect.composite !== 100 || perfect.band !== 5) fail("score", JSON.stringify(perfect));
+const mid = course.combinedScore(50, { q1: true, q2a: true });
+if (mid.composite !== 60 || mid.band !== 4) fail("score", "50 + 2 points should be band 4, got " + mid.composite);
+const edge = course.combinedScore(45, {});
+if (edge.band !== 3) fail("score", "45 should be band 3");
+if (course.combinedScore(44, {}).band !== 2) fail("score", "44 should be band 2");
+if (course.combinedScore(30, {}).band !== 2) fail("score", "30 should be band 2");
+if (course.combinedScore(29, {}).band !== 1) fail("score", "29 should be band 1");
+if (course.combinedScore(0, {}).composite !== 0) fail("score", "zero composite");
+try { course.combinedScore(71, {}); fail("score", "71 should throw"); } catch (err) { if (!/out of range/.test(err.message)) fail("score", err.message); }
+try { course.combinedScore(1.5, {}); fail("score", "fractional mc should throw"); } catch (err) { if (!/out of range/.test(err.message)) fail("score", err.message); }
+if (!/Estimate/.test(perfect.basis) || !/10\.7/.test(perfect.basis) || !/175,935/.test(perfect.basis)) {
+  fail("score", "basis should name the estimate and the 2025 distribution");
+}
+if (course.scoreDistribution.url.indexOf("ap25-computer-science-principles-score-distributions.pdf") < 0) {
+  fail("score", "distribution link");
+}
+
 if (failures.length) {
   console.error(failures.length + " failure(s)");
   process.exit(1);
