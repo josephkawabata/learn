@@ -52,6 +52,16 @@ window.AIU_CATALOG = {
       href: "courses/python-ai-finance/",
       external: false,
       progress: { kind: "pyfinance", key: "aiu.python-ai-finance.v1", total: 25, unit: "exercises" }
+    },
+    {
+      id: "ap-csp",
+      title: "AP Computer Science Principles",
+      description: "Exam prep for AP CSP: every course topic, original multiple-choice, a pseudocode runner, and a timed mock. The goal is the real College Board exam.",
+      tags: ["Computer science", "AP"],
+      size: "35 topics · 82 generators",
+      href: "courses/ap-csp/",
+      external: false,
+      progress: { kind: "apcsp", key: "aiu.ap-csp.v1", total: 82, unit: "questions" }
     }
   ],
   practice: [

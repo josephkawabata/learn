@@ -11,6 +11,7 @@ assets/                     shared styles, theme, fonts, favicon
 courses/math-fundamentals/  Math Fundamentals: high school questions and endless practice
 courses/still-math/         Math practice (URL kept; /courses/math/ redirects here)
 courses/python-ai-finance/  Python for AI & Finance, including SQL
+courses/ap-csp/              AP Computer Science Principles exam prep
 math-practice/              the original Math Practice site, kept but not listed on the home page
 tools/                      question generators and the course checker
 ```
@@ -25,7 +26,7 @@ Then open `http://localhost:8000/`. Python 3.11 or newer serves `.wasm` as `appl
 
 ## Catalog
 
-The home page lists seven things:
+The home page lists eight things:
 
 | | Where |
 | --- | --- |
@@ -34,10 +35,11 @@ The home page lists seven things:
 | 345 and 366 prep | [exercises/#/econ345](https://josephkawabata.github.io/exercises/#/econ345) |
 | Diffy Qs | [exercises/#/diffyqs](https://josephkawabata.github.io/exercises/#/diffyqs) |
 | Python for AI & Finance | `courses/python-ai-finance/` |
+| AP Computer Science Principles | `courses/ap-csp/` |
 | Arithmetic and algebra drills | [dummy](https://josephkawabata.github.io/dummy/) |
 | Chess Memory Game | [chess positions](https://josephkawabata.github.io/chess_positions/) |
 
-Math Fundamentals, Math, and Python for AI & Finance share `assets/site.css` and a header that links back to AI University. Math Fundamentals uses the Math course scripts. The original Math Practice site remains at `math-practice/` for old bookmarks and is not on the home page. The theme follows the system light or dark setting, and the header button stores a choice in `localStorage` under `aiu.theme`.
+Math Fundamentals, Math, Python for AI & Finance, and AP Computer Science Principles share `assets/site.css` and a header that links back to AI University. The AP course keeps its own progress in `localStorage` under `aiu.ap-csp.v1`. Math Fundamentals uses the Math course scripts. The original Math Practice site remains at `math-practice/` for old bookmarks and is not on the home page. The theme follows the system light or dark setting, and the header button stores a choice in `localStorage` under `aiu.theme`.
 
 ## Add a course
 

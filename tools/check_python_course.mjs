@@ -48,9 +48,9 @@ function stillMathCount() {
 function checkCatalog() {
   const catalog = loadCatalog();
   const items = catalog.courses.concat(catalog.practice);
-  if (items.length !== 7) fail("catalog", "expected 7 items, found " + items.length);
+  if (items.length !== 8) fail("catalog", "expected 8 items, found " + items.length);
   const ids = items.map(function (item) { return item.id; });
-  ["math-fundamentals", "still-math", "econ-345-366", "diffyqs", "python-ai-finance", "drills", "chess"].forEach(function (id) {
+  ["math-fundamentals", "still-math", "econ-345-366", "diffyqs", "python-ai-finance", "ap-csp", "drills", "chess"].forEach(function (id) {
     if (ids.indexOf(id) < 0) fail("catalog", "missing " + id);
   });
   if (ids.indexOf("math-practice") >= 0) fail("math-practice", "the original site stays in the repo but is not a catalog card");
@@ -98,6 +98,15 @@ function checkCatalog() {
   }
   if (py && py.size.indexOf(String(exerciseCount)) < 0) fail("python-ai-finance", "size should mention " + exerciseCount);
   if (py && py.size.indexOf(String(LESSONS.length)) < 0) fail("python-ai-finance", "size should mention " + LESSONS.length + " lessons");
+  if (courseIds.indexOf("ap-csp") !== courseIds.indexOf("python-ai-finance") + 1) {
+    fail("catalog", "AP Computer Science Principles should be the card immediately after Python for AI & Finance");
+  }
+  const csp = catalog.courses.filter(function (item) { return item.id === "ap-csp"; })[0];
+  if (!csp || csp.href !== "courses/ap-csp/" || csp.title !== "AP Computer Science Principles") {
+    fail("ap-csp", "wrong card");
+  } else if (!csp.progress || csp.progress.kind !== "apcsp" || csp.progress.key !== "aiu.ap-csp.v1") {
+    fail("ap-csp", "progress should use aiu.ap-csp.v1");
+  }
   const econ = items.filter(function (item) { return item.id === "econ-345-366"; })[0];
   const diffy = items.filter(function (item) { return item.id === "diffyqs"; })[0];
   const drills = items.filter(function (item) { return item.id === "drills"; })[0];

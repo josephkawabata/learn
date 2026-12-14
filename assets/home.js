@@ -30,6 +30,18 @@
       });
       return { solved: solved, touched: touched, total: total, href: item.href };
     }
+    if (item.progress.kind === "apcsp") {
+      var tally = data && data.tally ? data.tally : {};
+      var solvedSets = 0;
+      var touchedSets = 0;
+      Object.keys(tally).forEach(function (id) {
+        var row = tally[id];
+        if (!row || !row.attempted) return;
+        touchedSets += 1;
+        if (row.correct > 0) solvedSets += 1;
+      });
+      return { solved: solvedSets, touched: touchedSets, total: total, href: item.href };
+    }
     if (item.progress.kind === "pyfinance") {
       var done = data && data.done ? data.done : {};
       var count = Object.keys(done).length;
