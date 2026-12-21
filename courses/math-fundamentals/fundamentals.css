@@ -1,0 +1,46 @@
+/* Math Fundamentals home only. University Math does not load this file. */
+body.fundamentals .intro{margin:0 0 1rem}
+body.fundamentals .intro h1{margin:.45rem 0 .2rem}
+body.fundamentals .group h2{margin:0 0 .7rem;display:block}
+body.fundamentals .unit-toggle{
+  display:flex;
+  align-items:center;
+  gap:.55rem;
+  width:100%;
+  margin:0;
+  padding:.2rem 0;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  font:inherit;
+  font-family:var(--serif),Georgia,serif;
+  font-size:1.35rem;
+  font-weight:600;
+  letter-spacing:-.02em;
+  text-align:left;
+  cursor:pointer;
+}
+body.fundamentals .unit-toggle:hover .unit-title,
+body.fundamentals .unit-toggle:focus-visible .unit-title{color:var(--blue)}
+body.fundamentals .unit-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+body.fundamentals .unit-chevron{
+  width:.55rem;
+  height:.55rem;
+  flex:none;
+  border-right:2px solid var(--muted);
+  border-bottom:2px solid var(--muted);
+  transform:rotate(45deg);
+  transition:transform .15s ease;
+  margin-top:-.15rem;
+}
+body.fundamentals .group.is-collapsed .unit-chevron{transform:rotate(-45deg);margin-top:0}
+body.fundamentals .unit-title{flex:1 1 auto}
+body.fundamentals .unit-count{
+  flex:none;
+  color:var(--muted);
+  font-family:var(--sans),system-ui,sans-serif;
+  font-size:.82rem;
+  font-weight:500;
+  letter-spacing:0;
+}
+body.fundamentals .unit-body[hidden]{display:none}
