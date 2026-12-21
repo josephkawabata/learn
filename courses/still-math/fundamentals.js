@@ -1,12 +1,11 @@
 /* Math Fundamentals only. University Math never loads this file.
-   Home page: 5 units of blank tiles. Every drill uses the endless-practice card. */
+   Overview shows one card per unit. Each unit has its own page of clustered tiles. */
 (function () {
   if (window.AIU_MATH_MODE !== "fundamentals") return;
 
   var KEY = "stillmath.progress.v1";
   var GKEY = "stillmath.generator.v1";
   var UKEY = "stillmath.unitcircle.v1";
-  var CKEY = "aiu.fundamentals.collapsed.v1";
   var PRACTICE_IDS = [
     "basic-algebra", "complete-square", "quad-one-easy", "quad-one-medium", "quad-two",
     "deg-easy", "deg-medium", "deg-hard", "unit-circle", "double-easy", "double-medium",
@@ -129,13 +128,9 @@
     data[id] = row;
     save(GKEY, data);
   }
-  function collapsedMap() { return load(CKEY, {}); }
-  function unitCollapsed(id) { return !!collapsedMap()[id]; }
-  function setUnitCollapsed(id, collapsed) {
-    var data = collapsedMap();
-    if (collapsed) data[id] = true;
-    else delete data[id];
-    save(CKEY, data);
+  function findUnit(id) {
+    for (var i = 0; i < UNITS.length; i++) if (UNITS[i].id === id) return UNITS[i];
+    return null;
   }
   function unitDrills(unit) {
     var list = [];
@@ -228,6 +223,31 @@
     return escapeHtml(reveal);
   }
 
+  function drillName(d) { return d.row.title + " · " + d.title; }
+  function squareLabel(d) {
+    var name = drillName(d);
+    var state = drillState(d);
+    if (state === "solved") return name + ". Solved.";
+    if (state === "tried" || state === "revealed") return name + ". Attempted.";
+    return name;
+  }
+  function addCluster(parent, drills) {
+    var grid = el("div", { class: "cluster", role: "list" });
+    drills.forEach(function (d) {
+      var state = drillState(d);
+      var tone = state === "solved" ? "s-solved" : (state === "new" ? "" : "s-tried");
+      var a = el("a", {
+        href: d.href,
+        role: "listitem",
+        class: ("sq " + tone).trim(),
+        "aria-label": squareLabel(d)
+      });
+      bindTip(a, "<p>" + escapeHtml(drillName(d)) + "</p>");
+      grid.appendChild(a);
+    });
+    parent.appendChild(grid);
+    return grid;
+  }
   function renderHome() {
     migratePracticeProgress();
     hideTip();
@@ -237,57 +257,40 @@
     var intro = el("section", { class: "intro" });
     intro.innerHTML = "<h1>Math Fundamentals</h1>";
     app.appendChild(intro);
-
+    var board = el("div", { class: "unit-board" });
     UNITS.forEach(function (unit) {
       var drills = unitDrills(unit);
-      var collapsed = unitCollapsed(unit.id);
-      var sec = el("section", { class: "group" + (collapsed ? " is-collapsed" : ""), id: unit.id });
-      var heading = el("h2");
-      var toggle = el("button", {
-        type: "button",
-        class: "unit-toggle",
-        "aria-expanded": collapsed ? "false" : "true",
-        "aria-controls": unit.id + "-body"
+      var card = el("article", { class: "unit-card" });
+      var link = el("a", { class: "unit-card-link", href: "#/u/" + unit.id });
+      link.appendChild(el("h2", null, unit.title));
+      link.appendChild(el("p", { class: "unit-card-count" }, solvedCount(drills) + " of " + drills.length + " solved"));
+      card.appendChild(link);
+      addCluster(card, drills);
+      card.addEventListener("click", function (ev) {
+        if (ev.target.closest("a")) return;
+        location.hash = "#/u/" + unit.id;
       });
-      toggle.appendChild(el("span", { class: "unit-chevron", "aria-hidden": "true" }));
-      toggle.appendChild(el("span", { class: "unit-title" }, unit.title));
-      toggle.appendChild(el("span", { class: "unit-count" }, solvedCount(drills) + " of " + drills.length + " solved"));
-      heading.appendChild(toggle);
-      sec.appendChild(heading);
-      var body = el("div", { class: "unit-body", id: unit.id + "-body" });
-      if (collapsed) body.hidden = true;
-      unit.rows.forEach(function (row) {
-        var solvedN = solvedCount(row.drills);
-        var block = el("div", { class: "catrow" });
-        var head = el("div", { class: "cath" });
-        head.appendChild(el("h3", null, row.title));
-        head.appendChild(el("span", { class: "catcount" }, solvedN + " of " + row.drills.length + " solved"));
-        block.appendChild(head);
-        var grid = el("div", { class: "grid", role: "list" });
-        row.drills.forEach(function (d) {
-          var state = drillState(d);
-          var a = el("a", {
-            href: d.href,
-            role: "listitem",
-            class: "sq" + (state === "new" ? "" : " s-" + state),
-            "aria-label": d.title + (state === "solved" ? ". Solved." : state === "tried" ? ". Tried." : state === "revealed" ? ". Answer shown." : "")
-          });
-          bindTip(a, "<p>" + escapeHtml(d.title) + "</p>");
-          grid.appendChild(a);
-        });
-        block.appendChild(grid);
-        body.appendChild(block);
-      });
-      sec.appendChild(body);
-      toggle.addEventListener("click", function () {
-        var next = toggle.getAttribute("aria-expanded") === "true";
-        setUnitCollapsed(unit.id, next);
-        toggle.setAttribute("aria-expanded", next ? "false" : "true");
-        sec.classList.toggle("is-collapsed", next);
-        body.hidden = next;
-      });
-      app.appendChild(sec);
+      board.appendChild(card);
     });
+    app.appendChild(board);
+    typeset(app);
+    updateFooter();
+  }
+  function renderUnit(id) {
+    var unit = findUnit(id);
+    if (!unit) { location.hash = "#/"; return; }
+    migratePracticeProgress();
+    hideTip();
+    var app = document.getElementById("app");
+    var drills = unitDrills(unit);
+    document.title = unit.title + " · Math Fundamentals";
+    app.innerHTML = "";
+    app.appendChild(el("a", { class: "back", href: "#/" }, "\u2190 Math Fundamentals"));
+    var page = el("section", { class: "unit-page" });
+    page.appendChild(el("h1", null, unit.title));
+    page.appendChild(el("p", { class: "unit-card-count" }, solvedCount(drills) + " of " + drills.length + " solved"));
+    addCluster(page, drills);
+    app.appendChild(page);
     typeset(app);
     updateFooter();
   }
@@ -323,7 +326,7 @@
     app.innerHTML = "";
     document.title = drill.title + " · Math Fundamentals";
 
-    var back = el("a", { class: "back", href: "#/" + drill.unit.id }, "\u2190 " + drill.unit.title);
+    var back = el("a", { class: "back", href: "#/u/" + drill.unit.id }, "\u2190 " + drill.unit.title);
     app.appendChild(back);
 
     var box = el("section", { class: "qbox pscreen" });
@@ -564,16 +567,16 @@
       location.hash = "#/";
       return;
     }
-    renderHome();
-    if (h === "#/practice" || h === "#/g0") return;
-    if ((m = /^#\/(algebra|functions|trigonometry|series|counting)$/.exec(h))) {
-      if (unitCollapsed(m[1])) {
-        setUnitCollapsed(m[1], false);
-        renderHome();
-      }
-      var t = document.getElementById(m[1]);
-      if (t) t.scrollIntoView();
+    if ((m = /^#\/u\/(algebra|functions|trigonometry|series|counting)$/.exec(h))) {
+      renderUnit(m[1]);
+      window.scrollTo(0, 0);
+      return;
     }
+    if ((m = /^#\/(algebra|functions|trigonometry|series|counting)$/.exec(h))) {
+      location.replace("#/u/" + m[1]);
+      return;
+    }
+    renderHome();
   }
 
   function reset() {
