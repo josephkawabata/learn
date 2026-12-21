@@ -10,10 +10,10 @@ window.AIU_CATALOG = {
       title: "Math Fundamentals",
       description: "High school algebra, trig and more, with endless practice",
       tags: ["Math", "Algebra", "Trigonometry"],
-      size: "83 drills",
+      size: "89 drills",
       href: "courses/math-fundamentals/",
       external: false,
-      progress: { kind: "stillmath", key: "stillmath.progress.v1", total: 83, unit: "drills", match: "^(g0-|basic-algebra$|complete-square$|quad-one-easy$|quad-one-medium$|quad-two$|deg-easy$|deg-medium$|deg-hard$|unit-circle$|double-easy$|double-medium$)" }
+      progress: { kind: "stillmath", key: "stillmath.progress.v1", total: 89, unit: "drills", match: "^(g0-|basic-algebra$|complete-square$|quad-one-easy$|quad-one-medium$|quad-two$|deg-easy$|deg-medium$|deg-hard$|unit-circle$|double-easy$|double-medium$|count-principle$|count-perm$|count-comb$|count-perm-vs-comb$|count-restrict$|count-multistep$)" }
     },
     {
       id: "still-math",

@@ -35,7 +35,7 @@
         try { genRaw = localStorage.getItem("stillmath.generator.v1"); } catch (e) { genRaw = null; }
         var gen = {};
         try { gen = genRaw ? JSON.parse(genRaw) : {}; } catch (e) { gen = {}; }
-        ["basic-algebra", "complete-square", "quad-one-easy", "quad-one-medium", "quad-two", "deg-easy", "deg-medium", "deg-hard", "unit-circle", "double-easy", "double-medium"].forEach(function (id) {
+        ["basic-algebra", "complete-square", "quad-one-easy", "quad-one-medium", "quad-two", "deg-easy", "deg-medium", "deg-hard", "unit-circle", "double-easy", "double-medium", "count-principle", "count-perm", "count-comb", "count-perm-vs-comb", "count-restrict", "count-multistep"].forEach(function (id) {
           var row = gen[id];
           if (!row || !row.attempted) return;
           if (seen[id]) return;
