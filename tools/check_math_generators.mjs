@@ -230,6 +230,10 @@ counting.types.forEach(function (type) {
 ["count-principle", "count-perm", "count-comb", "count-perm-vs-comb", "count-restrict", "count-multistep"].forEach(function (id) {
   if (!counting.types.some(function (t) { return t.id === id; })) fail("missing", id);
 });
+const fundamentalsSrc = readFileSync(new URL("../courses/still-math/fundamentals.js", import.meta.url), "utf8");
+if (!/drill\.id\.indexOf\("count-"\) !== 0/.test(fundamentalsSrc)) {
+  fail("counting", "fundamentals practice cards should hide the counting formula");
+}
 
 if (failures.length) {
   failures.forEach(function (line) { console.error("FAIL " + line); });
