@@ -8,7 +8,7 @@ The site is static HTML, CSS, and JavaScript. GitHub Pages serves it with no bui
 index.html                  home page (renders data/courses.js)
 data/courses.js             the catalog: courses and practice cards
 assets/                     shared styles, theme, fonts, favicon
-courses/math-fundamentals/  Math Fundamentals: algebra, functions, trigonometry, and series drills
+courses/math-fundamentals/  Math Fundamentals: algebra, functions, trigonometry, series, and counting drills
 courses/still-math/         Math practice (URL kept; /courses/math/ redirects here)
 courses/python-ai-finance/  Python for AI & Finance, including SQL
 courses/ap-csp/              AP Computer Science Principles exam prep
@@ -79,7 +79,7 @@ To teach the home page a new shape, extend `readProgress` in `assets/home.js`.
 
 ## Math
 
-Practice for the durable core of a financial mathematics and economics degree. Eleven university skill groups, 104 questions. Math Fundamentals has 83 drills in four units: Algebra, Functions, Trigonometry, and Series. Every drill is endless practice. No hints. The answer stays hidden until you press **Show answer**. Both courses save question progress in this browser under `stillmath.progress.v1`. Drill tallies use `stillmath.generator.v1`, and the unit-circle diagram uses `stillmath.unitcircle.v1`.
+Practice for the durable core of a financial mathematics and economics degree. Eleven university skill groups, 104 questions. Math Fundamentals has 89 drills in five units: Algebra, Functions, Trigonometry, Series, and Counting. Every drill is endless practice. No hints. The answer stays hidden until you press **Show answer**. Both courses save question progress in this browser under `stillmath.progress.v1`. Drill tallies use `stillmath.generator.v1`, and the unit-circle diagram uses `stillmath.unitcircle.v1`.
 
 ### How answers are entered
 

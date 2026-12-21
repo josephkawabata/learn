@@ -1,5 +1,5 @@
 /* Math Fundamentals only. University Math never loads this file.
-   Home page: 4 units of blank tiles. Every drill uses the endless-practice card. */
+   Home page: 5 units of blank tiles. Every drill uses the endless-practice card. */
 (function () {
   if (window.AIU_MATH_MODE !== "fundamentals") return;
 
@@ -8,7 +8,8 @@
   var UKEY = "stillmath.unitcircle.v1";
   var PRACTICE_IDS = [
     "basic-algebra", "complete-square", "quad-one-easy", "quad-one-medium", "quad-two",
-    "deg-easy", "deg-medium", "deg-hard", "unit-circle", "double-easy", "double-medium"
+    "deg-easy", "deg-medium", "deg-hard", "unit-circle", "double-easy", "double-medium",
+    "count-principle", "count-perm", "count-comb", "count-perm-vs-comb", "count-restrict", "count-multistep"
   ];
 
   var UNITS = [
@@ -62,6 +63,18 @@
       rows: [
         { title: "Arithmetic & geometric series", drills: topicDrills(["g0-11", "g0-63", "g0-64", "g0-65", "g0-66", "g0-67"], "Sum an arithmetic series") },
         { title: "Annuity sums", drills: topicDrills(["g0-12", "g0-68", "g0-69", "g0-70", "g0-71", "g0-72"], "Annuity present value") }
+      ]
+    },
+    {
+      id: "counting",
+      title: "Counting",
+      rows: [
+        { title: "Fundamental counting principle", drills: [practiceDrill("count-principle", "Multi-stage choices")] },
+        { title: "Permutations (order matters)", drills: [practiceDrill("count-perm", "Arrangements and ordered roles")] },
+        { title: "Combinations (order doesn't matter)", drills: [practiceDrill("count-comb", "Committees, teams, and subsets")] },
+        { title: "Permutations vs. combinations", drills: [practiceDrill("count-perm-vs-comb", "Does order matter?")] },
+        { title: "Distinguishable arrangements & restrictions", drills: [practiceDrill("count-restrict", "Repeated letters and restricted codes")] },
+        { title: "Multi-step counting", drills: [practiceDrill("count-multistep", "Two groups and at-least-one counting")] }
       ]
     }
   ];
@@ -176,9 +189,11 @@
     try { localStorage.setItem(UKEY, on ? "1" : "0"); } catch (e) { /* private mode */ }
   }
   function findPractice(id) {
-    if (!window.MATHGEN) return null;
     var found = null;
-    window.MATHGEN.types.forEach(function (t) { if (t.id === id) found = t; });
+    [window.MATHGEN, window.COUNTGEN].forEach(function (api) {
+      if (!api || !api.types) return;
+      api.types.forEach(function (t) { if (t.id === id) found = t; });
+    });
     return found;
   }
   function escapeHtml(s) {
@@ -512,7 +527,7 @@
     }
     renderHome();
     if (h === "#/practice" || h === "#/g0") return;
-    if ((m = /^#\/(algebra|functions|trigonometry|series)$/.exec(h))) {
+    if ((m = /^#\/(algebra|functions|trigonometry|series|counting)$/.exec(h))) {
       var t = document.getElementById(m[1]);
       if (t) t.scrollIntoView();
     }

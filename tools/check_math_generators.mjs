@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs";
 const require = createRequire(import.meta.url);
 require("../courses/still-math/mathparse.js");
 const gen = require("../courses/still-math/generators.js");
+const counting = require("../courses/math-fundamentals/counting.js");
 const N = 500;
 const failures = [];
 
@@ -192,9 +193,49 @@ var ids = gen.types.map(function (t) { return t.id; });
   if (ids.indexOf(id) < 0) fail("missing", id);
 });
 
+if (!counting.types || counting.types.length !== 6) fail("counting", "expected 6 counting types, found " + (counting.types ? counting.types.length : 0));
+counting.types.forEach(function (type) {
+  if (type.subject !== "Counting") fail(type.id, "subject should be Counting");
+  for (var i = 0; i < N; i++) {
+    var problem;
+    try { problem = type.next(); }
+    catch (err) { fail(type.id, "threw on try " + i + ": " + err.message); break; }
+    if (!problem || badText(problem.tex) || badText(problem.prompt) || badText(problem.submit) || badText(problem.reveal)) {
+      fail(type.id, "bad problem on try " + i);
+      break;
+    }
+    var answer = Number(problem.submit);
+    if (!Number.isInteger(answer) || answer < 1 || answer > 100000) {
+      fail(type.id, "answer " + problem.submit + " is not a whole number from 1 to 100000");
+      break;
+    }
+    if (!problem.prompt || problem.prompt.length < 24) {
+      fail(type.id, "prompt is too short on try " + i);
+      break;
+    }
+    if (!problem.check(problem.submit)) {
+      fail(type.id, "correct answer rejected on try " + i + ": " + problem.submit);
+      break;
+    }
+    if (!problem.check(answer.toFixed(4))) {
+      fail(type.id, "equivalent decimal rejected on try " + i + ": " + problem.submit);
+      break;
+    }
+    if (problem.check("zzzz") || problem.check(String(answer + 1))) {
+      fail(type.id, "wrong answer accepted on try " + i);
+      break;
+    }
+  }
+});
+["count-principle", "count-perm", "count-comb", "count-perm-vs-comb", "count-restrict", "count-multistep"].forEach(function (id) {
+  if (!counting.types.some(function (t) { return t.id === id; })) fail("missing", id);
+});
+
 if (failures.length) {
   failures.forEach(function (line) { console.error("FAIL " + line); });
   process.exit(1);
 }
 console.log("Checked " + gen.types.length + " generators, " + N + " problems each.");
 gen.types.forEach(function (t) { console.log("  " + t.subject + " · " + t.title); });
+console.log("Checked " + counting.types.length + " counting generators, " + N + " problems each.");
+counting.types.forEach(function (t) { console.log("  " + t.subject + " · " + t.title); });
