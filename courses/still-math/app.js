@@ -243,6 +243,7 @@
     anchor.addEventListener("blur", hideTip);
   }
   window.bindStillMathTip = bindTip;
+  window.hideStillMathTip = hideTip;
   window.addEventListener("scroll", function () { if (tipAnchor) placeTip(tipAnchor); }, true);
   window.addEventListener("resize", function () { if (tipAnchor) placeTip(tipAnchor); });
 
@@ -740,6 +741,10 @@
     var h = location.hash || "#/";
     var away = legacyTarget(h);
     if (away) { location.replace(otherCourse(away) + h); return; }
+    if (MODE === "fundamentals" && window.Fundamentals) {
+      window.Fundamentals.route(h);
+      return;
+    }
     var m;
     if ((m = /^#\/practice\/([\w-]+)$/.exec(h))) {
       if (window.renderMathPracticeScreen && window.renderMathPracticeScreen(m[1])) {
@@ -769,6 +774,12 @@
   window.addEventListener("hashchange", route);
   document.getElementById("reset").addEventListener("click", function () {
     if (!confirm("Clear saved question progress for this course on this device?")) return;
+    if (MODE === "fundamentals" && window.Fundamentals) {
+      window.Fundamentals.reset();
+      progress = load(KEY, {});
+      route();
+      return;
+    }
     Object.keys(progress).forEach(function (id) {
       var q = byId[id];
       if (q && (MODE === "fundamentals" ? isHs(q) : !isHs(q))) delete progress[id];
