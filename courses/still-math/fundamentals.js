@@ -428,9 +428,11 @@
       prompt.innerHTML = "";
       if (source === "practice") {
         if (p.prompt) prompt.appendChild(el("p", { class: "genask" }, p.prompt));
-        var math = el("div", { class: "genmath" });
-        math.textContent = "$" + p.tex + "$";
-        prompt.appendChild(math);
+        if (drill.id.indexOf("count-") !== 0 && p.tex) {
+          var math = el("div", { class: "genmath" });
+          math.textContent = "$" + p.tex + "$";
+          prompt.appendChild(math);
+        }
         help.textContent = practiceType.help || "";
         paintFigure(p);
       } else {
