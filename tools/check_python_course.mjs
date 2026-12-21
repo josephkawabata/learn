@@ -74,10 +74,10 @@ function checkCatalog() {
   const still = catalog.courses.filter(function (item) { return item.id === "still-math"; })[0];
   if (!fund || fund.title !== "Math Fundamentals" || fund.href !== "courses/math-fundamentals/") {
     fail("math-fundamentals", "wrong card");
-  } else if (!fund.progress || fund.progress.key !== "stillmath.progress.v1" || fund.progress.total !== math.hs) {
-    fail("math-fundamentals", "progress should stay on stillmath.progress.v1 and total " + math.hs);
-  } else if (fund.size.indexOf(String(math.hs)) < 0) {
-    fail("math-fundamentals", "size label should mention " + math.hs);
+  } else if (!fund.progress || fund.progress.key !== "stillmath.progress.v1" || fund.progress.total !== math.hs + 11) {
+    fail("math-fundamentals", "progress should stay on stillmath.progress.v1 and total " + (math.hs + 11));
+  } else if (fund.size.indexOf(String(math.hs + 11)) < 0) {
+    fail("math-fundamentals", "size label should mention " + (math.hs + 11));
   }
   if (!still || !still.progress || still.progress.key !== "stillmath.progress.v1") {
     fail("still-math", "progress key must stay stillmath.progress.v1");

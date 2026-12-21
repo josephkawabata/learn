@@ -125,3 +125,17 @@ h1,h2{font-family:var(--serif),Georgia,serif;font-weight:600;letter-spacing:-.02
 .ucircle .point{fill:var(--blue);stroke:var(--card);stroke-width:2}
 .ucircle .ref{stroke:var(--blue);stroke-width:1.6;stroke-dasharray:5 4;stroke-linecap:round}
 .ucircle .origin{fill:var(--ink)}
+body.fundamentals .group h2{margin:0 0 .85rem}
+body.fundamentals .pscreen{text-align:left}
+body.fundamentals .pscreen h2{justify-content:flex-start}
+body.fundamentals .pscreen .qmeta{justify-content:flex-start}
+body.fundamentals .pscreen .fmt,
+body.fundamentals .pscreen .feedback,
+body.fundamentals .pscreen .genprompt,
+body.fundamentals .pscreen .genask{text-align:left}
+body.fundamentals .pscreen .genmath{display:block;justify-content:flex-start}
+body.fundamentals .pscreen .genrow{justify-content:flex-start}
+body.fundamentals .pscreen .genrow input.wide{flex:1 1 14rem;width:auto;max-width:26rem}
+body.fundamentals .genpreview{margin:.35rem 0 0}
+body.fundamentals .uc-fig{margin:.1rem 0 .35rem}
+body.fundamentals .reveal .katex-display>.katex{text-align:left}

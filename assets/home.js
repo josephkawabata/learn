@@ -21,13 +21,28 @@
       var solved = 0;
       var touched = 0;
       var pattern = item.progress.match ? new RegExp(item.progress.match) : null;
+      var seen = {};
       Object.keys(data || {}).forEach(function (id) {
         if (pattern && !pattern.test(id)) return;
         var status = data[id] && data[id].s;
         if (!status || status === "new") return;
+        seen[id] = status;
         touched += 1;
         if (status === "solved") solved += 1;
       });
+      if (item.id === "math-fundamentals") {
+        var genRaw;
+        try { genRaw = localStorage.getItem("stillmath.generator.v1"); } catch (e) { genRaw = null; }
+        var gen = {};
+        try { gen = genRaw ? JSON.parse(genRaw) : {}; } catch (e) { gen = {}; }
+        ["basic-algebra", "complete-square", "quad-one-easy", "quad-one-medium", "quad-two", "deg-easy", "deg-medium", "deg-hard", "unit-circle", "double-easy", "double-medium"].forEach(function (id) {
+          var row = gen[id];
+          if (!row || !row.attempted) return;
+          if (seen[id]) return;
+          touched += 1;
+          if (row.correct > 0) solved += 1;
+        });
+      }
       return { solved: solved, touched: touched, total: total, href: item.href };
     }
     if (item.progress.kind === "apcsp") {
