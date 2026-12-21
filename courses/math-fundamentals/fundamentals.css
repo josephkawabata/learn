@@ -3,11 +3,14 @@ body.fundamentals .intro{margin:0 0 .35rem}
 body.fundamentals .intro h1{margin:.45rem 0 .85rem}
 body.fundamentals .unit-board{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:1fr;
   gap:.9rem;
   align-items:start;
 }
-body.fundamentals .unit-card{
+body.fundamentals a.unit-card{
+  display:block;
+  color:inherit;
+  text-decoration:none;
   background:var(--card);
   border:1px solid var(--line);
   border-radius:14px;
@@ -15,14 +18,9 @@ body.fundamentals .unit-card{
   box-shadow:var(--shadow);
   cursor:pointer;
 }
-body.fundamentals .unit-card:hover{border-color:var(--blue)}
-body.fundamentals .unit-card-link{
-  display:block;
-  color:inherit;
-  text-decoration:none;
-}
-body.fundamentals .unit-card-link:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
-body.fundamentals .unit-card-link h2{
+body.fundamentals a.unit-card:hover{border-color:var(--blue)}
+body.fundamentals a.unit-card:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+body.fundamentals .unit-card h2{
   margin:0;
   font-family:var(--serif),Georgia,serif;
   font-size:1.35rem;
@@ -51,9 +49,14 @@ body.fundamentals .cluster .sq.s-revealed{
   background:var(--amber-soft);
   border-color:var(--amber);
 }
+body.fundamentals .unit-card .sq,
+body.fundamentals .unit-card .sq:hover,
+body.fundamentals .unit-card .sq:focus-visible{
+  pointer-events:none;
+  outline:none;
+}
 body.fundamentals .unit-page h1{margin:.15rem 0 .1rem}
 body.fundamentals .unit-page .unit-card-count{margin-bottom:.85rem}
 @media (max-width:720px){
-  body.fundamentals .unit-board{grid-template-columns:1fr}
   body.fundamentals .cluster{max-width:calc(6 * 2.05rem + 5 * .28rem)}
 }

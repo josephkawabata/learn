@@ -78,6 +78,11 @@
       ]
     }
   ];
+  UNITS.sort(function (a, b) {
+    if (a.title < b.title) return -1;
+    if (a.title > b.title) return 1;
+    return 0;
+  });
 
   function topicDrills(ids, title) {
     return ids.map(function (id) {
@@ -231,19 +236,26 @@
     if (state === "tried" || state === "revealed") return name + ". Attempted.";
     return name;
   }
-  function addCluster(parent, drills) {
-    var grid = el("div", { class: "cluster", role: "list" });
+  function addCluster(parent, drills, interactive) {
+    var grid = el("div", { class: "cluster" });
+    if (interactive) grid.setAttribute("role", "list");
+    else grid.setAttribute("aria-hidden", "true");
     drills.forEach(function (d) {
       var state = drillState(d);
       var tone = state === "solved" ? "s-solved" : (state === "new" ? "" : "s-tried");
-      var a = el("a", {
-        href: d.href,
-        role: "listitem",
-        class: ("sq " + tone).trim(),
-        "aria-label": squareLabel(d)
-      });
-      bindTip(a, "<p>" + escapeHtml(drillName(d)) + "</p>");
-      grid.appendChild(a);
+      var node;
+      if (interactive) {
+        node = el("a", {
+          href: d.href,
+          role: "listitem",
+          class: ("sq " + tone).trim(),
+          "aria-label": squareLabel(d)
+        });
+        bindTip(node, "<p>" + escapeHtml(drillName(d)) + "</p>");
+      } else {
+        node = el("span", { class: ("sq " + tone).trim() });
+      }
+      grid.appendChild(node);
     });
     parent.appendChild(grid);
     return grid;
@@ -260,16 +272,10 @@
     var board = el("div", { class: "unit-board" });
     UNITS.forEach(function (unit) {
       var drills = unitDrills(unit);
-      var card = el("article", { class: "unit-card" });
-      var link = el("a", { class: "unit-card-link", href: "#/u/" + unit.id });
-      link.appendChild(el("h2", null, unit.title));
-      link.appendChild(el("p", { class: "unit-card-count" }, solvedCount(drills) + " of " + drills.length + " solved"));
-      card.appendChild(link);
-      addCluster(card, drills);
-      card.addEventListener("click", function (ev) {
-        if (ev.target.closest("a")) return;
-        location.hash = "#/u/" + unit.id;
-      });
+      var card = el("a", { class: "unit-card", href: "#/u/" + unit.id });
+      card.appendChild(el("h2", null, unit.title));
+      card.appendChild(el("p", { class: "unit-card-count" }, solvedCount(drills) + " of " + drills.length + " solved"));
+      addCluster(card, drills, false);
       board.appendChild(card);
     });
     app.appendChild(board);
@@ -289,7 +295,7 @@
     var page = el("section", { class: "unit-page" });
     page.appendChild(el("h1", null, unit.title));
     page.appendChild(el("p", { class: "unit-card-count" }, solvedCount(drills) + " of " + drills.length + " solved"));
-    addCluster(page, drills);
+    addCluster(page, drills, true);
     app.appendChild(page);
     typeset(app);
     updateFooter();
