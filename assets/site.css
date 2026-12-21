@@ -172,17 +172,20 @@ button, input, textarea, select { font: inherit; color: inherit; }
   letter-spacing: -0.02em;
 }
 .uni-mark {
-  width: 1.75rem;
-  height: 1.75rem;
+  box-sizing: border-box;
+  min-width: 2.45rem;
+  height: 1.7rem;
+  padding: 0 0.34rem;
   border-radius: 7px;
   background: var(--blue);
   color: var(--on-accent);
   display: inline-grid;
   place-items: center;
   font-family: var(--sans);
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  line-height: 1;
 }
 .uni-here {
   color: var(--muted);
